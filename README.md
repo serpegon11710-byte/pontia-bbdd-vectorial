@@ -1,5 +1,7 @@
 # Aurum Market: búsqueda semántica y control de catálogo
 
+[![Pruebas](https://github.com/serpegon11710-byte/pontia-bbdd-vectorial/actions/workflows/pruebas.yml/badge.svg)](https://github.com/serpegon11710-byte/pontia-bbdd-vectorial/actions/workflows/pruebas.yml)
+
 Práctica de evaluación de la asignatura Bases de Datos Vectoriales (Pontia). Sistema de búsqueda semántica de productos y detección de altas duplicadas sobre una base de datos vectorial (Qdrant), sin modelos generativos.
 
 ## Entregas
@@ -16,6 +18,7 @@ git tag -n                            # lista las etiquetas con su título
 | 1 | Entrega 1: ejercicio completo con OpenAI y modelo local | `entrega-1-openai-local` | Qdrant en Docker con dos proveedores de embeddings (OpenAI `text-embedding-3-small` y `intfloat/multilingual-e5-small` en local) y dos representaciones textuales cada uno, frente a un baseline BM25; ingesta idempotente, búsqueda con filtro de marca, eventos, duplicados, métricas, atribución de errores, comparación entre modelos, resultados e informe |
 | 2 | Entrega 2: aplicación en Docker con torch y selección de proveedor | `entrega-2-docker` | Aplicación en contenedor (imagen `aurum:cpu`, con `torch` para CPU) y variable `AURUM_PROVEEDOR` para elegir el proveedor de embeddings |
 | 3 | Entrega 3: imagen de la aplicación publicada en ghcr.io | `entrega-3-ghcr` | Imagen ya construida y pública en `ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial`, descargable sin construirla |
+| 4 | Entrega 4: pruebas automáticas en GitHub Actions | `entrega-4-ci` | Las pruebas de `tests/` se ejecutan en GitHub Actions en cada push, con Qdrant como contenedor de servicio |
 
 La entrega 1 es la presentada dentro del plazo; las siguientes son ampliaciones posteriores sobre el mismo repositorio.
 
@@ -58,6 +61,7 @@ En Windows: `.\uv-run.ps1 --with markdown python scripts/generar_informe.py` (ve
 | [Pruebas con el modelo local](docs/04-pruebas-modelo-local.md) | Instalación del modelo `multilingual-e5-small`, resultados del protocolo y comparación con OpenAI |
 | [Integrar torch en Docker](docs/05-torch-en-docker.md) | Aplicación en contenedor con `torch` y selección de proveedor (entrega 2) |
 | [Generación de la imagen](docs/06-generacion-imagen.md) | Construcción y publicación de la imagen en `ghcr.io` (entrega 3) |
+| [Integración continua](docs/07-integracion-continua.md) | Pruebas automáticas en GitHub Actions (entrega 4) |
 
 ## Requisitos
 
@@ -100,8 +104,8 @@ python -m aurum eventos     --representacion completo
 python -m aurum duplicados  --representacion completo
 python -m aurum resultados  --representacion completo
 
-# 6. Pruebas
-python -m pytest tests
+# 6. Pruebas (también se ejecutan en GitHub Actions en cada push; ver docs/07)
+python -m pytest tests              # con Qdrant levantado: si no responde, sus pruebas fallan
 
 # 7. Limpiar (borra solo las colecciones aurum__*; sin --confirmar no borra nada)
 python -m aurum limpiar --confirmar

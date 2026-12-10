@@ -1,0 +1,45 @@
+# Pruebas automáticas (entrega 4): las de tests/ en cada push a main, en cada pull request
+# y a mano desde la pestaña Actions. Qdrant se levanta como contenedor de servicio, con la
+# misma versión que docker-compose.yml. Las pruebas usan un embedder falso: no necesitan
+# clave de OpenAI, ni el modelo local, ni la carpeta datos/ (las que la leen se saltan).
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.20.3
+        ports:
+          - 6333:6333
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar uv (misma versión que el Dockerfile)
+        run: curl -LsSf https://astral.sh/uv/0.11.20/install.sh | sh
+
+      - name: Instalar dependencias (Python de .python-version, versiones de uv.lock)
+        run: uv sync --locked
+
+      - name: Esperar a que Qdrant responda
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:6333/readyz > /dev/null; then echo "Qdrant listo"; exit 0; fi
+            sleep 2
+          done
+          echo "Qdrant no responde en http://localhost:6333"
+          exit 1
+
+      # «python -m pytest», como en el README: añade la raíz del repositorio a sys.path y así
+      # se importa el paquete aurum. El ejecutable «pytest» a secas no lo hace.
+      - name: Pruebas
+        run: uv run python -m pytest -v -rs tests
