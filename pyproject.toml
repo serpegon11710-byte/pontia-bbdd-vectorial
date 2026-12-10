@@ -8,9 +8,23 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "qdrant-client>=1.20.0",
     "sentence-transformers>=6.3.0",
+    # Dependencia de sentence-transformers. Se declara aquí para fijar su origen en Linux
+    # (ver [tool.uv.sources]).
+    "torch>=2.15.0",
 ]
 
 [dependency-groups]
 dev = [
     "pytest",
 ]
+
+# torch en Linux (la imagen de Docker) sale del índice de PyTorch para CPU: la versión de
+# PyPI para Linux incluye las bibliotecas de CUDA (varios GB) que un contenedor sin GPU no
+# usa. En Windows y macOS no cambia nada: la de PyPI ya es para CPU.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

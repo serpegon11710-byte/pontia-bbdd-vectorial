@@ -7,13 +7,16 @@ Práctica de evaluación de la asignatura Bases de Datos Vectoriales (Pontia). S
 Cada entrega es un commit con una etiqueta de Git del mismo título, para ir directamente a esa versión:
 
 ```bash
-git checkout entrega-1-openai-local
+git checkout entrega-1-openai-local   # o cualquier otra etiqueta de la tabla
 git tag -n                            # lista las etiquetas con su título
 ```
 
 | Entrega | Título del commit | Etiqueta | Contenido |
 |---|---|---|---|
 | 1 | Entrega 1: ejercicio completo con OpenAI y modelo local | `entrega-1-openai-local` | Qdrant en Docker con dos proveedores de embeddings (OpenAI `text-embedding-3-small` y `intfloat/multilingual-e5-small` en local) y dos representaciones textuales cada uno, frente a un baseline BM25; ingesta idempotente, búsqueda con filtro de marca, eventos, duplicados, métricas, atribución de errores, comparación entre modelos, resultados e informe |
+| 2 | Entrega 2: aplicación en Docker con torch y selección de proveedor | `entrega-2-docker` | Aplicación en contenedor (imagen `aurum:cpu`, con `torch` para CPU) y variable `AURUM_PROVEEDOR` para elegir el proveedor de embeddings |
+
+La entrega 1 es la presentada dentro del plazo; las siguientes son ampliaciones posteriores sobre el mismo repositorio.
 
 ## Informe y resultados principales
 
@@ -52,21 +55,23 @@ En Windows: `.\uv-run.ps1 --with markdown python scripts/generar_informe.py` (ve
 | [Diseño experimental](docs/02-diseno-experimental.md) | Protocolo común que se repite con cada modelo: configuraciones comparadas, pruebas y métricas |
 | [Pruebas con OpenAI](docs/03-pruebas-openai.md) | Resultados del protocolo con `text-embedding-3-small` |
 | [Pruebas con el modelo local](docs/04-pruebas-modelo-local.md) | Instalación del modelo `multilingual-e5-small`, resultados del protocolo y comparación con OpenAI |
+| [Integrar torch en Docker](docs/05-torch-en-docker.md) | Aplicación en contenedor con `torch` y selección de proveedor (entrega 2) |
 
 ## Requisitos
 
-- Python 3.13 y [uv](https://docs.astral.sh/uv/).
-- Docker, para ejecutar Qdrant.
+- Docker, para ejecutar Qdrant (y la aplicación, en el modo 2).
+- Para ejecutar la aplicación en el equipo (modo 1): Python 3.13 y [uv](https://docs.astral.sh/uv/).
 
 ## Modos de ejecución
 
-El sistema tiene dos piezas: **Qdrant**, la base de datos vectorial, que se ejecuta en Docker, y la **aplicación de Python** (ingesta, búsqueda y evaluación), que se ejecuta en el equipo:
+El sistema tiene dos piezas: **Qdrant**, la base de datos vectorial, que siempre se ejecuta en Docker, y la **aplicación de Python** (ingesta, búsqueda y evaluación), que puede ejecutarse en el equipo o en un contenedor:
 
 | Modo | Qdrant | Aplicación de Python | Qué necesita |
 |---|---|---|---|
 | 1. Trabajar en local | Docker | En el equipo, con uv | Python 3.13, uv y Docker |
+| 2. Construir la imagen | Docker | Contenedor construido a partir del `Dockerfile` del repositorio | Docker |
 
-La aplicación puede calcular los embeddings con dos proveedores, elegidos por configuración: **OpenAI** (`text-embedding-3-small`, requiere `OPENAI_API_KEY`) o **local** (`intfloat/multilingual-e5-small`, con `torch` en CPU y sin claves).
+En ambos modos, la aplicación puede calcular los embeddings con dos proveedores: **OpenAI** (`text-embedding-3-small`, requiere `OPENAI_API_KEY`) o **local** (`intfloat/multilingual-e5-small`, con `torch` en CPU y sin claves). El proveedor por defecto es el de `config.toml` (`openai`); se cambia sin editarlo con la variable `AURUM_PROVEEDOR=local` (en `.env` o con `-e` en Docker), y la opción `--proveedor` de cada orden prevalece sobre ambos.
 
 ### 1. Trabajar en local
 
@@ -157,6 +162,36 @@ for query_id, c in ev["por_consulta"].items():
 | `La colección no quedó lista a tiempo` | Qdrant no terminó de indexar en `espera_indexacion_s`; repetir o ampliar el tiempo en `config.toml` |
 | `... tiene dimensión X y el modelo produce Y` | La colección se creó con otro modelo: `ingestar --recrear` |
 
+### 2. Construir la imagen
+
+Para ejecutarlo todo en contenedores, sin instalar Python. La imagen de la aplicación (`aurum:cpu`) incluye el código, sus dependencias y `torch` para CPU, y se construye en el propio equipo a partir del `Dockerfile` del repositorio. Detalle de las decisiones y pruebas en [Integrar torch en Docker](docs/05-torch-en-docker.md).
+
+```bash
+# 1. Configuración y datos (igual que en el modo 1)
+cp .env_template .env               # OPENAI_API_KEY; opcional: AURUM_PROVEEDOR=local
+# copiar la carpeta de datos de la actividad en datos/ (sección «Datos»)
+
+# 2. Qdrant y la imagen de la aplicación
+docker compose up -d                # solo Qdrant: la aplicación tiene el perfil «app»
+docker compose build app            # imagen aurum:cpu (~8 min la primera vez, 2,2 GB)
+
+# 3. Las mismas órdenes del modo 1, cada una en un contenedor temporal
+docker compose run --rm app ingestar --representaciones titulo completo
+docker compose run --rm app evaluar --representaciones titulo completo
+docker compose run --rm app eventos
+docker compose run --rm app duplicados
+docker compose run --rm app resultados
+
+# Con el modelo local, sin clave de OpenAI
+docker compose run --rm -e AURUM_PROVEEDOR=local app ingestar --representaciones titulo
+```
+
+- El contenedor monta `datos/` (solo lectura), `cache/` y `resultados/` del repositorio: los resultados quedan en el mismo sitio que en el modo 1, y la caché de embeddings es compartida (lo pagado o calculado en un modo no se repite en el otro).
+- El modelo local se descarga la primera vez (~470 MB) en el volumen `aurum_huggingface` y se conserva entre ejecuciones.
+- Dentro de la red de Docker, la aplicación llega a Qdrant como `http://qdrant:6333` (variable `QDRANT_URL`, fijada en `docker-compose.yml`).
+- En la imagen no entra nada fuera de la lista blanca de `.dockerignore`: ni `.env`, ni datos, ni caché.
+- Sin argumentos, el contenedor muestra la ayuda: `docker compose run --rm app`.
+
 ## Datos
 
 La carpeta `datos/` **no se versiona**: contiene el material que entrega el docente para la actividad (catálogo, consultas, eventos y altas), y el repositorio es público. Además, así el corrector puede ejecutar el sistema con sus propios ficheros.
@@ -216,7 +251,8 @@ uv sync              # Linux / macOS
 
 | Paquete | Para qué se usa |
 |---|---|
-| `sentence-transformers` | Calcular los embeddings locales. Instala también `torch` (versión CPU) y `transformers` |
+| `sentence-transformers` | Calcular los embeddings locales. Instala también `transformers` |
+| `torch` | Motor de cálculo del modelo local. Se declara directamente para fijar su origen en Linux (la imagen de Docker): el índice de PyTorch para CPU, sin las bibliotecas de CUDA. En Windows y macOS se instala la de PyPI, que ya es para CPU |
 | `openai` | Calcular los embeddings con la API de OpenAI |
 | `qdrant-client` | SDK nativo de Qdrant: colecciones, ingesta, búsqueda y filtros |
 | `pandas` | Leer y preparar los CSV de `datos/` |
@@ -247,6 +283,8 @@ cp .env_template .env    # y rellenar los valores
 | Variable | Obligatoria | Uso |
 |---|---|---|
 | `OPENAI_API_KEY` | Solo para la configuración de OpenAI | Calcular embeddings con `text-embedding-3-small`. Sin ella, la configuración local funciona igualmente |
+| `AURUM_PROVEEDOR` | No | Proveedor de embeddings por defecto: `openai` o `local`. Sustituye al de `config.toml`; la opción `--proveedor` prevalece |
+| `QDRANT_URL` | No | Dirección de Qdrant. Por defecto, la de `config.toml` (`http://localhost:6333`); en el modo 2 la fija `docker-compose.yml` |
 
 ## Caché de embeddings y control de costes
 

@@ -57,7 +57,9 @@ def main(argv: list[str] | None = None) -> int:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         datefmt="%H:%M:%S",
     )
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    # Peticiones HTTP de OpenAI (httpx) y de Hugging Face (httpx2): solo avisos y errores.
+    for nombre in ("httpx", "httpx2"):
+        logging.getLogger(nombre).setLevel(logging.WARNING)
     from aurum import ordenes
 
     try:
