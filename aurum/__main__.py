@@ -1,0 +1,77 @@
+"""Línea de órdenes: python -m aurum <orden> [opciones]. Ver `python -m aurum --help`."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+
+from aurum import config
+
+
+def _parser() -> argparse.ArgumentParser:
+    cfg = config.cargar()
+    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant")
+    p.add_argument("-v", "--verbose", action="store_true")
+    sub = p.add_subparsers(dest="orden", required=True)
+
+    def comunes(sp, varias_repr: bool = False):
+        sp.add_argument("--proveedor", default=cfg["embeddings"]["proveedor"], choices=["openai", "local"])
+        if varias_repr:
+            sp.add_argument("--representaciones", nargs="+", default=cfg["representacion"]["comparadas"])
+        else:
+            sp.add_argument("--representacion", default=cfg["representacion"]["final"])
+        sp.add_argument("--muestra", action="store_true", help="usar catalogo_muestra.csv (1.500 productos)")
+
+    sp = sub.add_parser("ingestar", help="calcular embeddings (con caché) e ingerir en Qdrant")
+    comunes(sp, varias_repr=True)
+    sp.add_argument("--recrear", action="store_true", help="borrar y reconstruir la colección desde cero")
+
+    sp = sub.add_parser("evaluar", help="métricas de desarrollo, baseline BM25, fidelidad ANN y latencia")
+    comunes(sp, varias_repr=True)
+
+    sp = sub.add_parser("buscar", help="búsqueda interactiva de una consulta")
+    comunes(sp)
+    sp.add_argument("consulta")
+    sp.add_argument("--marca")
+    sp.add_argument("--top-k", type=int, default=cfg["busqueda"]["top_k"])
+
+    sp = sub.add_parser("eventos", help="aplicar eventos_catalogo.csv y verificar visibilidad")
+    comunes(sp)
+
+    sp = sub.add_parser("duplicados", help="calibrar la regla con desarrollo y decidir la evaluación")
+    comunes(sp)
+
+    sp = sub.add_parser("resultados", help="generar los ficheros de resultados de la entrega")
+    comunes(sp)
+
+    sp = sub.add_parser("limpiar", help="borrar las colecciones de la actividad (desactivado sin --confirmar)")
+    sp.add_argument("--confirmar", action="store_true")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    from aurum import ordenes
+
+    try:
+        return getattr(ordenes, args.orden)(args) or 0
+    except Exception as e:  # mensaje claro en lugar de una traza para los errores previstos
+        from aurum.almacen import MotorNoDisponible
+        from aurum.busqueda import ColeccionVacia
+        from aurum.embeddings import ProveedorNoDisponible
+
+        if isinstance(e, (MotorNoDisponible, ProveedorNoDisponible, ColeccionVacia, FileNotFoundError)):
+            logging.error("%s", e)
+            return 2
+        raise
+
+
+if __name__ == "__main__":
+    sys.exit(main())

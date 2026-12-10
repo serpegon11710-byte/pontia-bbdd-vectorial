@@ -1,0 +1,8 @@
+# Finales de línea LF en el repositorio y en la copia de trabajo, en cualquier sistema
+# (sin esto, Git en Windows con core.autocrlf=true los convertiría a CRLF al sacarlos).
+* text=auto eol=lf
+
+# Binarios: sin conversión.
+*.pdf binary
+*.png binary
+*.gz binary

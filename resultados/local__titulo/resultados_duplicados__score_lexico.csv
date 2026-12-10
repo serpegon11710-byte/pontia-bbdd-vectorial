@@ -1,0 +1,15 @@
+incoming_id,predicted_duplicate,matched_product_id,score
+EVAL-DUP-001,false,,0.898207
+EVAL-DUP-002,false,,0.91201
+EVAL-DUP-003,false,,0.882909
+EVAL-DUP-004,false,,0.909091
+EVAL-DUP-005,false,,0.89932
+EVAL-DUP-006,false,,0.929993
+EVAL-DUP-007,true,B01M0G3WP0,0.994931
+EVAL-NEW-001,false,,0.906875
+EVAL-NEW-002,false,,0.907836
+EVAL-NEW-003,false,,0.903406
+EVAL-NEW-004,false,,0.907774
+EVAL-NEW-005,false,,0.909991
+EVAL-NEW-006,false,,0.896974
+EVAL-NEW-007,false,,0.913595

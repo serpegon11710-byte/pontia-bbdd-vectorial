@@ -1,0 +1,22 @@
+# Secretos: solo se versiona la plantilla (.env_template)
+.env
+.env.*
+
+# Datos del docente: no se versionan (ver README, sección «Datos»)
+/datos/
+
+# Caché de embeddings calculados (ver README, «Caché de embeddings y control de costes»)
+/cache/
+
+# HTML intermedio del informe: se regenera con scripts/generar_informe.py (se versionan el .md y el .pdf)
+/informe/informe.html
+
+# Entorno de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Caché de uv en la unidad (ws-s11)
+.uv-cache/

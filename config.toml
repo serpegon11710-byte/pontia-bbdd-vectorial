@@ -1,0 +1,49 @@
+# Configuración de la ejecución. Este fichero es el que se usa en la ejecución final.
+
+[datos]
+directorio = "datos"
+catalogo_completo = "catalogo_productos.csv.gz"
+catalogo_muestra = "catalogo_muestra.csv"
+
+[embeddings]
+# Proveedor por defecto: "openai" o "local".
+proveedor = "openai"
+modelo_openai = "text-embedding-3-small"
+modelo_local = "intfloat/multilingual-e5-small"
+# Textos por petición o por lote de cálculo.
+lote = 128
+cache = "cache/embeddings/embeddings.sqlite"
+
+[representacion]
+# Representaciones textuales comparadas (ver aurum/datos.py) y la elegida para los entregables.
+comparadas = ["titulo", "completo"]
+final = "completo"
+
+[qdrant]
+url = "http://localhost:6333"
+# Prefijo de las colecciones creadas por la actividad: la limpieza solo borra las que empiezan así.
+prefijo_coleccion = "aurum"
+# Métrica: los vectores de OpenAI y de e5 se comparan por coseno.
+distancia = "Cosine"
+# Parámetros del índice HNSW.
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+# Umbral (en KB de vectores) a partir del cual Qdrant construye el HNSW. Se aplica a cada
+# segmento, no a la colección: la muestra con e5 (384 dim) ocupa unos 576 KB por segmento
+# (4 segmentos) y con 1000 KB se quedaba sin índice. Con 100 KB se indexan muestra y catálogo.
+indexing_threshold_kb = 100
+lote_ingesta = 256
+# Segundos máximos de espera a que la colección quede indexada.
+espera_indexacion_s = 300
+
+[busqueda]
+top_k = 10
+
+[duplicados]
+# "score": el top-1 de Qdrant es duplicado si su score >= umbral (calibrado con desarrollo).
+# "score_lexico": además, entre candidatos que superan el umbral y están a menos de delta_lexico
+# del primero, se elige el de título más parecido. Ambas se calibran y registran; se usa `regla`.
+# Elegida "score_lexico": justificación en docs/03-pruebas-openai.md, prueba 5.
+regla = "score_lexico"
+delta_lexico = 0.03

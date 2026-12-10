@@ -1,0 +1,166 @@
+{
+  "media": {
+    "ndcg_at_10": 0.529946438075087,
+    "recall_at_10": 0.19613636811217455,
+    "mrr_at_10": 0.828125,
+    "juzgados_en_top10": 0.525
+  },
+  "por_consulta": {
+    "13357": {
+      "consulta": "base tapizada 160x200 sin patas",
+      "ndcg_at_10": 0.6905193023380746,
+      "recall_at_10": 0.22580645161290322,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.8,
+      "recuperados": [
+        "B09BW133YW",
+        "B00T9Y8TQA",
+        "B01MV80F5C",
+        "B07DBQNP1X",
+        "B07S946NHS",
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B096W9CNHN",
+        "B078WV3BL1",
+        "B00YMT0IKW"
+      ]
+    },
+    "18868": {
+      "consulta": "botines marrones mujer tacon medio",
+      "ndcg_at_10": 0.3106700532294767,
+      "recall_at_10": 0.2222222222222222,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.3,
+      "recuperados": [
+        "B07H97VGBP",
+        "B07JZ62WYD",
+        "B079FXFQ7C",
+        "B079FTG3Z7",
+        "B07GN7XRQ9",
+        "B07GJNCV8R",
+        "B08T9X4XT6",
+        "B07FTNS8CR",
+        "B07VQJFQBD",
+        "B0753T4R63"
+      ]
+    },
+    "28703": {
+      "consulta": "convertibles 2 en 1 portátil tactil",
+      "ndcg_at_10": 0.6332196796270029,
+      "recall_at_10": 0.1282051282051282,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.5,
+      "recuperados": [
+        "B083BM815K",
+        "B07XT5ZSJD",
+        "B08V54D9JP",
+        "B08FC69VMH",
+        "B078SJYMLR",
+        "B09C1ZZN1P",
+        "B07NQ9BBBB",
+        "B08RZ19NDS",
+        "B07KRT1Q62",
+        "B07FK1M4KM"
+      ]
+    },
+    "31224": {
+      "consulta": "cámaras bridge baratas",
+      "ndcg_at_10": 0.15726617308658694,
+      "recall_at_10": 0.06666666666666667,
+      "mrr_at_10": 0.5,
+      "juzgados_en_top10": 0.1,
+      "recuperados": [
+        "B07JLWWQZX",
+        "B01MU31H1P",
+        "B08629FFMX",
+        "B08629VH7M",
+        "B08629TVJ1",
+        "B0862B3NK8",
+        "B01L0LVDJO",
+        "B0735BN46S",
+        "B07VWDWS2D",
+        "B07R9971GF"
+      ]
+    },
+    "33633": {
+      "consulta": "disfraz halloween talla grande hombre",
+      "ndcg_at_10": 0.18377649379992855,
+      "recall_at_10": 0.25,
+      "mrr_at_10": 0.125,
+      "juzgados_en_top10": 0.2,
+      "recuperados": [
+        "B004RZL7UG",
+        "B07Z8N7Z3K",
+        "B07TG2VB9F",
+        "B000GWJ9PY",
+        "B096K1D3PD",
+        "B00X1ASPGM",
+        "B08HCN5W8Z",
+        "B07XD9D2HB",
+        "B07NY97H69",
+        "B00EM9ZVAY"
+      ]
+    },
+    "38249": {
+      "consulta": "estantes sin taladro habitacion",
+      "ndcg_at_10": 0.5677211578528084,
+      "recall_at_10": 0.14285714285714285,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.5,
+      "recuperados": [
+        "B09B1RP7G1",
+        "B071X52JKQ",
+        "B09BHVMCC3",
+        "B00OXNEU5Q",
+        "B07J5CK31F",
+        "B099RS7S9P",
+        "B08Z3LRJ8B",
+        "B075CT3ZT8",
+        "B07JHCZ1T4",
+        "B07D9M468R"
+      ]
+    },
+    "43240": {
+      "consulta": "funda ipad air 4 sin tapa",
+      "ndcg_at_10": 0.696398644666818,
+      "recall_at_10": 0.2,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.8,
+      "recuperados": [
+        "B08DKWQD8R",
+        "B08LZYZ1FJ",
+        "B08MSR1SJS",
+        "B08GY7NPYN",
+        "B08L6GSP7S",
+        "B08Z76N379",
+        "B08KTS1FZT",
+        "B07Q6KHDRX",
+        "B07DWTB3MT",
+        "B08DXHWQZC"
+      ]
+    },
+    "61533": {
+      "consulta": "lentejas sin gluten",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 0.3333333333333333,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 1.0,
+      "recuperados": [
+        "B01MSTVEZN",
+        "B00WGOY7O8",
+        "B07QB8484Y",
+        "B084BPS1LS",
+        "B0837V9T36",
+        "B07QB8484X",
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B085WY78SG",
+        "B07BXN33GQ"
+      ]
+    }
+  },
+  "configuracion": {
+    "sistema": "bm25",
+    "representacion": "titulo"
+  }
+}

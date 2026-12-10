@@ -1,0 +1,259 @@
+# Aurum Market: búsqueda semántica y control de catálogo
+
+Práctica de evaluación de la asignatura Bases de Datos Vectoriales (Pontia). Sistema de búsqueda semántica de productos y detección de altas duplicadas sobre una base de datos vectorial (Qdrant), sin modelos generativos.
+
+## Entregas
+
+Cada entrega es un commit con una etiqueta de Git del mismo título, para ir directamente a esa versión:
+
+```bash
+git checkout entrega-1-openai-local
+git tag -n                            # lista las etiquetas con su título
+```
+
+| Entrega | Título del commit | Etiqueta | Contenido |
+|---|---|---|---|
+| 1 | Entrega 1: ejercicio completo con OpenAI y modelo local | `entrega-1-openai-local` | Qdrant en Docker con dos proveedores de embeddings (OpenAI `text-embedding-3-small` y `intfloat/multilingual-e5-small` en local) y dos representaciones textuales cada uno, frente a un baseline BM25; ingesta idempotente, búsqueda con filtro de marca, eventos, duplicados, métricas, atribución de errores, comparación entre modelos, resultados e informe |
+
+## Informe y resultados principales
+
+El informe de la práctica está en [informe/informe.pdf](informe/informe.pdf). Su fuente, legible directamente en GitHub, es [informe/informe.md](informe/informe.md). Narra el problema, las alternativas probadas, la arquitectura, los resultados y la decisión recomendada; el detalle de cada prueba está en los documentos de `docs/`.
+
+Calidad de la búsqueda sobre las 8 consultas de desarrollo (relevancia ESCI; para Recall y MRR cuentan como relevantes Exact y Substitute):
+
+| Sistema | nDCG@10 | Recall@10 | MRR@10 |
+|---|---|---|---|
+| BM25 · `titulo` | 0,530 | 0,196 | 0,828 |
+| BM25 · `completo` | 0,552 | 0,187 | 0,750 |
+| local · `titulo` | 0,540 | 0,199 | 0,646 |
+| local · `completo` | 0,526 | 0,207 | 0,719 |
+| OpenAI · `titulo` | 0,580 | 0,199 | 0,875 |
+| **OpenAI · `completo`** | **0,625** | **0,232** | **0,875** |
+
+- **Configuración final** (la de `config.toml`, que genera los ficheros oficiales de `resultados/`): OpenAI `text-embedding-3-small` con la representación `completo`, Qdrant con HNSW coseno y la regla de duplicados `score_lexico` con umbral 0,7352 (F1 = 1,000 en desarrollo).
+- **Alternativa sin coste ni clave:** el modelo local con la representación `titulo`.
+- El top-10 del índice HNSW coincide al 100 % con la búsqueda exacta en todas las configuraciones: las diferencias vienen del modelo y de la representación, no del índice.
+
+Para regenerar el PDF a partir del Markdown (necesita Microsoft Edge o Google Chrome, y conexión para dibujar el diagrama):
+
+```bash
+uv run --with markdown python scripts/generar_informe.py
+```
+
+En Windows: `.\uv-run.ps1 --with markdown python scripts/generar_informe.py` (ver «Entorno de Python en Windows»). El paquete `markdown` solo se carga para esa ejecución; no es una dependencia del proyecto.
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [Informe](informe/informe.pdf) | Informe de la práctica (fuente en [Markdown](informe/informe.md)) |
+| [Arquitectura](docs/arquitectura.md) | Diagrama del sistema y flujo de ingesta, búsqueda, mutaciones y duplicados |
+| [Investigación y desarrollo](docs/01-investigacion-y-desarrollo.md) | Exploración de los datos, decisiones de diseño y qué hace cada script y módulo |
+| [Diseño experimental](docs/02-diseno-experimental.md) | Protocolo común que se repite con cada modelo: configuraciones comparadas, pruebas y métricas |
+| [Pruebas con OpenAI](docs/03-pruebas-openai.md) | Resultados del protocolo con `text-embedding-3-small` |
+| [Pruebas con el modelo local](docs/04-pruebas-modelo-local.md) | Instalación del modelo `multilingual-e5-small`, resultados del protocolo y comparación con OpenAI |
+
+## Requisitos
+
+- Python 3.13 y [uv](https://docs.astral.sh/uv/).
+- Docker, para ejecutar Qdrant.
+
+## Modos de ejecución
+
+El sistema tiene dos piezas: **Qdrant**, la base de datos vectorial, que se ejecuta en Docker, y la **aplicación de Python** (ingesta, búsqueda y evaluación), que se ejecuta en el equipo:
+
+| Modo | Qdrant | Aplicación de Python | Qué necesita |
+|---|---|---|---|
+| 1. Trabajar en local | Docker | En el equipo, con uv | Python 3.13, uv y Docker |
+
+La aplicación puede calcular los embeddings con dos proveedores, elegidos por configuración: **OpenAI** (`text-embedding-3-small`, requiere `OPENAI_API_KEY`) o **local** (`intfloat/multilingual-e5-small`, con `torch` en CPU y sin claves).
+
+### 1. Trabajar en local
+
+Qdrant corre en Docker y el código, en el entorno virtual del equipo. Recorrido completo, desde la raíz del repositorio, con la configuración de `config.toml` (por defecto: OpenAI y representación `completo`):
+
+```bash
+# 1. Entorno y datos
+.\uv-sync.ps1                       # Windows (en Linux/macOS: uv sync)
+cp .env_template .env               # y rellenar OPENAI_API_KEY
+# copiar la carpeta de datos de la actividad en datos/ (sección «Datos»)
+
+# 2. Levantar el motor
+docker compose up -d                # Qdrant v1.20.3 en http://localhost:6333
+
+# 3. Ingerir (embeddings con caché + upsert idempotente + espera de indexación)
+python -m aurum ingestar --representaciones titulo completo
+
+# 4. Evaluar: métricas de desarrollo, baseline BM25, fidelidad ANN y latencia
+python -m aurum evaluar --representaciones titulo completo
+
+# 5. Eventos, duplicados y resultados (por cada representación)
+python -m aurum eventos     --representacion completo
+python -m aurum duplicados  --representacion completo
+python -m aurum resultados  --representacion completo
+
+# 6. Pruebas
+python -m pytest tests
+
+# 7. Limpiar (borra solo las colecciones aurum__*; sin --confirmar no borra nada)
+python -m aurum limpiar --confirmar
+docker compose down                 # añadir -v para borrar también el volumen de datos
+```
+
+`python` es el del entorno virtual (`.\.venv\Scripts\python.exe` en Windows, o con el entorno activado). Todas las órdenes aceptan `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). Ayuda: `python -m aurum --help`.
+
+| Paso | Tiempo aproximado en el equipo de desarrollo (i7-6700HQ, 16 GB) |
+|---|---|
+| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez; segundos después (caché) |
+| `ingestar`, modelo local, dos representaciones | ~15 min `titulo` + ~80 min `completo` la primera vez (CPU) |
+| `evaluar` | ~1 min |
+| `eventos`, `duplicados`, `resultados` | segundos cada una |
+
+### Dónde quedan los resultados
+
+```
+resultados/
+├── resultados_busqueda.csv        ← entregables oficiales: configuración elegida en config.toml
+├── resultados_duplicados.csv
+├── metricas_desarrollo.json          (incluye la comparativa de todas las configuraciones)
+├── consultas_filtradas.json
+├── <proveedor>__<representacion>/ ← los mismos ficheros para cada configuración probada,
+│                                     más resultados_duplicados__<regla>.csv por variante de regla
+└── experimentos/                  ← detalle: métricas por consulta, IDs recuperados, eventos, duplicados
+```
+
+### Formato de los JSON de `resultados/experimentos/`
+
+Para analizar los resultados con un script propio, conviene conocer su estructura. Un caso real: durante el desarrollo, un script de análisis supuso que `por_consulta` era una lista y falló, porque es un **diccionario indexado por `query_id`** (ver [Investigación y desarrollo](docs/01-investigacion-y-desarrollo.md#4-incidencias-del-entorno)).
+
+| Fichero | Claves principales |
+|---|---|
+| `ingesta__<coleccion>.json` | `coleccion`, `proveedor`, `modelo`, `dimension`, `representacion`, `productos`, `textos_calculados_en_esta_ejecucion`, `llamadas_api`, `segundos_embeddings`, `segundos_ingesta`, `estado_final` (estado, puntos, vectores indexados, segmentos), `entorno` |
+| `evaluacion__<coleccion>.json` | `media` (`ndcg_at_10`, `recall_at_10`, `mrr_at_10`, `juzgados_en_top10`); `por_consulta`: **diccionario** `{query_id: {consulta, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10, recuperados}}`, con `recuperados` = lista ordenada de `product_id`; `fidelidad_ann`; `latencia`; `configuracion`; `entorno` |
+| `evaluacion__bm25__<representacion>.json` | `media`, `por_consulta` (mismo formato) y `configuracion` |
+| `comparativa__<proveedor>.json` | **Lista** de sistemas: `{sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, más `fidelidad_ann`, `p50_ms` y `p95_ms` en los densos |
+| `eventos__<coleccion>.json` | Recuentos (`recuento_inicial`, tras cada ejecución y esperado), `idempotente`, `operaciones` por tipo, `verificacion` (lista: `sequence`, `tipo`, `product_id`, `visible_por_id_ms`, `visible_por_busqueda_ms`) y `fallos_de_visibilidad` |
+| `duplicados__<coleccion>.json` | `regla_elegida`, `delta_lexico`, `reglas_calibradas_en_desarrollo` (por regla: `umbral`, TP/FP/FN/TN, `precision`, `recall`, `f1`, `errores`, `barrido`), `casos_desarrollo` y `casos_evaluacion` (listas: `incoming_id`, `titulo_alta`, `top`, `score`, `margen`, `es_duplicado`, `referencia`) |
+
+`<coleccion>` es `aurum__<proveedor>__<representacion>`. `metricas_desarrollo.json`, en la raíz de `resultados/` y en cada carpeta de configuración, reúne las métricas medias, la latencia, la fidelidad ANN, el baseline BM25 y la `comparativa` de todas las configuraciones evaluadas.
+
+Ejemplo de lectura en Python:
+
+```python
+import json
+ev = json.load(open("resultados/experimentos/evaluacion__aurum__openai__completo.json", encoding="utf-8"))
+for query_id, c in ev["por_consulta"].items():
+    print(query_id, c["consulta"], round(c["ndcg_at_10"], 3), c["recuperados"][:3])
+```
+
+### Fallos previsibles
+
+| Síntoma | Causa y solución |
+|---|---|
+| `Qdrant no responde en http://localhost:6333` | El contenedor no está levantado: `docker compose up -d` (y Docker Desktop arrancado) |
+| `Falta OPENAI_API_KEY` u `OpenAI rechaza la clave` | Clave ausente, caducada o sin saldo en `.env`; o usar `--proveedor local` |
+| `No se encuentra ...\datos\...` | Falta la carpeta `datos/` (sección «Datos») |
+| `La colección ... no existe o está vacía` | Ejecutar antes `ingestar` con el mismo proveedor y representación |
+| `La colección no quedó lista a tiempo` | Qdrant no terminó de indexar en `espera_indexacion_s`; repetir o ampliar el tiempo en `config.toml` |
+| `... tiene dimensión X y el modelo produce Y` | La colección se creó con otro modelo: `ingestar --recrear` |
+
+## Datos
+
+La carpeta `datos/` **no se versiona**: contiene el material que entrega el docente para la actividad (catálogo, consultas, eventos y altas), y el repositorio es público. Además, así el corrector puede ejecutar el sistema con sus propios ficheros.
+
+Antes de ejecutar nada, copia la carpeta de datos de la actividad en la raíz del repositorio, con esta ruta relativa:
+
+```
+datos/
+├── catalogo_productos.csv.gz
+├── catalogo_muestra.csv
+├── consultas_desarrollo.csv
+├── relevancias_desarrollo.csv
+├── consultas_evaluacion.csv
+├── consultas_filtradas.csv
+├── eventos_catalogo.csv
+├── altas_desarrollo.csv
+├── altas_evaluacion.csv
+└── manifest.json
+```
+
+`manifest.json` contiene los checksums SHA-256 de cada fichero, que permiten comprobar que los datos son los esperados.
+
+## Entorno de Python en Windows: scripts `uv-*.ps1`
+
+Las órdenes de referencia del proyecto son las de `uv` (`uv add`, `uv sync`…). En Windows, las que instalan paquetes en el `.venv` se ejecutan a través de un script de la raíz del repositorio, **lanzado desde la propia raíz**:
+
+| Orden de referencia | En Windows |
+|---|---|
+| `uv add paquete` | `.\uv-add.ps1 paquete` |
+| `uv sync [opciones]` | `.\uv-sync.ps1 [opciones]` |
+| `uv remove paquete` | `.\uv-remove.ps1 paquete` |
+| `uv run …` | `.\uv-run.ps1 …` |
+| `uv pip install …` | `.\uv-pip-install.ps1 …` |
+| `uv pip sync requirements.txt` | `.\uv-pip-sync.ps1 requirements.txt` |
+
+**Por qué.** Por defecto, `uv` guarda su caché en el perfil del usuario (`%LOCALAPPDATA%\uv\cache`, en la unidad `C:`). Si el repositorio está en otra unidad, la caché y el `.venv` quedan en unidades distintas: `uv` no puede crear *hardlinks* y copia cada paquete. Con librerías grandes como `torch`, eso supone más tiempo y espacio en cada instalación. Los scripts fijan `UV_CACHE_DIR` en `<unidad actual>\.uv-cache` antes de llamar a `uv`, de modo que caché y entorno comparten unidad.
+
+En Linux o macOS, o si el repositorio está en la misma unidad que el perfil, pueden usarse directamente las órdenes de `uv`.
+
+**Salida redirigida.** Los scripts pueden lanzarse redirigiendo su salida de errores (`*>`, `2>` o `2>&1`) y devuelven el código de salida de `uv`. En PowerShell 5.1, la primera línea de progreso de `uv` («Resolved N packages…») aparece en el registro con formato de error (`NativeCommandError`), pero es solo presentación: la orden termina con normalidad. Una versión anterior de los scripts se cortaba en ese caso; el problema y su solución están en [Investigación y desarrollo](docs/01-investigacion-y-desarrollo.md#4-incidencias-del-entorno).
+
+## Instalación
+
+Todo lo que se instala sale de ficheros versionados: no hay que instalar nada a mano aparte de los requisitos.
+
+### 1. Dependencias de Python
+
+Están declaradas en `pyproject.toml` y fijadas en `uv.lock`. Se instalan con:
+
+```powershell
+.\uv-sync.ps1        # Windows (ver sección anterior)
+```
+
+```bash
+uv sync              # Linux / macOS
+```
+
+| Paquete | Para qué se usa |
+|---|---|
+| `sentence-transformers` | Calcular los embeddings locales. Instala también `torch` (versión CPU) y `transformers` |
+| `openai` | Calcular los embeddings con la API de OpenAI |
+| `qdrant-client` | SDK nativo de Qdrant: colecciones, ingesta, búsqueda y filtros |
+| `pandas` | Leer y preparar los CSV de `datos/` |
+| `python-dotenv` | Cargar las variables de `.env` |
+| `pytest` (solo desarrollo) | Pruebas automáticas de `tests/` |
+| `markdown` (solo para el informe, con `uv run --with`) | Convertir `informe/informe.md` a HTML antes de imprimirlo a PDF |
+
+La primera instalación descarga `torch`, que es grande (cientos de MB): puede tardar varios minutos.
+
+### 2. Modelo de embeddings local
+
+| Modelo | Dimensión | Longitud máxima | Tamaño en disco |
+|---|---|---|---|
+| `intfloat/multilingual-e5-small` | 384 | 512 tokens | ~470 MB |
+
+No hay que descargarlo a mano: `sentence-transformers` lo descarga de Hugging Face la primera vez que se usa y lo guarda en su caché, fuera del repositorio (por defecto, `~/.cache/huggingface`; en Windows, `C:\Users\<usuario>\.cache\huggingface`). Las ejecuciones siguientes lo reutilizan sin conexión.
+
+### 3. Qdrant
+
+Se ejecuta en Docker con la imagen oficial `qdrant/qdrant`, fijada en la versión `v1.20.3` (unos 270 MB). Docker la descarga automáticamente la primera vez que se levanta el servicio.
+
+### 4. Variables de entorno
+
+```bash
+cp .env_template .env    # y rellenar los valores
+```
+
+| Variable | Obligatoria | Uso |
+|---|---|---|
+| `OPENAI_API_KEY` | Solo para la configuración de OpenAI | Calcular embeddings con `text-embedding-3-small`. Sin ella, la configuración local funciona igualmente |
+
+## Caché de embeddings y control de costes
+
+Calcular embeddings es la operación más cara del sistema: con OpenAI cuesta dinero por cada texto enviado, y en local consume minutos de CPU. Por eso los embeddings del catálogo se calculan **una sola vez por configuración** y se guardan en `cache/embeddings/`, una carpeta que no se versiona.
+
+- **Ingestas repetidas sin coste.** Repetir la ingesta en Qdrant, o reconstruir la colección desde cero, lee los vectores de la caché en lugar de volver a llamar a la API. Solo se pagan los textos que no estaban calculados.
+- **Sin costes inesperados para el corrector.** El coste de OpenAI se paga una vez, en la primera ejecución; las siguientes no generan llamadas a la API para el catálogo.
+- **Reproducibilidad.** La caché se identifica por modelo y por el texto codificado: si cambia el modelo o la forma de construir el texto, se calculan embeddings nuevos en lugar de reutilizar unos que ya no corresponden.
+
+Para forzar un cálculo desde cero, basta con borrar `cache/embeddings/`.

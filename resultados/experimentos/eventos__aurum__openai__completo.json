@@ -1,0 +1,185 @@
+{
+  "coleccion": "aurum__openai__completo",
+  "recuento_inicial": 15000,
+  "recuento_tras_1a_ejecucion": 15000,
+  "recuento_tras_2a_ejecucion": 15000,
+  "recuento_esperado": 15000,
+  "idempotente": true,
+  "operaciones": {
+    "actualizacion": 8,
+    "eliminacion": 8,
+    "alta": 8
+  },
+  "verificacion": [
+    {
+      "sequence": 1,
+      "tipo": "actualizacion",
+      "product_id": "B000G3T55M",
+      "visible_por_id_ms": 8.360400010133162,
+      "visible_por_busqueda_ms": 57.55040000076406
+    },
+    {
+      "sequence": 2,
+      "tipo": "actualizacion",
+      "product_id": "B07NV4L2W5",
+      "visible_por_id_ms": 13.572800002293661,
+      "visible_por_busqueda_ms": 56.67280001216568
+    },
+    {
+      "sequence": 3,
+      "tipo": "actualizacion",
+      "product_id": "B00BEFAR80",
+      "visible_por_id_ms": 11.784500005887821,
+      "visible_por_busqueda_ms": 60.82090002018958
+    },
+    {
+      "sequence": 4,
+      "tipo": "actualizacion",
+      "product_id": "B076HKFZ8N",
+      "visible_por_id_ms": 12.018300010822713,
+      "visible_por_busqueda_ms": 50.29290000675246
+    },
+    {
+      "sequence": 5,
+      "tipo": "actualizacion",
+      "product_id": "B07JYHSK27",
+      "visible_por_id_ms": 10.70770001388155,
+      "visible_por_busqueda_ms": 47.09539999021217
+    },
+    {
+      "sequence": 6,
+      "tipo": "actualizacion",
+      "product_id": "B07N379P73",
+      "visible_por_id_ms": 7.6277999905869365,
+      "visible_por_busqueda_ms": 31.126599991694093
+    },
+    {
+      "sequence": 7,
+      "tipo": "actualizacion",
+      "product_id": "B08JCQP3JW",
+      "visible_por_id_ms": 9.530099981930107,
+      "visible_por_busqueda_ms": 48.90439999871887
+    },
+    {
+      "sequence": 8,
+      "tipo": "actualizacion",
+      "product_id": "B077FZDNJ2",
+      "visible_por_id_ms": 8.136199990985915,
+      "visible_por_busqueda_ms": 41.28209999180399
+    },
+    {
+      "sequence": 9,
+      "tipo": "eliminacion",
+      "product_id": "B081JP8CC6",
+      "visible_por_id_ms": 8.748000022023916,
+      "visible_por_busqueda_ms": 36.28309999476187
+    },
+    {
+      "sequence": 10,
+      "tipo": "eliminacion",
+      "product_id": "B07GWRF23V",
+      "visible_por_id_ms": 7.889000000432134,
+      "visible_por_busqueda_ms": 35.24329999345355
+    },
+    {
+      "sequence": 11,
+      "tipo": "eliminacion",
+      "product_id": "B07XZBXCNB",
+      "visible_por_id_ms": 9.554499993100762,
+      "visible_por_busqueda_ms": 49.93459998513572
+    },
+    {
+      "sequence": 12,
+      "tipo": "eliminacion",
+      "product_id": "B07S7B3SN2",
+      "visible_por_id_ms": 12.788299995008856,
+      "visible_por_busqueda_ms": 37.711900018621236
+    },
+    {
+      "sequence": 13,
+      "tipo": "eliminacion",
+      "product_id": "8417441271",
+      "visible_por_id_ms": 11.11049999599345,
+      "visible_por_busqueda_ms": 40.86010000901297
+    },
+    {
+      "sequence": 14,
+      "tipo": "eliminacion",
+      "product_id": "B00JOH9FRO",
+      "visible_por_id_ms": 10.2199999964796,
+      "visible_por_busqueda_ms": 57.72800001432188
+    },
+    {
+      "sequence": 15,
+      "tipo": "eliminacion",
+      "product_id": "B07RL2XB4V",
+      "visible_por_id_ms": 10.17850000062026,
+      "visible_por_busqueda_ms": 36.26930000609718
+    },
+    {
+      "sequence": 16,
+      "tipo": "eliminacion",
+      "product_id": "B01JADTEKE",
+      "visible_por_id_ms": 8.988299989141524,
+      "visible_por_busqueda_ms": 37.568400002783164
+    },
+    {
+      "sequence": 17,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-001",
+      "visible_por_id_ms": 10.273699997924268,
+      "visible_por_busqueda_ms": 37.45089998119511
+    },
+    {
+      "sequence": 18,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-002",
+      "visible_por_id_ms": 9.819800005061552,
+      "visible_por_busqueda_ms": 36.49739999673329
+    },
+    {
+      "sequence": 19,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-003",
+      "visible_por_id_ms": 14.944599999580532,
+      "visible_por_busqueda_ms": 42.595300008542836
+    },
+    {
+      "sequence": 20,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-004",
+      "visible_por_id_ms": 10.553800006164238,
+      "visible_por_busqueda_ms": 45.2553000068292
+    },
+    {
+      "sequence": 21,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-005",
+      "visible_por_id_ms": 11.7002000042703,
+      "visible_por_busqueda_ms": 44.171700021252036
+    },
+    {
+      "sequence": 22,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-006",
+      "visible_por_id_ms": 19.174700020812452,
+      "visible_por_busqueda_ms": 53.94250000244938
+    },
+    {
+      "sequence": 23,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-007",
+      "visible_por_id_ms": 12.618100008694455,
+      "visible_por_busqueda_ms": 69.78789999266155
+    },
+    {
+      "sequence": 24,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-008",
+      "visible_por_id_ms": 12.761899997713044,
+      "visible_por_busqueda_ms": 46.63060000166297
+    }
+  ],
+  "fallos_de_visibilidad": [],
+  "nota": "upsert y delete se envían con wait=True: Qdrant confirma tras aplicar la operación; las lecturas se repiten hasta 10 s antes de declarar un fallo"
+}

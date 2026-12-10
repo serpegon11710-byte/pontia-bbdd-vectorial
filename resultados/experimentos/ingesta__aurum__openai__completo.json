@@ -1,0 +1,28 @@
+{
+  "coleccion": "aurum__openai__completo",
+  "proveedor": "openai",
+  "modelo": "text-embedding-3-small",
+  "dimension": 1536,
+  "representacion": "completo",
+  "productos": 15000,
+  "textos_calculados_en_esta_ejecucion": 0,
+  "llamadas_api": 0,
+  "segundos_embeddings": 41.3,
+  "segundos_ingesta": 22.3,
+  "estado_final": {
+    "coleccion": "aurum__openai__completo",
+    "estado": "green",
+    "puntos": 15000,
+    "esperados": 15000,
+    "vectores_indexados": 15000,
+    "segmentos": 4
+  },
+  "entorno": {
+    "fecha": "2026-12-10T13:39:31",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "qdrant_client": null,
+    "qdrant_url": "http://localhost:6333"
+  }
+}
