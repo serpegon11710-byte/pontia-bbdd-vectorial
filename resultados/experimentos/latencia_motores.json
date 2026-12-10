@@ -1,0 +1,95 @@
+{
+  "fecha": "2026-12-10T23:23:50",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+  "consultas": 24,
+  "repeticiones": 20,
+  "top_k": 10,
+  "configuraciones": [
+    {
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "coleccion": "aurum__openai__titulo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000
+      },
+      "qdrant": {
+        "p50_ms": 33.950649999951565,
+        "p95_ms": 55.552520000537704,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 246.64195000013933,
+        "p95_ms": 384.2888349997793,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "openai",
+      "representacion": "completo",
+      "coleccion": "aurum__openai__completo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000
+      },
+      "qdrant": {
+        "p50_ms": 31.795949999832374,
+        "p95_ms": 54.847014999859326,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 239.33609999949113,
+        "p95_ms": 347.048260000156,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "local",
+      "representacion": "titulo",
+      "coleccion": "aurum__local__titulo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000
+      },
+      "qdrant": {
+        "p50_ms": 30.115000000478176,
+        "p95_ms": 50.6928799997695,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 236.4393999996537,
+        "p95_ms": 347.7793799992014,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "local",
+      "representacion": "completo",
+      "coleccion": "aurum__local__completo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000
+      },
+      "qdrant": {
+        "p50_ms": 31.727049999972223,
+        "p95_ms": 51.24386499992397,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 241.1319499997262,
+        "p95_ms": 389.0477499999634,
+        "mediciones": 480
+      }
+    }
+  ],
+  "que_mide": "búsqueda top-10 sin filtro con el vector ya calculado; los dos servidores en Docker, por HTTP, en el mismo equipo; motores alternados consulta a consulta",
+  "entorno": {
+    "motor": "qdrant y chroma",
+    "qdrant_client": null,
+    "qdrant_url": "http://localhost:6333",
+    "chromadb_client": "1.5.9",
+    "chroma_servidor": "1.0.0",
+    "chroma_url": "http://localhost:8000"
+  }
+}

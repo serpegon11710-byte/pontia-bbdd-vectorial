@@ -63,7 +63,7 @@ Otros ficheros:
 | [`aurum/__main__.py`](../aurum/__main__.py) | Punto de entrada `python -m aurum` y traducción de los errores previstos a mensajes y código de salida 2 |
 | [`scripts/explorar_datos.py`](../scripts/explorar_datos.py) | Exploración inicial de los datos (sección 1) |
 | [`scripts/analizar_errores.py`](../scripts/analizar_errores.py) | nDCG por consulta y top-10 con etiquetas ESCI, para atribuir errores (prueba 6 de [Pruebas con OpenAI](03-pruebas-openai.md)) |
-| [`tests/`](../tests/) | 20 pruebas automáticas (`pytest`): datos, embeddings y métricas, y Qdrant (idempotencia, lotes, filtros, mutaciones, formato, colección vacía y limpieza). Las de Qdrant usan una colección temporal propia. Desde la entrega 4, si Qdrant no está levantado terminan en error en vez de saltarse, y se ejecutan en GitHub Actions en cada push ([Integración continua](07-integracion-continua.md)) |
+| [`tests/`](../tests/) | 20 pruebas automáticas (`pytest`): datos, embeddings y métricas, y Qdrant (idempotencia, lotes, filtros, mutaciones, formato, colección vacía y limpieza). Las de Qdrant usan una colección temporal propia. Desde la entrega 4, si Qdrant no está levantado terminan en error en vez de saltarse, y se ejecutan en GitHub Actions en cada push ([Integración continua](07-integracion-continua.md)); la entrega 5 añade las de Chroma y la regla del motor seleccionado |
 
 ## 4. Incidencias del entorno
 

@@ -15,6 +15,8 @@ Ambas se comparan con el **baseline léxico BM25** sobre el mismo texto, para se
 
 Parámetros fijos en todas las configuraciones: métrica coseno con vectores de norma 1, HNSW con `m=16`, `ef_construct=128` y `hnsw_ef=128`, y `top_k=10`.
 
+**Motor (entrega 5).** El mismo protocolo se repite en una segunda base de datos vectorial, Chroma, con los mismos vectores (de la caché) y los mismos parámetros de HNSW. Con 2 motores, 2 proveedores y 2 representaciones resultan 8 configuraciones; el detalle está en [Chroma como segundo motor](08-chroma.md). Donde este documento dice «Qdrant», en Chroma se aplica lo equivalente: el criterio de la prueba 1 es el recuento (Chroma no expone un estado de indexación) y el oráculo de la prueba 4 es una búsqueda exacta en Python (Chroma no tiene `exact=True`). La latencia de los dos motores se compara además en una medición conjunta, en la misma sesión (`scripts/medir_latencia.py`).
+
 ## 2. Pruebas
 
 Cada prueba se ejecuta con una orden de `python -m aurum`; los resultados detallados (configuración, métricas e IDs recuperados) se guardan en `resultados/experimentos/`.

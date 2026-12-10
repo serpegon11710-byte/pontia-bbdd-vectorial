@@ -1,0 +1,24 @@
+[
+  {
+    "sistema": "Chroma · openai · titulo",
+    "motor": "chroma",
+    "ndcg_at_10": 0.5797224778226375,
+    "recall_at_10": 0.19927576903383354,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.575,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 224.81085000026724,
+    "p95_ms": 342.1750350001276
+  },
+  {
+    "sistema": "Chroma · openai · completo",
+    "motor": "chroma",
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6125,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 199.97809999995297,
+    "p95_ms": 271.2818150002477
+  }
+]

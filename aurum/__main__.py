@@ -11,11 +11,15 @@ from aurum import config
 
 def _parser() -> argparse.ArgumentParser:
     cfg = config.cargar()
-    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant")
+    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant y Chroma")
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="orden", required=True)
 
+    def motor(sp):
+        sp.add_argument("--motor", default=cfg["motor"]["por_defecto"], choices=["qdrant", "chroma"], help="base de datos vectorial")
+
     def comunes(sp, varias_repr: bool = False):
+        motor(sp)
         sp.add_argument("--proveedor", default=cfg["embeddings"]["proveedor"], choices=["openai", "local"])
         if varias_repr:
             sp.add_argument("--representaciones", nargs="+", default=cfg["representacion"]["comparadas"])
@@ -23,7 +27,7 @@ def _parser() -> argparse.ArgumentParser:
             sp.add_argument("--representacion", default=cfg["representacion"]["final"])
         sp.add_argument("--muestra", action="store_true", help="usar catalogo_muestra.csv (1.500 productos)")
 
-    sp = sub.add_parser("ingestar", help="calcular embeddings (con caché) e ingerir en Qdrant")
+    sp = sub.add_parser("ingestar", help="calcular embeddings (con caché) e ingerir en el motor")
     comunes(sp, varias_repr=True)
     sp.add_argument("--recrear", action="store_true", help="borrar y reconstruir la colección desde cero")
 
@@ -46,6 +50,7 @@ def _parser() -> argparse.ArgumentParser:
     comunes(sp)
 
     sp = sub.add_parser("limpiar", help="borrar las colecciones de la actividad (desactivado sin --confirmar)")
+    motor(sp)
     sp.add_argument("--confirmar", action="store_true")
     return p
 

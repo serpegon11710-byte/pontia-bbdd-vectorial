@@ -1,4 +1,4 @@
-# Integración continua (entrega 4)
+# Integración continua (entrega 4, ampliada en la entrega 5)
 
 Las pruebas automáticas de `tests/` se ejecutan en GitHub Actions en cada push a `main`, en cada pull request y a mano desde la pestaña *Actions* del repositorio. El estado de la última ejecución se ve en la insignia del README y en la pestaña *Actions*.
 
@@ -42,3 +42,22 @@ pytest informa de los fallos de un fixture como *errores* (no como pruebas falli
 - **Qué pasó:** Qdrant arrancó y respondió, pero `pytest` no pudo cargar `tests/conftest.py` porque no encontraba el paquete `aurum`, y terminó con código 4 sin ejecutar ninguna prueba.
 - **Causa:** el workflow llamaba al ejecutable `pytest` a secas, que no añade la raíz del repositorio a `sys.path`. La prueba previa en el equipo se hizo con `python -m pytest`, como indica el README, que sí la añade; por eso allí funcionó.
 - **Solución:** el workflow usa `uv run python -m pytest`, la misma orden que el README.
+
+## Ampliación con Chroma (entrega 5)
+
+Con Chroma como segundo motor ([Chroma como segundo motor](08-chroma.md)), el workflow cambia así:
+
+- Levanta también **Chroma** como contenedor de servicio (`chromadb/chroma:1.5.9`, la versión de `docker-compose.yml`) y espera a que responda en `/api/v2/heartbeat`, igual que con Qdrant.
+- Ejecuta las pruebas **dos veces**, una con `AURUM_MOTOR=qdrant` y otra con `AURUM_MOTOR=chroma` (matriz `motor`). Los dos motores están levantados en ambas ejecuciones, así que las pruebas de los dos se ejecutan siempre.
+
+La regla de la entrega 4 se generaliza al **motor seleccionado** (`AURUM_MOTOR` o, si no está definida, `[motor] por_defecto` de `config.toml`): si no responde, sus pruebas terminan en error; si el que no responde es el otro motor, sus pruebas se saltan. La regla está en `motor_no_disponible`, en `tests/conftest.py`.
+
+**Pruebas antes de publicar (2026-12-11)**, en el equipo de desarrollo, con los 40 tests (aquí con la carpeta `datos/`, por eso no se salta ninguno):
+
+| Caso | Resultado |
+|---|---|
+| `uv sync --locked` | Correcto |
+| Motor por defecto (Qdrant), los dos motores levantados | 40 correctas |
+| `AURUM_MOTOR=chroma`, los dos levantados | 40 correctas |
+| `AURUM_MOTOR=chroma` y Chroma sin servicio (`CHROMA_URL` a un puerto cerrado) | Las 11 pruebas de Chroma terminan en error («chroma es el motor seleccionado y no responde») y `pytest` devuelve 1 |
+| Motor por defecto (Qdrant) y Chroma sin servicio | Las 11 pruebas de Chroma se saltan («chroma no está levantado y no es el motor seleccionado»); 29 correctas y `pytest` devuelve 0 |

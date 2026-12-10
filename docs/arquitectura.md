@@ -19,6 +19,7 @@ flowchart LR
         LEX["lexico.py<br/>baseline BM25"]
         MET["metricas.py<br/>nDCG, Recall, MRR"]
         ORD["ordenes.py<br/>ingestar, evaluar, eventos,<br/>duplicados, resultados"]
+        MOT["motores.py<br/>interfaz común:<br/>MotorQdrant · MotorChroma"]
     end
 
     CACHE[("cache/embeddings/<br/>SQLite")]
@@ -27,6 +28,7 @@ flowchart LR
 
     subgraph Docker["Docker"]
         QD[("Qdrant v1.20.3<br/>colecciones aurum__proveedor__representacion<br/>HNSW coseno, índices de payload")]
+        CH[("Chroma 1.5.9<br/>mismas colecciones<br/>HNSW coseno, filtro where")]
     end
 
     RES["resultados/<br/>búsqueda, duplicados, métricas,<br/>experimentos/"]
@@ -39,13 +41,15 @@ flowchart LR
     EMB <--> CACHE
     EMB -.->|"proveedor = openai"| API
     EMB -.->|"proveedor = local"| HF
-    EMB --> ALM
+    EMB --> ORD
+    ORD -->|"--motor"| MOT
+    MOT -->|"qdrant"| ALM
+    MOT -->|"qdrant"| BUS
     ALM -->|"upsert por record_id"| QD
-    ORD --> ALM
-    ORD --> BUS
-    ORD --> LEX
     BUS -->|"query_points + filtro"| QD
-    BUS --> MET
+    MOT -->|"chroma: upsert, query + where<br/>(chromadb-client, HTTP)"| CH
+    ORD --> LEX
+    ORD --> MET
     LEX --> MET
     ORD --> RES
 ```
@@ -57,3 +61,4 @@ flowchart LR
 3. **Mutaciones** (`eventos`): altas, actualizaciones y bajas se aplican con `upsert` y `delete` sobre el mismo `record_id`, y se verifica su visibilidad por ID y por búsqueda.
 4. **Duplicados** (`duplicados`): cada alta se codifica y se compara con sus 5 vecinos más próximos; la regla calibrada en desarrollo decide si es duplicado y de qué producto.
 5. **Resultados**: cada orden escribe en `resultados/<proveedor>__<representacion>/` y en `resultados/experimentos/`; la configuración final de `config.toml` publica además los ficheros oficiales en la raíz de `resultados/`.
+6. **Motor** (entrega 5): las órdenes trabajan con la interfaz de `motores.py`, así que todo el flujo anterior se ejecuta igual en Qdrant o en Chroma (`--motor`). Los resultados de Chroma llevan el prefijo `chroma__` y nunca sustituyen a los oficiales. Detalle en [Chroma como segundo motor](08-chroma.md).
