@@ -15,6 +15,7 @@ git tag -n                            # lista las etiquetas con su título
 |---|---|---|---|
 | 1 | Entrega 1: ejercicio completo con OpenAI y modelo local | `entrega-1-openai-local` | Qdrant en Docker con dos proveedores de embeddings (OpenAI `text-embedding-3-small` y `intfloat/multilingual-e5-small` en local) y dos representaciones textuales cada uno, frente a un baseline BM25; ingesta idempotente, búsqueda con filtro de marca, eventos, duplicados, métricas, atribución de errores, comparación entre modelos, resultados e informe |
 | 2 | Entrega 2: aplicación en Docker con torch y selección de proveedor | `entrega-2-docker` | Aplicación en contenedor (imagen `aurum:cpu`, con `torch` para CPU) y variable `AURUM_PROVEEDOR` para elegir el proveedor de embeddings |
+| 3 | Entrega 3: imagen de la aplicación publicada en ghcr.io | `entrega-3-ghcr` | Imagen ya construida y pública en `ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial`, descargable sin construirla |
 
 La entrega 1 es la presentada dentro del plazo; las siguientes son ampliaciones posteriores sobre el mismo repositorio.
 
@@ -56,10 +57,11 @@ En Windows: `.\uv-run.ps1 --with markdown python scripts/generar_informe.py` (ve
 | [Pruebas con OpenAI](docs/03-pruebas-openai.md) | Resultados del protocolo con `text-embedding-3-small` |
 | [Pruebas con el modelo local](docs/04-pruebas-modelo-local.md) | Instalación del modelo `multilingual-e5-small`, resultados del protocolo y comparación con OpenAI |
 | [Integrar torch en Docker](docs/05-torch-en-docker.md) | Aplicación en contenedor con `torch` y selección de proveedor (entrega 2) |
+| [Generación de la imagen](docs/06-generacion-imagen.md) | Construcción y publicación de la imagen en `ghcr.io` (entrega 3) |
 
 ## Requisitos
 
-- Docker, para ejecutar Qdrant (y la aplicación, en el modo 2).
+- Docker, para ejecutar Qdrant (y la aplicación, en los modos 2 y 3).
 - Para ejecutar la aplicación en el equipo (modo 1): Python 3.13 y [uv](https://docs.astral.sh/uv/).
 
 ## Modos de ejecución
@@ -70,8 +72,9 @@ El sistema tiene dos piezas: **Qdrant**, la base de datos vectorial, que siempre
 |---|---|---|---|
 | 1. Trabajar en local | Docker | En el equipo, con uv | Python 3.13, uv y Docker |
 | 2. Construir la imagen | Docker | Contenedor construido a partir del `Dockerfile` del repositorio | Docker |
+| 3. Descargar la imagen | Docker | Contenedor con la imagen publicada en `ghcr.io` | Docker |
 
-En ambos modos, la aplicación puede calcular los embeddings con dos proveedores: **OpenAI** (`text-embedding-3-small`, requiere `OPENAI_API_KEY`) o **local** (`intfloat/multilingual-e5-small`, con `torch` en CPU y sin claves). El proveedor por defecto es el de `config.toml` (`openai`); se cambia sin editarlo con la variable `AURUM_PROVEEDOR=local` (en `.env` o con `-e` en Docker), y la opción `--proveedor` de cada orden prevalece sobre ambos.
+En los tres modos, la aplicación puede calcular los embeddings con dos proveedores: **OpenAI** (`text-embedding-3-small`, requiere `OPENAI_API_KEY`) o **local** (`intfloat/multilingual-e5-small`, con `torch` en CPU y sin claves). El proveedor por defecto es el de `config.toml` (`openai`); se cambia sin editarlo con la variable `AURUM_PROVEEDOR=local` (en `.env` o con `-e` en Docker), y la opción `--proveedor` de cada orden prevalece sobre ambos.
 
 ### 1. Trabajar en local
 
@@ -191,6 +194,27 @@ docker compose run --rm -e AURUM_PROVEEDOR=local app ingestar --representaciones
 - Dentro de la red de Docker, la aplicación llega a Qdrant como `http://qdrant:6333` (variable `QDRANT_URL`, fijada en `docker-compose.yml`).
 - En la imagen no entra nada fuera de la lista blanca de `.dockerignore`: ni `.env`, ni datos, ni caché.
 - Sin argumentos, el contenedor muestra la ayuda: `docker compose run --rm app`.
+
+### 3. Descargar la imagen
+
+Como el modo 2, pero sin construir nada: la imagen ya construida (2,2 GB) se descarga del registro de contenedores de GitHub, donde es pública. Detalle en [Generación de la imagen](docs/06-generacion-imagen.md).
+
+```bash
+# 1. Configuración y datos (igual que en el modo 1)
+cp .env_template .env               # OPENAI_API_KEY; opcional: AURUM_PROVEEDOR=local
+# copiar la carpeta de datos de la actividad en datos/ (sección «Datos»)
+
+# 2. Descargar la imagen y darle el nombre que usa docker-compose.yml
+docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu
+docker tag ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu aurum:cpu
+
+# 3. Qdrant y las mismas órdenes del modo 2 (no construye nada: la imagen ya existe)
+docker compose up -d
+docker compose run --rm app ingestar --representaciones titulo completo
+docker compose run --rm app evaluar --representaciones titulo completo
+```
+
+El resto de órdenes y opciones son las del modo 2.
 
 ## Datos
 
