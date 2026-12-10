@@ -14,3 +14,5 @@
 **/*.py[cod]
 # Genera el PDF del informe con Edge o Chrome: no se ejecuta en el contenedor.
 scripts/generar_informe.py
+# Dibuja las gráficas con matplotlib, que no está en la imagen: se ejecuta con uv run --with.
+scripts/graficas_comparativa.py

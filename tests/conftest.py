@@ -56,14 +56,21 @@ def productos_falsos(n: int = 20) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+def motor_no_disponible(nombre: str, error: Exception):
+    """Regla para un motor que no responde: si es el seleccionado (AURUM_MOTOR o config.toml),
+    sus pruebas terminan en error, para que un motor caído no dé un resultado correcto sin haber
+    probado nada; si es el otro motor, se saltan."""
+    if config.cargar()["motor"]["por_defecto"] == nombre:
+        pytest.fail(f"{nombre} es el motor seleccionado y no responde: {error}")
+    pytest.skip(f"{nombre} no está levantado y no es el motor seleccionado")
+
+
 @pytest.fixture
 def qdrant():
-    """Qdrant es el motor de la aplicación: si no responde, sus pruebas fallan en vez de saltarse,
-    para que un motor caído no dé un resultado correcto sin haber probado nada."""
     try:
         return almacen.conectar()
     except almacen.MotorNoDisponible as e:
-        pytest.fail(f"Qdrant es el motor de la aplicación y no responde: {e}")
+        motor_no_disponible("qdrant", e)
 
 
 @pytest.fixture

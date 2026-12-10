@@ -1,0 +1,114 @@
+[
+  {
+    "motor": "qdrant",
+    "proveedor": "openai",
+    "representacion": "titulo",
+    "ndcg_at_10": 0.5797224778226375,
+    "recall_at_10": 0.19927576903383354,
+    "mrr_at_10": 0.875,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 33.950649999951565,
+    "p95_ms": 55.552520000537704,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "openai",
+    "representacion": "completo",
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 31.795949999832374,
+    "p95_ms": 54.847014999859326,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "titulo",
+    "ndcg_at_10": 0.5395278962492243,
+    "recall_at_10": 0.19867757690338333,
+    "mrr_at_10": 0.6458333333333333,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 30.115000000478176,
+    "p95_ms": 50.6928799997695,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 31.727049999972223,
+    "p95_ms": 51.24386499992397,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "openai",
+    "representacion": "titulo",
+    "ndcg_at_10": 0.5797224778226375,
+    "recall_at_10": 0.19927576903383354,
+    "mrr_at_10": 0.875,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 246.64195000013933,
+    "p95_ms": 384.2888349997793,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "openai",
+    "representacion": "completo",
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 239.33609999949113,
+    "p95_ms": 347.048260000156,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "titulo",
+    "ndcg_at_10": 0.5395278962492243,
+    "recall_at_10": 0.19867757690338333,
+    "mrr_at_10": 0.6458333333333333,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 236.4393999996537,
+    "p95_ms": 347.7793799992014,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "fidelidad_ann": 0.9958333333333332,
+    "p50_ms": 241.1319499997262,
+    "p95_ms": 389.0477499999634,
+    "latencia_fuente": "latencia_motores.json"
+  },
+  {
+    "motor": "bm25",
+    "proveedor": null,
+    "representacion": "titulo",
+    "ndcg_at_10": 0.529946438075087,
+    "recall_at_10": 0.19613636811217455,
+    "mrr_at_10": 0.828125
+  },
+  {
+    "motor": "bm25",
+    "proveedor": null,
+    "representacion": "completo",
+    "ndcg_at_10": 0.5516511553222051,
+    "recall_at_10": 0.18726416952223401,
+    "mrr_at_10": 0.75
+  }
+]

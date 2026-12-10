@@ -135,13 +135,29 @@ El oráculo exacto descarta el índice como causa en todas las consultas, y el a
 
 Los umbrales no son trasladables: e5-small concentra los scores en valores altos, así que cada modelo necesita su propia calibración. El índice no explica ninguna diferencia (fidelidad 1,000 y latencias equivalentes): las diferencias de calidad vienen de la representación.
 
-## 10. Decisión recomendada para Aurum Market
+## 10. Comparación de motores: Qdrant y Chroma
+
+El protocolo completo se repitió en Chroma 1.5.9 con los mismos vectores (desde la caché, sin llamadas a la API) y los mismos parámetros de HNSW: 2 motores × 2 proveedores × 2 representaciones, 8 configuraciones.
+
+| Aspecto | Qdrant v1.20.3 | Chroma 1.5.9 |
+|---|---|---|
+| nDCG@10, Recall@10 y MRR@10 | Idénticos en las 4 configuraciones | Idénticos en las 4 configuraciones |
+| Fidelidad del top-10 frente a la búsqueda exacta | 1,000 en las 4 | 1,000 en 3; 0,996 en local · `completo` |
+| Eventos, filtros de marca y duplicados | Sin fallos; regla `score_lexico` | Mismos resultados y mismos umbrales |
+| Latencia de búsqueda, p50 (misma sesión) | 30–34 ms | 236–247 ms |
+| Imagen del servidor | 286 MB | 826 MB |
+
+![Latencia de la búsqueda por configuración y motor](../docs/img/comparativa_latencia.png)
+
+Con los mismos vectores, la calidad no depende del motor: las diferencias de calidad vienen del modelo y de la representación (sección 9). Chroma es unas 7 veces más lento y su imagen, casi 3 veces mayor. Detalle en [Chroma como segundo motor](../docs/08-chroma.md).
+
+## 11. Decisión recomendada para Aurum Market
 
 **Configuración final: OpenAI `text-embedding-3-small` con la representación `completo`, Qdrant con HNSW coseno (`m = 16`, `hnsw_ef = 128`) y la regla de duplicados `score_lexico` con umbral 0,7352.** Es la mejor en las tres métricas de ranking, la única que supera a BM25 de forma consistente y la que mejor resuelve los duplicados en desarrollo. El coste de la API es pequeño y la caché evita repetirlo. Es la configuración de `config.toml` que genera los ficheros oficiales de `resultados/`.
 
 **Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable; asumiendo que su calidad apenas supera a BM25. Antes de adoptarla convendría probar un modelo local mayor de la misma familia.
 
-## 11. Qué cambiaría al crecer el catálogo
+## 12. Qué cambiaría al crecer el catálogo
 
 - **Índice y memoria.** Con 15.000 vectores, HNSW no pierde precisión; con millones, sí. Habría que vigilar la fidelidad frente a búsqueda exacta sobre una muestra fija y ajustar `hnsw_ef` y `m` con esa medida. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector), cuantización escalar a int8 con re-puntuación, vectores en disco o un modelo de menor dimensión.
 - **Ingesta y cambios.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id`. Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias de Qdrant, sin cortar el servicio.
@@ -149,13 +165,13 @@ Los umbrales no son trasladables: e5-small concentra los scores en valores altos
 - **Evaluación.** Ocho consultas no bastan para decidir entre configuraciones parecidas. Con más tráfico, ampliar el conjunto de juicios (también para las altas nuevas, que hoy no tienen) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.
 - **Filtros.** Mantener índices de payload sobre los campos filtrables y, si los filtros se vuelven muy selectivos, comprobar que el HNSW filtrado sigue encontrando suficientes candidatos.
 
-## 12. Limitaciones
+## 13. Limitaciones
 
 - Ocho consultas de desarrollo y juicios incompletos (entre el 52 % y el 61 % del top-10 tiene juicio): las métricas infravaloran a todos los sistemas y las diferencias pequeñas no son concluyentes.
-- La latencia medida es solo la de Qdrant; no incluye codificar la consulta (llamada a la API o cálculo en CPU).
+- La latencia medida es la del motor, consultado desde Python por HTTP en el mismo equipo; no incluye codificar la consulta (llamada a la API o cálculo en CPU).
 - La regla léxica de duplicados mejora un único caso de desarrollo.
 - Todo se ejecutó en un único equipo; los tiempos describen esta ejecución.
 
 ## Reproducibilidad
 
-El README describe la instalación (Python 3.13 con uv, Qdrant con `docker compose`), las variables (`.env` a partir de `.env_template`), las órdenes en orden, los tiempos aproximados y los fallos previsibles. Las pruebas automáticas (20, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza. El repositorio no contiene claves, datos del docente ni volúmenes del motor.
+El README describe la instalación (Python 3.13 con uv, Qdrant y Chroma con `docker compose`), las variables (`.env` a partir de `.env_template`), las órdenes en orden, los tiempos aproximados y los fallos previsibles. Las pruebas automáticas (40, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza en los dos motores, y las variables de configuración; se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado. El repositorio no contiene claves, datos del docente ni volúmenes de los motores.

@@ -19,6 +19,11 @@ cache = "cache/embeddings/embeddings.sqlite"
 comparadas = ["titulo", "completo"]
 final = "completo"
 
+[motor]
+# Base de datos vectorial por defecto: "qdrant" o "chroma". La configuración final usa Qdrant;
+# Chroma se evalúa con el mismo protocolo para comparar los dos motores (entrega 5).
+por_defecto = "qdrant"
+
 [qdrant]
 url = "http://localhost:6333"
 # Prefijo de las colecciones creadas por la actividad: la limpieza solo borra las que empiezan así.
@@ -35,6 +40,16 @@ hnsw_ef_busqueda = 128
 indexing_threshold_kb = 100
 lote_ingesta = 256
 # Segundos máximos de espera a que la colección quede indexada.
+espera_indexacion_s = 300
+
+[chroma]
+url = "http://localhost:8000"
+# Mismos parámetros de HNSW que Qdrant, para que la comparación sea del motor y no del ajuste.
+# La métrica es coseno, como en Qdrant. Las colecciones usan el prefijo de [qdrant].
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+lote_ingesta = 256
 espera_indexacion_s = 300
 
 [busqueda]

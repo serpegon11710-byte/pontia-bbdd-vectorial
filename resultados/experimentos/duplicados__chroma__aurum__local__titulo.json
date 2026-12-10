@@ -1,0 +1,1324 @@
+{
+  "motor": "chroma",
+  "regla_elegida": "score_lexico",
+  "delta_lexico": 0.03,
+  "reglas_calibradas_en_desarrollo": {
+    "score": {
+      "umbral": 0.972204447,
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.923076923076923,
+      "errores": [
+        {
+          "tipo": "falso_negativo",
+          "incoming_id": "DEV-DUP-001",
+          "titulo_alta": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro , S",
+          "score": 0.971871614,
+          "margen": 0.006265043999999942,
+          "referencia": "B000G3T55M",
+          "candidato": "B00MG5Q8TE",
+          "titulo_candidato": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), XL"
+        }
+      ],
+      "barrido": [
+        {
+          "umbral": 0.8974485999999999,
+          "precision": 0.46153846153846156,
+          "recall": 0.8571428571428571,
+          "f1": 0.6
+        },
+        {
+          "umbral": 0.900125625,
+          "precision": 0.5,
+          "recall": 0.8571428571428571,
+          "f1": 0.631578947368421
+        },
+        {
+          "umbral": 0.903198392,
+          "precision": 0.5454545454545454,
+          "recall": 0.8571428571428571,
+          "f1": 0.6666666666666665
+        },
+        {
+          "umbral": 0.905462727,
+          "precision": 0.6,
+          "recall": 0.8571428571428571,
+          "f1": 0.7058823529411764
+        },
+        {
+          "umbral": 0.9072509550000001,
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75
+        },
+        {
+          "umbral": 0.911304475,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1": 0.7999999999999999
+        },
+        {
+          "umbral": 0.943085672,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        },
+        {
+          "umbral": 0.972204447,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923
+        },
+        {
+          "umbral": 0.9821690025,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333333
+        },
+        {
+          "umbral": 0.991978377,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273
+        },
+        {
+          "umbral": 0.99485433115,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6
+        },
+        {
+          "umbral": 0.9975730479,
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444445
+        },
+        {
+          "umbral": 0.998333275335,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25
+        }
+      ]
+    },
+    "score_lexico": {
+      "umbral": 0.943085672,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "errores": [],
+      "barrido": [
+        {
+          "umbral": 0.8974485999999999,
+          "precision": 0.5384615384615384,
+          "recall": 1.0,
+          "f1": 0.7000000000000001
+        },
+        {
+          "umbral": 0.900125625,
+          "precision": 0.5833333333333334,
+          "recall": 1.0,
+          "f1": 0.7368421052631579
+        },
+        {
+          "umbral": 0.903198392,
+          "precision": 0.6363636363636364,
+          "recall": 1.0,
+          "f1": 0.7777777777777778
+        },
+        {
+          "umbral": 0.905462727,
+          "precision": 0.7,
+          "recall": 1.0,
+          "f1": 0.8235294117647058
+        },
+        {
+          "umbral": 0.9072509550000001,
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.8750000000000001
+        },
+        {
+          "umbral": 0.911304475,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333
+        },
+        {
+          "umbral": 0.943085672,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "umbral": 0.972204447,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923
+        },
+        {
+          "umbral": 0.9821690025,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333333
+        },
+        {
+          "umbral": 0.991978377,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273
+        },
+        {
+          "umbral": 0.99485433115,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6
+        },
+        {
+          "umbral": 0.9975730479,
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444445
+        },
+        {
+          "umbral": 0.998333275335,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25
+        }
+      ]
+    }
+  },
+  "casos_desarrollo": [
+    {
+      "incoming_id": "DEV-DUP-001",
+      "titulo_alta": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro , S",
+      "top": [
+        {
+          "product_id": "B00MG5Q8TE",
+          "title": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), XL",
+          "score": 0.971871614,
+          "jaccard_titulo": 0.6153846153846154
+        },
+        {
+          "product_id": "B000G3T55M",
+          "title": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), S - ficha revisada",
+          "score": 0.96560657,
+          "jaccard_titulo": 0.6428571428571429
+        },
+        {
+          "product_id": "B07L99PD13",
+          "title": "NIKE Sportswear Essential W Pnts Pantalones de Deporte, Mujer, Negro (Black/White), S",
+          "score": 0.94455737,
+          "jaccard_titulo": 0.29411764705882354
+        },
+        {
+          "product_id": "B07L98F5QY",
+          "title": "NIKE Sportswear Essential W Pnts Pantalones de Deporte, Mujer, Negro (Black/White), XS",
+          "score": 0.931467354,
+          "jaccard_titulo": 0.2222222222222222
+        },
+        {
+          "product_id": "B008NLCPAG",
+          "title": "Nike W Np Pro Classic Swoosh Bra, Sujetador deportivo para Mujer, Negro (Black/White), M",
+          "score": 0.92801577,
+          "jaccard_titulo": 0.2
+        }
+      ],
+      "score": 0.971871614,
+      "margen": 0.006265043999999942,
+      "es_duplicado": true,
+      "referencia": "B000G3T55M"
+    },
+    {
+      "incoming_id": "DEV-DUP-002",
+      "titulo_alta": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4. - distribuido por meross",
+      "top": [
+        {
+          "product_id": "B07NV4L2W5",
+          "title": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4. - ficha revisada",
+          "score": 0.9975934625,
+          "jaccard_titulo": 0.84
+        },
+        {
+          "product_id": "B07PG68NDX",
+          "title": "Interruptor Universal Inteligente con Wi-Fi con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 2.",
+          "score": 0.9966820478,
+          "jaccard_titulo": 0.8333333333333334
+        },
+        {
+          "product_id": "B08NP5VCH9",
+          "title": "Interruptor de Pared Táctil Wi-Fi, 1 Vía, 1 Canal, Compatible con Alexa, Asistente de Google y IFTTT, meross MSS510X-T…",
+          "score": 0.93315199,
+          "jaccard_titulo": 0.3125
+        },
+        {
+          "product_id": "B083QXT1W4",
+          "title": "eMylo Interruptor WiFi,Interruptor Inalámbrico Inteligente Wifi Conmutador de Control Remoto del Temporizador,Smart Hogar 1 Vías Wifi Smart Switch Compatible con Alexa Google Home iOS Android 1 Pack",
+          "score": 0.91943586,
+          "jaccard_titulo": 0.23684210526315788
+        },
+        {
+          "product_id": "B07TK6R9J8",
+          "title": "【LED Controlable】 Interruptor Persiana, Maxcio Interruptor Inteligente Control por WiFi y Voz Compatible con Alexa y Google Home con Temporizador para Motor Tubular de Cortinas, 4 Piezas",
+          "score": 0.91859016,
+          "jaccard_titulo": 0.3055555555555556
+        }
+      ],
+      "score": 0.9975934625,
+      "margen": 0.0009114147000000017,
+      "es_duplicado": true,
+      "referencia": "B07NV4L2W5"
+    },
+    {
+      "incoming_id": "DEV-DUP-003",
+      "titulo_alta": "gel de contacto 250g. | mejora la conductividad de los electrodos tens y ems bien usados o de caucho | gel conductor para electrodos de caucho o parches",
+      "top": [
+        {
+          "product_id": "B00BEFAR80",
+          "title": "Gel de contacto 250g. axion | Mejora la conductividad de los electrodos TENS y EMS bien usados o de caucho | Gel conductor para electrodos de caucho o parches - ficha revisada",
+          "score": 0.992156029,
+          "jaccard_titulo": 0.8636363636363636
+        },
+        {
+          "product_id": "B001NM0TQY",
+          "title": "Gel conductor para uso con masajeadores de circulación, dolores médicos y máquinas TENS – Tubo de 100 ml: Actualizar",
+          "score": 0.903490126,
+          "jaccard_titulo": 0.2
+        },
+        {
+          "product_id": "B017Z64MJ6",
+          "title": "Set de 16 electrodos TENS EMS compatibles con Hydas | Almohadillas compatibles con electroestimulador Hydas | Parches con conexión de 3,5 mm de botón o snap",
+          "score": 0.89228618,
+          "jaccard_titulo": 0.1875
+        },
+        {
+          "product_id": "B07DM2NVWL",
+          "title": "Set de 20 electrodos axion compatibles con COMPEX | Almohadillas para su aparato TENS y EMS | Set de parches mixtos para su electroestimulador, electroestimulación",
+          "score": 0.89162472,
+          "jaccard_titulo": 0.22580645161290322
+        },
+        {
+          "product_id": "B00XAD1Y0O",
+          "title": "Durex Gel Estimulante Lovers Connect Él y Ella - Pack de 2 x 60 ml - Total: 120 ml",
+          "score": 0.8728503,
+          "jaccard_titulo": 0.09375
+        }
+      ],
+      "score": 0.992156029,
+      "margen": 0.08866590299999999,
+      "es_duplicado": true,
+      "referencia": "B00BEFAR80"
+    },
+    {
+      "incoming_id": "DEV-DUP-004",
+      "titulo_alta": "Teka Campana Extractora, Touch Control y Motor ECOPOWER, Modelo DLH 986, Negro, 67 x 90 x 48 cm",
+      "top": [
+        {
+          "product_id": "B076HKFZ8N",
+          "title": "Teka - Campana Extractora, Touch Control y Motor ECOPOWER, Modelo DLH 986, Negro, 67 x 90 x 48 cm - ficha revisada",
+          "score": 0.9975526333,
+          "jaccard_titulo": 0.8947368421052632
+        },
+        {
+          "product_id": "B010A0T2WQ",
+          "title": "Teka DVT 685 De pared Negro 786m³/h A - Campana (786 m³/h, Canalizado/Recirculación, A, A, C, 52 dB), 41,8 x 60 x 78 cm",
+          "score": 0.91098136,
+          "jaccard_titulo": 0.14285714285714285
+        },
+        {
+          "product_id": "B08BJPC3SJ",
+          "title": "Teka DVT 68660 TBS Campana Decorativa Vertical de 60cm de aspiración perimetral y función FresAir | Cristal Blanco | 38 x 60 x 41.2 | Clase Energética A+, Acero Inoxidable, Normal",
+          "score": 0.89976144,
+          "jaccard_titulo": 0.1
+        },
+        {
+          "product_id": "B06X94NW8G",
+          "title": "CIARRA CBCS9102 Campana Extractora 90cm 650m³/h 85W - Control Táctil - 4 Velocidades - Evacuación al Exterior y Recirculación Interna por Filtro de Carbón CBCF003 - Acero Inoxidable",
+          "score": 0.89832711,
+          "jaccard_titulo": 0.10526315789473684
+        },
+        {
+          "product_id": "B010CT4OCS",
+          "title": "Teka MWE 225 FI - Microondas Integración, Grill, Capacidad 20 L, 5 Niveles de potencia, 800 W, Acero Inoxidable, Cristal, Gris y Negro",
+          "score": 0.88872886,
+          "jaccard_titulo": 0.08333333333333333
+        }
+      ],
+      "score": 0.9975526333,
+      "margen": 0.08657127330000003,
+      "es_duplicado": true,
+      "referencia": "B076HKFZ8N"
+    },
+    {
+      "incoming_id": "DEV-DUP-005",
+      "titulo_alta": "[Casio] de CASIO Frogman 35 Aniversario océano de Magma Solar de Radio GWF-1035F-1JR Hombres - distribuido por G-Shock",
+      "top": [
+        {
+          "product_id": "B07JYHSK27",
+          "title": "G-Shock [Casio] de CASIO Frogman 35 Aniversario océano de Magma Solar de Radio GWF-1035F-1JR Hombres - ficha revisada",
+          "score": 0.991800725,
+          "jaccard_titulo": 0.7894736842105263
+        },
+        {
+          "product_id": "B0814SWDBK",
+          "title": "zlhcich Otoño Nuevo suéter de los Hombres 3D Globo Astronauta suéter Holgado con Capucha suéter Creativo de los Hombres Ocasionales",
+          "score": 0.88297695,
+          "jaccard_titulo": 0.06666666666666667
+        },
+        {
+          "product_id": "8893673681",
+          "title": "Harry Potter. Diario de Hogwarts",
+          "score": 0.87967479,
+          "jaccard_titulo": 0.047619047619047616
+        },
+        {
+          "product_id": "B07TL1DKJ7",
+          "title": "Casio Reloj Digital para Hombre de Cuarzo con Correa en Resina F-201WAM-7AVEF",
+          "score": 0.8772963,
+          "jaccard_titulo": 0.06896551724137931
+        },
+        {
+          "product_id": "B077H8RN63",
+          "title": "Casio Reloj Digital para Hombre de Cuarzo con Correa en Acero Inoxidable B650WC-5AEF",
+          "score": 0.877063274,
+          "jaccard_titulo": 0.06896551724137931
+        }
+      ],
+      "score": 0.991800725,
+      "margen": 0.10882377500000007,
+      "es_duplicado": true,
+      "referencia": "B07JYHSK27"
+    },
+    {
+      "incoming_id": "DEV-DUP-006",
+      "titulo_alta": "traje cocinero niño halloween conjunto de camiseta manga larga 2 años blanco",
+      "top": [
+        {
+          "product_id": "B07N379P73",
+          "title": "MOMBEBE COSLAND Traje Cocinero Niño Halloween Conjunto de Camiseta Manga Larga 2 Años Blanco - ficha revisada",
+          "score": 0.97253728,
+          "jaccard_titulo": 0.75
+        },
+        {
+          "product_id": "B076WYMBK3",
+          "title": "K-youth® Navidad Christmas Bebe Niña Disfraz Traje de Navidad Vestido de Manga Larga Chal Sombrero (7-8 Años, Rojo)",
+          "score": 0.875127584,
+          "jaccard_titulo": 0.2
+        },
+        {
+          "product_id": "B097XY6G8Y",
+          "title": "Bebé niños Esmoquin Mameluco Caballero Ropa de Verano Traje Corto Pajarita Mono Traje con Tirantes Desmontables 2-3 años",
+          "score": 0.87337792,
+          "jaccard_titulo": 0.15384615384615385
+        },
+        {
+          "product_id": "B07VNQ8K8N",
+          "title": "Traje de la Casa de Papel con Mascara,Mono Cosplay Trajes de Adultos Niños Careta Disfraz Carnaval Navidad Halloween Halloween",
+          "score": 0.86836416,
+          "jaccard_titulo": 0.11538461538461539
+        },
+        {
+          "product_id": "B07H7DCXBK",
+          "title": "Bebé Kimono Mamelucos Algodón Mono - Niño de Manga Larga Bata Chicas Trajes de Estilo Japonés (Rojo)",
+          "score": 0.86787009,
+          "jaccard_titulo": 0.17391304347826086
+        }
+      ],
+      "score": 0.97253728,
+      "margen": 0.09740969599999993,
+      "es_duplicado": true,
+      "referencia": "B07N379P73"
+    },
+    {
+      "incoming_id": "DEV-DUP-007",
+      "titulo_alta": "Bedsure Manta Cama 90 Invierno - Manta Sofa Grande Polar Reversible de Franela y Sherpa, Manta Sofa Gruesa 150x200 cm de Microfibra Suave y Borreguito, Gris",
+      "top": [
+        {
+          "product_id": "B077FZDNJ2",
+          "title": "Bedsure Manta Cama 90 Invierno - Manta Sofa Grande Polar Reversible de Franela y Sherpa, Manta Sofa Gruesa 150x200 cm de Microfibra Suave y Borreguito, Gris - ficha revisada",
+          "score": 0.99907308817,
+          "jaccard_titulo": 0.9090909090909091
+        },
+        {
+          "product_id": "B077D1V7SJ",
+          "title": "Bedsure Manta Sofa Grande Invierno - Manta Cama 90 de Franela Extra Suave, Mantas 150x200 cm Cubre Sofas, Gris",
+          "score": 0.971894443,
+          "jaccard_titulo": 0.5416666666666666
+        },
+        {
+          "product_id": "B07CPR7R2S",
+          "title": "softan Manta de Sherpa Franela sin Pesulas con Dos Lados Reversibles, Manta Gruesa Acogedora para Cama Sofá, Gris, 130 * 150CM",
+          "score": 0.918613255,
+          "jaccard_titulo": 0.25806451612903225
+        },
+        {
+          "product_id": "B07X3JP922",
+          "title": "Cobijas de Invierno Grandes, Franela Bedding Manta de Felpa Suave Aire Acondicionado de Oficina Mantas de Sofá Cama para Bolsa de Dormer",
+          "score": 0.917164564,
+          "jaccard_titulo": 0.22580645161290322
+        },
+        {
+          "product_id": "B093HH4QZS",
+          "title": "CityComfort Manta Polar de Franela, Mantas para Sofa Cama Extra Suave, Manta Sherpa en Color Rosa y Gris, Regalos para Casa Adultos y Niños (Rosa)",
+          "score": 0.912079304,
+          "jaccard_titulo": 0.3225806451612903
+        }
+      ],
+      "score": 0.99907308817,
+      "margen": 0.027178645169999904,
+      "es_duplicado": true,
+      "referencia": "B077FZDNJ2"
+    },
+    {
+      "incoming_id": "DEV-NEW-001",
+      "titulo_alta": "Juego educativo magnético para aprender constelaciones",
+      "top": [
+        {
+          "product_id": "B0009VXBAQ",
+          "title": "Consola Wii",
+          "score": 0.89858723,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8423350843",
+          "title": "Medicina sin engaños (Divulgación)",
+          "score": 0.8978261949999999,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B00XXOSS9U",
+          "title": "Juego tradicional de torre en bloques M.Y.",
+          "score": 0.89658958,
+          "jaccard_titulo": 0.07692307692307693
+        },
+        {
+          "product_id": "0241313333",
+          "title": "Gira y aprende: Tablas de Multiplicar (Aprendizaje y desarrollo)",
+          "score": 0.89608532,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B099WV7LSN",
+          "title": "Cakes! El Juego de Mesa",
+          "score": 0.89586747,
+          "jaccard_titulo": 0.1
+        }
+      ],
+      "score": 0.89858723,
+      "margen": 0.000761035000000021,
+      "es_duplicado": false,
+      "referencia": null
+    },
+    {
+      "incoming_id": "DEV-NEW-002",
+      "titulo_alta": "Organizador modular de cables para mesa con seis canales",
+      "top": [
+        {
+          "product_id": "B07R5W7X2W",
+          "title": "Detector de cables de pared para detector de metales",
+          "score": 0.89630997,
+          "jaccard_titulo": 0.25
+        },
+        {
+          "product_id": "B002JP68HI",
+          "title": "Neurotrac - Cable de alimentación (2 unidades)",
+          "score": 0.890699595,
+          "jaccard_titulo": 0.07142857142857142
+        },
+        {
+          "product_id": "B08KSVGWYK",
+          "title": "MOSOTECH Organizador Cables, Cubre Cables de 2 x 3m, Flexible Funda Organizador Cables, Organizador de Cables Mesa, Recoge Cables para Office y PC Escritorio-Blanca (Ø2.6cm y Ø2.2cm)",
+          "score": 0.89036092,
+          "jaccard_titulo": 0.20833333333333334
+        },
+        {
+          "product_id": "B07D27FBGK",
+          "title": "FEMOR Set de 10pcs de Organizadores Ajustables de Zapatos con Ranuras Soportes de Calzado Apilador para Zapatos Ahorro de Espacio Color Blanco",
+          "score": 0.88913342,
+          "jaccard_titulo": 0.13043478260869565
+        },
+        {
+          "product_id": "B07QRZZ3ZN",
+          "title": "Estantería Librería Organizador Plegable de Metal Efecto Madera Diseño Industrial para Almacenamiento (125cm x 60cm x 30 cm)",
+          "score": 0.8873674,
+          "jaccard_titulo": 0.13043478260869565
+        }
+      ],
+      "score": 0.89630997,
+      "margen": 0.005610375000000056,
+      "es_duplicado": false,
+      "referencia": null
+    },
+    {
+      "incoming_id": "DEV-NEW-003",
+      "titulo_alta": "Manta de picnic impermeable con mapa celeste",
+      "top": [
+        {
+          "product_id": "B07LC95GC2",
+          "title": "Morella Collar de Plata y Acero Inoxidable con Colgante Letra M",
+          "score": 0.904732764,
+          "jaccard_titulo": 0.125
+        },
+        {
+          "product_id": "1661380700",
+          "title": "Consolación a Polibio",
+          "score": 0.898777574,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B07RXTFJ3H",
+          "title": "LEUYUAN Bolsa de Aseo de Viaje, Impermeable, con Cremallera",
+          "score": 0.898492396,
+          "jaccard_titulo": 0.25
+        },
+        {
+          "product_id": "B07C3TN6RB",
+          "title": "FORZA Match Portería de Fútbol PVC Impermeable (3m x 2m)",
+          "score": 0.897025555,
+          "jaccard_titulo": 0.13333333333333333
+        },
+        {
+          "product_id": "B075M46FLK",
+          "title": "Primi plástico telescópico extensible matamoscas evitar plagas mosquito herramienta",
+          "score": 0.89699739,
+          "jaccard_titulo": 0.0
+        }
+      ],
+      "score": 0.904732764,
+      "margen": 0.005955189999999999,
+      "es_duplicado": false,
+      "referencia": null
+    },
+    {
+      "incoming_id": "DEV-NEW-004",
+      "titulo_alta": "Temporizador visual silencioso para técnicas de estudio",
+      "top": [
+        {
+          "product_id": "1661380700",
+          "title": "Consolación a Polibio",
+          "score": 0.90166402,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8423350843",
+          "title": "Medicina sin engaños (Divulgación)",
+          "score": 0.90067309,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B000V8M45K",
+          "title": "Fixpoint - Limpiador de soldadura",
+          "score": 0.898958504,
+          "jaccard_titulo": 0.1
+        },
+        {
+          "product_id": "B07SSPKHTX",
+          "title": "YouN - Luz LED anular para cámara de Estudio (Regulable, con trípode)",
+          "score": 0.89698216,
+          "jaccard_titulo": 0.2
+        },
+        {
+          "product_id": "AURUM-NEW-006",
+          "title": "Estantería adhesiva para dormitorio sin agujeros",
+          "score": 0.89587179,
+          "jaccard_titulo": 0.08333333333333333
+        }
+      ],
+      "score": 0.90166402,
+      "margen": 0.0009909300000000565,
+      "es_duplicado": false,
+      "referencia": null
+    },
+    {
+      "incoming_id": "DEV-NEW-005",
+      "titulo_alta": "Macetero autorregable de sobremesa con indicador mecánico",
+      "top": [
+        {
+          "product_id": "B06VT7XP76",
+          "title": "Cerezas para coctelería Mixer 800gr.",
+          "score": 0.90619269,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B08YN9Q4Q3",
+          "title": "ecoYoga Cronómetro con Cuenta Regresiva",
+          "score": 0.90138942,
+          "jaccard_titulo": 0.09090909090909091
+        },
+        {
+          "product_id": "B07LC95GC2",
+          "title": "Morella Collar de Plata y Acero Inoxidable con Colgante Letra M",
+          "score": 0.9007138,
+          "jaccard_titulo": 0.125
+        },
+        {
+          "product_id": "8423350843",
+          "title": "Medicina sin engaños (Divulgación)",
+          "score": 0.899909854,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B00ORKTDFC",
+          "title": "TEAC A-R650MKII - Amplificador estéreo de 60 W",
+          "score": 0.89809963,
+          "jaccard_titulo": 0.07142857142857142
+        }
+      ],
+      "score": 0.90619269,
+      "margen": 0.004803270000000026,
+      "es_duplicado": false,
+      "referencia": null
+    },
+    {
+      "incoming_id": "DEV-NEW-006",
+      "titulo_alta": "Kit de reparación de cremalleras para equipaje",
+      "top": [
+        {
+          "product_id": "B085PHZ9F6",
+          "title": "RFEF - Réplica oficial minikit primera equipación rfef 2020",
+          "score": 0.90830922,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B07VPRVBFF",
+          "title": "Kit completo de índice de válvula VR",
+          "score": 0.90771037,
+          "jaccard_titulo": 0.2
+        },
+        {
+          "product_id": "B07FF3DBF5",
+          "title": "KIT DE REPARATION POMPE INJECTION (",
+          "score": 0.90668395,
+          "jaccard_titulo": 0.2222222222222222
+        },
+        {
+          "product_id": "B000V8M45K",
+          "title": "Fixpoint - Limpiador de soldadura",
+          "score": 0.90654808,
+          "jaccard_titulo": 0.1111111111111111
+        },
+        {
+          "product_id": "8423350843",
+          "title": "Medicina sin engaños (Divulgación)",
+          "score": 0.90609735,
+          "jaccard_titulo": 0.0
+        }
+      ],
+      "score": 0.90830922,
+      "margen": 0.0005988500000000396,
+      "es_duplicado": false,
+      "referencia": null
+    },
+    {
+      "incoming_id": "DEV-NEW-007",
+      "titulo_alta": "Luz de lectura flexible con pinza y filtro cálido",
+      "top": [
+        {
+          "product_id": "B07F3YMKCL",
+          "title": "Luz de Lectura OMERIL Luz de Libro Recargable, 6 LED con 3 Modos de Brillo (Luz Cálido y Blanco), 360 ° Flexible Lampara de Lectura Pinza para Lectores Noche, E-Reader, Estudio, Cama, Tablet",
+          "score": 0.91429973,
+          "jaccard_titulo": 0.2857142857142857
+        },
+        {
+          "product_id": "B07VZLJTDJ",
+          "title": "LITOM Luz de Lectura, Luz de Libro Recargable con 60H de Autonomía, 7 LED con 9 Modos de Luz, 360° Flexible Lampara de Lectura Pinza para Lectores Noche, E-Reader, Libro, PC y Tablet",
+          "score": 0.90464553,
+          "jaccard_titulo": 0.25925925925925924
+        },
+        {
+          "product_id": "B01ANT1K1K",
+          "title": "Nooz - Gafas de Lectura Mixtas sin Patillas - Ovaladas Blanco +1,5 - Siempre a Mano",
+          "score": 0.89457297,
+          "jaccard_titulo": 0.09523809523809523
+        },
+        {
+          "product_id": "B08ZHB1XQB",
+          "title": "Luz nocturna, Lámpara Nocturna (6 Pack) Luz de Noche con Sensor de Luz Blanco Frío, Luz Quitamiedos Infantil Enchufe LED para habitación infantil, dormitorio, baño, cuna, pasillo",
+          "score": 0.89285153,
+          "jaccard_titulo": 0.1111111111111111
+        },
+        {
+          "product_id": "B0795CJTM4",
+          "title": "Luz de noche, lámpara de noche Smart Touch (Luz blanca cálida regulable de 3 niveles y seis colores que cambian de color RGB) Vendido por LiKe smart y gestionado por Amazon.",
+          "score": 0.891739845,
+          "jaccard_titulo": 0.10344827586206896
+        }
+      ],
+      "score": 0.91429973,
+      "margen": 0.009654199999999946,
+      "es_duplicado": false,
+      "referencia": null
+    }
+  ],
+  "casos_evaluacion": [
+    {
+      "incoming_id": "EVAL-DUP-001",
+      "titulo_alta": "Bolsa para portátil de 15,6 pulgadas, impermeable, impermeable, para portátil, de negocios, multifuncional, color rosa - distribuido por Joyfeel buy",
+      "top": [
+        {
+          "product_id": "B07N2MBS2W",
+          "title": "Bolsas de Bicicleta, TURATA Bolsa Impermeable para Bicicleta, Bolsa Táctil de Tubo Superior Delantero con Orificio para Auriculares para iPhone Samsung Teléfono Inteligente por Debajo de 6,5 Pulgadas",
+          "score": 0.89820671,
+          "jaccard_titulo": 0.21875
+        },
+        {
+          "product_id": "B089SQBMYR",
+          "title": "JFG RACING - Bolsa de equipaje impermeable para motocicleta, bolsa para asiento, sillín, multifuncional, para moto, mochila, estilo deportivo",
+          "score": 0.89733946,
+          "jaccard_titulo": 0.19230769230769232
+        },
+        {
+          "product_id": "B01ANEYORC",
+          "title": "Arvok 15,6 Pulgadas Funda Protectora para Portátiles/Impermeable Ordenador Portátil Caso/Neopreno del Portátil Bolsa para Acer/ASUS/DELL/Fujitsu/Lenovo/HP/Samsung/Sony (Verde Claro)",
+          "score": 0.8929984,
+          "jaccard_titulo": 0.20588235294117646
+        },
+        {
+          "product_id": "B098PVXFJL",
+          "title": "Ysislybin Bolsa para cañas de pescar, plegable, barra de pesca con 2 compartimentos para cañas de pescar, mochila, caja de pesca, accesorios de pesca, resistente a los desgarros, duradera, 120 cm",
+          "score": 0.88839379,
+          "jaccard_titulo": 0.08571428571428572
+        },
+        {
+          "product_id": "B073F7GQ5G",
+          "title": "HSEOK Funda Blanda Maletín Impermeable para Ordenador Portátil, Estilo Elegante Bolsa Protectora, Ideal por 15,6 Pulgadas DELL/Ausu/Acer/HP/Toshiba/Lenovo, Color Negro/Gris/Gris Oscuro/Rosa",
+          "score": 0.88833171,
+          "jaccard_titulo": 0.29411764705882354
+        }
+      ],
+      "score": 0.89820671,
+      "margen": 0.0008672499999999861,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-DUP-002",
+      "titulo_alta": "sudaderas capucha para mujer, bbestseller suéter de doble capa de lana polar top cardigan tejido sudaderas para mujer blusa camiseta tops otoño e invierno",
+      "top": [
+        {
+          "product_id": "B07WJZFDYD",
+          "title": "Sudaderas con Capucha Mujer,Otoño Invierno Sudaderas Estampada para Mujer Casual Mujer Chandal con Capucha de Manga Larga Moda Sudadera Chaquetas Abrigos Pullover Camisetas Tops Calle Jersey Deporte",
+          "score": 0.912009925,
+          "jaccard_titulo": 0.22857142857142856
+        },
+        {
+          "product_id": "B07J599CCQ",
+          "title": "Mujer Sudadera,Impresión del Gatito del Gato Sudaderas con Capucha Cortas para Mujer Camisetas Mujer Blusa Tops Sudadera Mujer",
+          "score": 0.90890038,
+          "jaccard_titulo": 0.21428571428571427
+        },
+        {
+          "product_id": "B07KSY4ZWX",
+          "title": "Sudaderas con Capucha Mujer, Sudadera para Mujer De Manga Larga Moda Sudadera Pullover Tops Blusa Calle",
+          "score": 0.90646896,
+          "jaccard_titulo": 0.25925925925925924
+        },
+        {
+          "product_id": "B07GBZVRJB",
+          "title": "Overdose Sudadera Manga Larga para Mujer Nueva Sudadera con Capucha Mejor Venta Sudadera MáS TamañO Sudadera con Capucha Tops Blusa",
+          "score": 0.90277308,
+          "jaccard_titulo": 0.16666666666666666
+        },
+        {
+          "product_id": "B07GSVQG2R",
+          "title": "Blusa Mujer Sexy,BBestseller Camiseta de Otoño e Invierno Manga Larga con Estampado de Fantasmas y Estampado Fantasma de Halloween para Mujer",
+          "score": 0.90156013,
+          "jaccard_titulo": 0.3103448275862069
+        }
+      ],
+      "score": 0.912009925,
+      "margen": 0.003109545000000047,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-DUP-003",
+      "titulo_alta": "HANEU Motocicleta Amortiguador Anti-robo de bloqueo para Yamaha Xmax 125, 250, 300, 400 Nmax 125 155 Aerox PCX 125 de 155 Forza 300",
+      "top": [
+        {
+          "product_id": "B00I9EY60Y",
+          "title": "Amortiguador con suspensión para bicicleta BTT (varios tamaños)",
+          "score": 0.88290894,
+          "jaccard_titulo": 0.08
+        },
+        {
+          "product_id": "B07PRHYPPV",
+          "title": "LOHOTEK Guantes de Ciclismo Motocicleta Bicicleta Montaña-Acolchados Bicicleta de Carretera de Hombres Mujeres Antideslizante Pantalla Táctil (Amarillo, XL)",
+          "score": 0.8788308499999999,
+          "jaccard_titulo": 0.06060606060606061
+        },
+        {
+          "product_id": "B01N24UJFW",
+          "title": "amortiguador par NEGRO HONDA CB500 PC32 1997-2003",
+          "score": 0.87669265,
+          "jaccard_titulo": 0.038461538461538464
+        },
+        {
+          "product_id": "B008HDCQTK",
+          "title": "Grasas para Suspensiones Slick Kick, Portector para Horquillas de Suspensión y Amortiguadores, Aceite Sin Litio, R.S.P - 50 g",
+          "score": 0.876340866,
+          "jaccard_titulo": 0.05555555555555555
+        },
+        {
+          "product_id": "B073Q12QC9",
+          "title": "Funda para Bicicleta Impermeable Funda Bicicleta 190T Cubierta de Bicicleta contra Llvia, Sol, Polvo Cubierta Protector para Bicicleta de Montaña y de Carretera Motocicleta",
+          "score": 0.8756867349999999,
+          "jaccard_titulo": 0.09375
+        }
+      ],
+      "score": 0.88290894,
+      "margen": 0.004078090000000034,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-DUP-004",
+      "titulo_alta": "Batman: El contraataque del Caballero Oscuro - distribuido por Ecc Ediciones",
+      "top": [
+        {
+          "product_id": "8417063064",
+          "title": "Batman y Superman - Colección Novelas Gráficas 19: Batman: ¿Qué le sucedió al Cruzado de la Capa?",
+          "score": 0.90909088,
+          "jaccard_titulo": 0.041666666666666664
+        },
+        {
+          "product_id": "8417063048",
+          "title": "Batman y Superman - Colección Novelas Gráficas número 17: Superman: Las cuatro estaciones",
+          "score": 0.900126934,
+          "jaccard_titulo": 0.05
+        },
+        {
+          "product_id": "8417176624",
+          "title": "Plants vs. Zombies: Tiempocalipsis",
+          "score": 0.89774367,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8466668543",
+          "title": "Rey blanco (La Trama)",
+          "score": 0.8969506899999999,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8467592125",
+          "title": "Un mundo de aventuras (Pegatinas)",
+          "score": 0.89428961,
+          "jaccard_titulo": 0.0
+        }
+      ],
+      "score": 0.90909088,
+      "margen": 0.008963946000000056,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-DUP-005",
+      "titulo_alta": "uniqone champú y acondicionador 1000 ml",
+      "top": [
+        {
+          "product_id": "B015Q0FY4K",
+          "title": "Naturaleza y Vida Champú Anticaída Anticaspa - 100 ml",
+          "score": 0.89931983,
+          "jaccard_titulo": 0.2727272727272727
+        },
+        {
+          "product_id": "B001GFASIC",
+          "title": "Salerm Cosmetics Protein Champú - 1000 ml",
+          "score": 0.89851576,
+          "jaccard_titulo": 0.3333333333333333
+        },
+        {
+          "product_id": "B074CCVZZ5",
+          "title": "Kit No Orange Mask 1000 ml + Champú 1000 ml",
+          "score": 0.89040989,
+          "jaccard_titulo": 0.3
+        },
+        {
+          "product_id": "B004WG4CQ6",
+          "title": "Química Alemana QA01- Endurecedor de Uñas, 14 ml",
+          "score": 0.88898718,
+          "jaccard_titulo": 0.07692307692307693
+        },
+        {
+          "product_id": "B078JG4JHF",
+          "title": "Urterkam, Gel y jabón - 500 ml.",
+          "score": 0.88778353,
+          "jaccard_titulo": 0.2
+        }
+      ],
+      "score": 0.89931983,
+      "margen": 0.0008040700000000456,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-DUP-006",
+      "titulo_alta": "oodji Ultra Hombre Pantalones de Algodón con 5 Bolsillos, Azul, 40",
+      "top": [
+        {
+          "product_id": "B01M6YTQAM",
+          "title": "oodji Ultra Hombre Pantalones Chinos con Cinturón, Azul, 38",
+          "score": 0.9299929140000001,
+          "jaccard_titulo": 0.42857142857142855
+        },
+        {
+          "product_id": "B07WWT9TT1",
+          "title": "oodji Ultra Mujer Vestido Midi Ajustado, Azul, ES 40 / M",
+          "score": 0.906552374,
+          "jaccard_titulo": 0.23529411764705882
+        },
+        {
+          "product_id": "B06XRLJLY3",
+          "title": "oodji Ultra Mujer Pantalones de Punto con Cordones, Verde, L",
+          "score": 0.90444565,
+          "jaccard_titulo": 0.3125
+        },
+        {
+          "product_id": "B08JLXDSXP",
+          "title": "Ogeenier Pantalon Chandal Hombre Algodon Pantalones Deporte Jogger Running Largos Hombre con Bolsillos",
+          "score": 0.90151745,
+          "jaccard_titulo": 0.2777777777777778
+        },
+        {
+          "product_id": "B079133BLY",
+          "title": "oodji Ultra Mujer Blusa de Algodón de Manga 3/4, Rosa, ES 36 / XS",
+          "score": 0.900565624,
+          "jaccard_titulo": 0.2
+        }
+      ],
+      "score": 0.9299929140000001,
+      "margen": 0.023440540000000065,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-DUP-007",
+      "titulo_alta": "38899953635 Cinturón, negro, 100 para Mujer - distribuido por s.Oliver",
+      "top": [
+        {
+          "product_id": "B01M0G3WP0",
+          "title": "s.Oliver 38899953635 Cinturón, negro, 100 para Mujer",
+          "score": 0.99493134,
+          "jaccard_titulo": 0.8
+        },
+        {
+          "product_id": "B07KJT8Y9Y",
+          "title": "Esprit Octavia Cinturón, Negro (Black 001), 75 para Mujer",
+          "score": 0.90181905,
+          "jaccard_titulo": 0.26666666666666666
+        },
+        {
+          "product_id": "B07Q765FGL",
+          "title": "styleBREAKER Cinturón de dama unicolor con hebilla de anillo, cinturón de cadera, cinturón de cintura, cinturón sintético, unicolor 03010093, tamaño:80cm, color:Negro-plata",
+          "score": 0.88936567,
+          "jaccard_titulo": 0.08
+        },
+        {
+          "product_id": "B07HSTLXT7",
+          "title": "Zilcremo Faldas De Cóctel Cintura Elástica Mini Plumas para Mujer Negro XL",
+          "score": 0.886264265,
+          "jaccard_titulo": 0.15789473684210525
+        },
+        {
+          "product_id": "B081W4JD3R",
+          "title": "Cinturón Delgado Para Mujer Con Suéter Ancho 1.6 Cm, Rojo, 100 Cm",
+          "score": 0.88565141,
+          "jaccard_titulo": 0.2222222222222222
+        }
+      ],
+      "score": 0.99493134,
+      "margen": 0.0931122900000001,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-001",
+      "titulo_alta": "Bandeja plegable para trabajar desde el sofá",
+      "top": [
+        {
+          "product_id": "B07HMYPW1N",
+          "title": "Balancín plegable Rojo de Amazon Basics",
+          "score": 0.90687549,
+          "jaccard_titulo": 0.08333333333333333
+        },
+        {
+          "product_id": "8467052937",
+          "title": "Es fácil dejar de fumar, si sabes cómo (Fuera de colección)",
+          "score": 0.89707613,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8417002936",
+          "title": "Todos a la cama",
+          "score": 0.89535648,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "AURUM-NEW-006",
+          "title": "Estantería adhesiva para dormitorio sin agujeros",
+          "score": 0.89487672,
+          "jaccard_titulo": 0.08333333333333333
+        },
+        {
+          "product_id": "8467059729",
+          "title": "Ya no quedan ciudades (ESPASAesPOESÍA)",
+          "score": 0.89210865,
+          "jaccard_titulo": 0.0
+        }
+      ],
+      "score": 0.90687549,
+      "margen": 0.009799360000000035,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-002",
+      "titulo_alta": "Estuche rígido para guardar cables y cargadores de viaje",
+      "top": [
+        {
+          "product_id": "B01ARBSND2",
+          "title": "BUBM Estuche para Electrónicos Organizador de Accesesorio Bolsa de Viaje para Cables Cargador,Gadget de Memoria USB, Negro",
+          "score": 0.90783644,
+          "jaccard_titulo": 0.2631578947368421
+        },
+        {
+          "product_id": "B08QHCNKQF",
+          "title": "Vestigia® - Cable de Carga de Goma de la Tapa del Orificio para Ninebot ES1 ES2 ES4 - Segway Scooter eléctrico - Puerto Cargador de Repuesto - Piezas de Repuesto para E-Scooter",
+          "score": 0.89194238,
+          "jaccard_titulo": 0.06896551724137931
+        },
+        {
+          "product_id": "B002JP68HI",
+          "title": "Neurotrac - Cable de alimentación (2 unidades)",
+          "score": 0.8911069,
+          "jaccard_titulo": 0.07142857142857142
+        },
+        {
+          "product_id": "B00I9EY60Y",
+          "title": "Amortiguador con suspensión para bicicleta BTT (varios tamaños)",
+          "score": 0.89103821,
+          "jaccard_titulo": 0.0625
+        },
+        {
+          "product_id": "B01N7IWX0G",
+          "title": "EMPUJADOR RECARGABLE DE 1,34 METROS CON PILA Y CARGADOR",
+          "score": 0.89096105,
+          "jaccard_titulo": 0.11764705882352941
+        }
+      ],
+      "score": 0.90783644,
+      "margen": 0.015894059999999932,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-003",
+      "titulo_alta": "Protector lavable para asiento trasero de automóvil",
+      "top": [
+        {
+          "product_id": "B07RXTFJ3H",
+          "title": "LEUYUAN Bolsa de Aseo de Viaje, Impermeable, con Cremallera",
+          "score": 0.903405845,
+          "jaccard_titulo": 0.07142857142857142
+        },
+        {
+          "product_id": "B07PVKCC1H",
+          "title": "Vanish Limpiador de tapicería",
+          "score": 0.89516488,
+          "jaccard_titulo": 0.1
+        },
+        {
+          "product_id": "B000P0YVKA",
+          "title": "Euret - Protector para la lluvia para sillas de paseo y carritos",
+          "score": 0.89465058,
+          "jaccard_titulo": 0.21428571428571427
+        },
+        {
+          "product_id": "B07GKZRSQB",
+          "title": "Csheng Parasol para Cortinas de Cortinas para Autos Parasol para Ventana Lateral Trasera Proteja a Sus Hijos Calor de protección",
+          "score": 0.89222473,
+          "jaccard_titulo": 0.1
+        },
+        {
+          "product_id": "B07XD4763T",
+          "title": "2 Pcs Organizador de Asiento Trasero de Coche, Universal Protector de Respaldo de Asiento de Coche,Almacenamiento Colgante de Coche Impermeable de Bolsillo Multifuncional.",
+          "score": 0.89073834,
+          "jaccard_titulo": 0.2222222222222222
+        }
+      ],
+      "score": 0.903405845,
+      "margen": 0.008240964999999933,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-004",
+      "titulo_alta": "Regla de corte antideslizante para trabajos de encuadernación",
+      "top": [
+        {
+          "product_id": "1661380700",
+          "title": "Consolación a Polibio",
+          "score": 0.9077741500000001,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8497357485",
+          "title": "La adolescencia: Siete claves para prevenir los problemas de conducta",
+          "score": 0.903479934,
+          "jaccard_titulo": 0.13333333333333333
+        },
+        {
+          "product_id": "1973595168",
+          "title": "Caligrafia y Letras Bonitas: Cuaderno de caligrafía y lettering en más de diez estilos modernos",
+          "score": 0.90115136,
+          "jaccard_titulo": 0.05555555555555555
+        },
+        {
+          "product_id": "8423350843",
+          "title": "Medicina sin engaños (Divulgación)",
+          "score": 0.90103698,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8466236201",
+          "title": "Técnicas de Origami (Guías Prácticas)",
+          "score": 0.898586035,
+          "jaccard_titulo": 0.09090909090909091
+        }
+      ],
+      "score": 0.9077741500000001,
+      "margen": 0.004294216000000017,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-005",
+      "titulo_alta": "Bolsa térmica vertical para transportar botellas",
+      "top": [
+        {
+          "product_id": "B00EQ45Y1G",
+          "title": "Trípode para altavoces de poliamida con bolsa de transporte",
+          "score": 0.90999091,
+          "jaccard_titulo": 0.16666666666666666
+        },
+        {
+          "product_id": "B005JS67L4",
+          "title": "Tapón medidor para Thermomix TM21, TM31, TM3300",
+          "score": 0.905151725,
+          "jaccard_titulo": 0.08333333333333333
+        },
+        {
+          "product_id": "B002EIQOOW",
+          "title": "Parche térmico ThermaCare para la zona lumbar",
+          "score": 0.89908868,
+          "jaccard_titulo": 0.08333333333333333
+        },
+        {
+          "product_id": "8497595688",
+          "title": "Un saco de canicas (Best Seller)",
+          "score": 0.898466825,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B07KCLWDPF",
+          "title": "Xiaomi - Botón de Seguridad para Mascotas con Grabador Bluetooth Anti pérdida",
+          "score": 0.897826016,
+          "jaccard_titulo": 0.0625
+        }
+      ],
+      "score": 0.90999091,
+      "margen": 0.004839185000000024,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-006",
+      "titulo_alta": "Panel acústico decorativo con patrón geométrico",
+      "top": [
+        {
+          "product_id": "B07LC95GC2",
+          "title": "Morella Collar de Plata y Acero Inoxidable con Colgante Letra M",
+          "score": 0.896974325,
+          "jaccard_titulo": 0.0625
+        },
+        {
+          "product_id": "B08YN9Q4Q3",
+          "title": "ecoYoga Cronómetro con Cuenta Regresiva",
+          "score": 0.89573887,
+          "jaccard_titulo": 0.1
+        },
+        {
+          "product_id": "B00L1LO4TU",
+          "title": "Dekora Hello Kitty Disco de Azúcar - 15 gr",
+          "score": 0.892847,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8417113630",
+          "title": "Panadería y pastelería Sin Gluten",
+          "score": 0.89246446,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "AURUM-NEW-006",
+          "title": "Estantería adhesiva para dormitorio sin agujeros",
+          "score": 0.8915510799999999,
+          "jaccard_titulo": 0.0
+        }
+      ],
+      "score": 0.896974325,
+      "margen": 0.0012354549999999964,
+      "es_duplicado": null,
+      "referencia": null
+    },
+    {
+      "incoming_id": "EVAL-NEW-007",
+      "titulo_alta": "Dispensador de etiquetas reutilizables para despensa",
+      "top": [
+        {
+          "product_id": "B08YN9Q4Q3",
+          "title": "ecoYoga Cronómetro con Cuenta Regresiva",
+          "score": 0.9135949,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B0742LRPND",
+          "title": "TecTake Arco para enredaderas arco de rosas",
+          "score": 0.91330004,
+          "jaccard_titulo": 0.2
+        },
+        {
+          "product_id": "8479029749",
+          "title": "Guía De Nutrición Para El Entrenamiento De La Fuerza",
+          "score": 0.91228616,
+          "jaccard_titulo": 0.16666666666666666
+        },
+        {
+          "product_id": "B01CEEAMZM",
+          "title": "Gima - Goniómetro ortopédico",
+          "score": 0.91177529,
+          "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "B000V8M45K",
+          "title": "Fixpoint - Limpiador de soldadura",
+          "score": 0.91027278,
+          "jaccard_titulo": 0.1111111111111111
+        }
+      ],
+      "score": 0.9135949,
+      "margen": 0.0002948600000000079,
+      "es_duplicado": null,
+      "referencia": null
+    }
+  ]
+}

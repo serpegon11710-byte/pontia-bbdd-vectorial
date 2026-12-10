@@ -1,7 +1,10 @@
-# Pruebas automáticas (entrega 4): las de tests/ en cada push a main, en cada pull request
-# y a mano desde la pestaña Actions. Qdrant se levanta como contenedor de servicio, con la
-# misma versión que docker-compose.yml. Las pruebas usan un embedder falso: no necesitan
-# clave de OpenAI, ni el modelo local, ni la carpeta datos/ (las que la leen se saltan).
+# Pruebas automáticas (entregas 4 y 5): las de tests/ en cada push a main, en cada pull request
+# y a mano desde la pestaña Actions. Qdrant y Chroma se levantan como contenedores de servicio,
+# con las mismas versiones que docker-compose.yml. Las pruebas usan un embedder falso: no
+# necesitan clave de OpenAI, ni el modelo local, ni la carpeta datos/ (las que la leen se saltan).
+#
+# Se ejecutan una vez por motor seleccionado (AURUM_MOTOR): el seleccionado tiene que responder
+# (si no, sus pruebas terminan en error); el otro también está levantado y se prueba igualmente.
 name: Pruebas
 
 on:
@@ -12,14 +15,25 @@ on:
 
 jobs:
   pytest:
+    name: pytest (${{ matrix.motor }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [qdrant, chroma]
+    env:
+      AURUM_MOTOR: ${{ matrix.motor }}
 
     services:
       qdrant:
         image: qdrant/qdrant:v1.20.3
         ports:
           - 6333:6333
+      chroma:
+        image: chromadb/chroma:1.5.9
+        ports:
+          - 8000:8000
 
     steps:
       - uses: actions/checkout@v5
@@ -30,14 +44,18 @@ jobs:
       - name: Instalar dependencias (Python de .python-version, versiones de uv.lock)
         run: uv sync --locked
 
-      - name: Esperar a que Qdrant responda
+      - name: Esperar a que Qdrant y Chroma respondan
         run: |
-          for i in $(seq 1 30); do
-            if curl -sf http://localhost:6333/readyz > /dev/null; then echo "Qdrant listo"; exit 0; fi
-            sleep 2
-          done
-          echo "Qdrant no responde en http://localhost:6333"
-          exit 1
+          esperar() {
+            for i in $(seq 1 30); do
+              if curl -sf "$2" > /dev/null; then echo "$1 listo"; return 0; fi
+              sleep 2
+            done
+            echo "$1 no responde en $2"
+            return 1
+          }
+          esperar Qdrant http://localhost:6333/readyz
+          esperar Chroma http://localhost:8000/api/v2/heartbeat
 
       # «python -m pytest», como en el README: añade la raíz del repositorio a sys.path y así
       # se importa el paquete aurum. El ejecutable «pytest» a secas no lo hace.

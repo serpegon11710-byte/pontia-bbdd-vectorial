@@ -1,0 +1,186 @@
+{
+  "coleccion": "aurum__local__completo",
+  "motor": "chroma",
+  "recuento_inicial": 15000,
+  "recuento_tras_1a_ejecucion": 15000,
+  "recuento_tras_2a_ejecucion": 15000,
+  "recuento_esperado": 15000,
+  "idempotente": true,
+  "operaciones": {
+    "actualizacion": 8,
+    "eliminacion": 8,
+    "alta": 8
+  },
+  "verificacion": [
+    {
+      "sequence": 1,
+      "tipo": "actualizacion",
+      "product_id": "B000G3T55M",
+      "visible_por_id_ms": 13.130100000125822,
+      "visible_por_busqueda_ms": 202.11440000002767
+    },
+    {
+      "sequence": 2,
+      "tipo": "actualizacion",
+      "product_id": "B07NV4L2W5",
+      "visible_por_id_ms": 58.049600000231294,
+      "visible_por_busqueda_ms": 311.3978000001225
+    },
+    {
+      "sequence": 3,
+      "tipo": "actualizacion",
+      "product_id": "B00BEFAR80",
+      "visible_por_id_ms": 58.828499999435735,
+      "visible_por_busqueda_ms": 294.0082999994047
+    },
+    {
+      "sequence": 4,
+      "tipo": "actualizacion",
+      "product_id": "B076HKFZ8N",
+      "visible_por_id_ms": 64.03619999946386,
+      "visible_por_busqueda_ms": 198.97790000050009
+    },
+    {
+      "sequence": 5,
+      "tipo": "actualizacion",
+      "product_id": "B07JYHSK27",
+      "visible_por_id_ms": 16.934700000092562,
+      "visible_por_busqueda_ms": 211.01659999931144
+    },
+    {
+      "sequence": 6,
+      "tipo": "actualizacion",
+      "product_id": "B07N379P73",
+      "visible_por_id_ms": 59.386399999311834,
+      "visible_por_busqueda_ms": 266.80560000022524
+    },
+    {
+      "sequence": 7,
+      "tipo": "actualizacion",
+      "product_id": "B08JCQP3JW",
+      "visible_por_id_ms": 61.34629999996832,
+      "visible_por_busqueda_ms": 234.74069999974745
+    },
+    {
+      "sequence": 8,
+      "tipo": "actualizacion",
+      "product_id": "B077FZDNJ2",
+      "visible_por_id_ms": 57.52990000019054,
+      "visible_por_busqueda_ms": 193.02369999968505
+    },
+    {
+      "sequence": 9,
+      "tipo": "eliminacion",
+      "product_id": "B081JP8CC6",
+      "visible_por_id_ms": 58.80710000019462,
+      "visible_por_busqueda_ms": 214.41200000026583
+    },
+    {
+      "sequence": 10,
+      "tipo": "eliminacion",
+      "product_id": "B07GWRF23V",
+      "visible_por_id_ms": 61.25860000065586,
+      "visible_por_busqueda_ms": 218.80759999930888
+    },
+    {
+      "sequence": 11,
+      "tipo": "eliminacion",
+      "product_id": "B07XZBXCNB",
+      "visible_por_id_ms": 63.19400000029418,
+      "visible_por_busqueda_ms": 273.3282999997755
+    },
+    {
+      "sequence": 12,
+      "tipo": "eliminacion",
+      "product_id": "B07S7B3SN2",
+      "visible_por_id_ms": 53.0996999996205,
+      "visible_por_busqueda_ms": 205.67000000028202
+    },
+    {
+      "sequence": 13,
+      "tipo": "eliminacion",
+      "product_id": "8417441271",
+      "visible_por_id_ms": 59.39349999971455,
+      "visible_por_busqueda_ms": 179.75440000009257
+    },
+    {
+      "sequence": 14,
+      "tipo": "eliminacion",
+      "product_id": "B00JOH9FRO",
+      "visible_por_id_ms": 57.94430000059947,
+      "visible_por_busqueda_ms": 320.7690999997794
+    },
+    {
+      "sequence": 15,
+      "tipo": "eliminacion",
+      "product_id": "B07RL2XB4V",
+      "visible_por_id_ms": 66.40150000021094,
+      "visible_por_busqueda_ms": 266.1127999999735
+    },
+    {
+      "sequence": 16,
+      "tipo": "eliminacion",
+      "product_id": "B01JADTEKE",
+      "visible_por_id_ms": 55.87539999942237,
+      "visible_por_busqueda_ms": 166.16869999961636
+    },
+    {
+      "sequence": 17,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-001",
+      "visible_por_id_ms": 59.55149999954301,
+      "visible_por_busqueda_ms": 206.61420000033104
+    },
+    {
+      "sequence": 18,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-002",
+      "visible_por_id_ms": 55.446999999730906,
+      "visible_por_busqueda_ms": 268.63050000065414
+    },
+    {
+      "sequence": 19,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-003",
+      "visible_por_id_ms": 60.56760000046779,
+      "visible_por_busqueda_ms": 236.07389999961015
+    },
+    {
+      "sequence": 20,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-004",
+      "visible_por_id_ms": 59.74239999977726,
+      "visible_por_busqueda_ms": 172.69219999980123
+    },
+    {
+      "sequence": 21,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-005",
+      "visible_por_id_ms": 61.02649999957066,
+      "visible_por_busqueda_ms": 216.0143999999491
+    },
+    {
+      "sequence": 22,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-006",
+      "visible_por_id_ms": 60.38989999979094,
+      "visible_por_busqueda_ms": 323.56650000019727
+    },
+    {
+      "sequence": 23,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-007",
+      "visible_por_id_ms": 59.79320000005828,
+      "visible_por_busqueda_ms": 264.8280999992494
+    },
+    {
+      "sequence": 24,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-008",
+      "visible_por_id_ms": 61.09949999972741,
+      "visible_por_busqueda_ms": 215.63719999994646
+    }
+  ],
+  "fallos_de_visibilidad": [],
+  "nota": "Chroma no tiene un equivalente de wait=True: upsert y delete devuelven al aplicarse; las lecturas se repiten hasta 10 s antes de declarar un fallo"
+}

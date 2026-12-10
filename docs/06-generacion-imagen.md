@@ -57,10 +57,10 @@ Con la etiqueta `aurum:cpu`, las órdenes del modo 2 (`docker compose run --rm a
 
 | Prueba | Resultado |
 |---|---|
-| Subida de `cpu` y `latest` | Correcta; las dos con el digest `sha256:631bc72679ce30f8caeabc6481c7af3c63f41bb5d4f4108786754a94aa05eb9e` |
+| Subida de `cpu` y `latest` | Correcta; las dos apuntan a la misma imagen |
 | Visibilidad del paquete (API de GitHub) | `public` |
 | Lectura del manifiesto sin credenciales (`docker --config <carpeta vacía> manifest inspect`) | Correcta: índice OCI con la plataforma `linux/amd64` |
-| Descarga sin credenciales (`docker --config <carpeta vacía> pull`) | Correcta, con el mismo digest. Las capas ya estaban en el equipo, así que no se volvieron a transferir: se comprueba el acceso anónimo, no la velocidad de descarga |
+| Descarga sin credenciales (`docker --config <carpeta vacía> pull`) | Correcta: se descarga la imagen subida. Las capas ya estaban en el equipo, así que no se volvieron a transferir: se comprueba el acceso anónimo, no la velocidad de descarga |
 | Ejecución de la imagen descargada (`docker run --rm …:latest`) | Muestra la ayuda de `python -m aurum` |
 
 Las pruebas funcionales del contenedor (ingesta, búsqueda, selección de proveedor) son las de la entrega 2, en [Integrar torch en Docker](05-torch-en-docker.md): la imagen publicada es la misma.

@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from aurum import almacen, busqueda, config, datos, embeddings, lexico, metricas
+from aurum import config, datos, embeddings, lexico, metricas, motores
 
 log = logging.getLogger("aurum")
 
@@ -20,17 +20,32 @@ RESULTADOS = config.ruta("resultados")
 EXPERIMENTOS = RESULTADOS / "experimentos"
 
 
-def _dir_config(proveedor: str, rep: str, muestra: bool) -> Path:
-    """Carpeta de resultados de una configuración: resultados/<proveedor>__<representacion>[__muestra]/."""
-    d = RESULTADOS / f"{proveedor}__{rep}{'__muestra' if muestra else ''}"
+def _prefijo_motor(motor: str) -> str:
+    """Los resultados de Qdrant conservan los nombres de las entregas 1 a 3; los de otro motor llevan su nombre delante."""
+    return "" if motor == "qdrant" else f"{motor}__"
+
+
+def _etiqueta(motor: str, coleccion: str) -> str:
+    """Nombre de los ficheros de experimentos de una colección: aurum__openai__completo o chroma__aurum__openai__completo."""
+    return _prefijo_motor(motor) + coleccion
+
+
+def _dir_config(motor: str, proveedor: str, rep: str, muestra: bool) -> Path:
+    """Carpeta de resultados de una configuración: resultados/[<motor>__]<proveedor>__<representacion>[__muestra]/."""
+    d = RESULTADOS / f"{_prefijo_motor(motor)}{proveedor}__{rep}{'__muestra' if muestra else ''}"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
-def _es_oficial(proveedor: str, rep: str, muestra: bool) -> bool:
+def _es_oficial(motor: str, proveedor: str, rep: str, muestra: bool) -> bool:
     """La configuración elegida en config.toml publica además sus ficheros en la raíz de resultados/."""
     cfg = config.cargar()
-    return not muestra and proveedor == cfg["embeddings"]["proveedor"] and rep == cfg["representacion"]["final"]
+    return (
+        not muestra
+        and motor == cfg["motor"]["por_defecto"]
+        and proveedor == cfg["embeddings"]["proveedor"]
+        and rep == cfg["representacion"]["final"]
+    )
 
 
 def _publicar(origen: Path, nombres: list[str]) -> None:
@@ -47,16 +62,13 @@ def _guardar_json(ruta: Path, contenido) -> None:
     log.info("Escrito %s", ruta.relative_to(config.RAIZ))
 
 
-def _entorno() -> dict:
-    import qdrant_client
-
+def _entorno(motor: motores.Motor) -> dict:
     return {
         "fecha": datetime.now().isoformat(timespec="seconds"),
         "python": platform.python_version(),
         "sistema": platform.platform(),
         "procesador": platform.processor(),
-        "qdrant_client": getattr(qdrant_client, "__version__", None),
-        "qdrant_url": config.cargar()["qdrant"]["url"],
+        **motor.entorno(),
     }
 
 
@@ -64,7 +76,7 @@ def _entorno() -> dict:
 
 
 def ingestar(args) -> int:
-    cliente = almacen.conectar()
+    motor = motores.crear(args.motor)
     productos = datos.leer_catalogo(args.muestra)
     emb = embeddings.crear(args.proveedor)
     for rep in args.representaciones:
@@ -74,15 +86,16 @@ def ingestar(args) -> int:
         t0 = time.perf_counter()
         vectores = emb.codificar(textos, "documento")
         t_emb = time.perf_counter() - t0
-        almacen.crear_coleccion(cliente, nombre, emb.dimension, recrear=args.recrear)
+        motor.crear_coleccion(nombre, emb.dimension, recrear=args.recrear)
         t0 = time.perf_counter()
-        almacen.ingestar(cliente, nombre, productos, vectores)
+        motor.ingestar(nombre, productos, vectores)
         t_ing = time.perf_counter() - t0
-        estado = almacen.esperar_indexacion(cliente, nombre, esperados=len(productos))
+        estado = motor.esperar_indexacion(nombre, esperados=len(productos))
         _guardar_json(
-            EXPERIMENTOS / f"ingesta__{nombre}.json",
+            EXPERIMENTOS / f"ingesta__{_etiqueta(motor.nombre, nombre)}.json",
             {
                 "coleccion": nombre,
+                "motor": motor.nombre,
                 "proveedor": args.proveedor,
                 "modelo": emb.modelo,
                 "dimension": emb.dimension,
@@ -93,7 +106,7 @@ def ingestar(args) -> int:
                 "segundos_embeddings": round(t_emb, 1),
                 "segundos_ingesta": round(t_ing, 1),
                 "estado_final": estado,
-                "entorno": _entorno(),
+                "entorno": _entorno(motor),
             },
         )
     return 0
@@ -131,7 +144,7 @@ def _medir(recuperados: dict[str, list[str]], consultas: pd.DataFrame, rels: dic
 
 
 def evaluar(args) -> int:
-    cliente = almacen.conectar()
+    motor = motores.crear(args.motor)
     productos = datos.leer_catalogo(args.muestra)
     consultas = datos.leer_csv("consultas_desarrollo.csv")
     evaluacion = datos.leer_csv("consultas_evaluacion.csv")
@@ -150,9 +163,11 @@ def evaluar(args) -> int:
         res_bm25 = _medir(rec_bm25, consultas, rels)
         res_bm25["configuracion"] = {"sistema": "bm25", "representacion": rep}
         _guardar_json(EXPERIMENTOS / f"evaluacion__bm25__{rep}{'__muestra' if args.muestra else ''}.json", res_bm25)
-        comparativa.append({"sistema": f"BM25 · {rep}", **res_bm25["media"]})
+        # BM25 no depende del motor: entra en la comparativa una sola vez, con el motor por defecto.
+        if motor.nombre == config.cargar()["motor"]["por_defecto"]:
+            comparativa.append({"sistema": f"BM25 · {rep}", **res_bm25["media"]})
 
-        # Sistema denso en Qdrant.
+        # Sistema denso en el motor.
         nombre = config.nombre_coleccion(args.proveedor, rep, args.muestra)
         todas = list(consultas.query_text) + list(evaluacion.query_text) + list(filtradas.query_text)
         vec = emb.codificar(todas, "consulta")
@@ -160,33 +175,33 @@ def evaluar(args) -> int:
 
         rec_ann = {}
         for qid, v in vec_dev.items():
-            rec_ann[qid] = [r.product_id for r in busqueda.buscar_vector(cliente, nombre, v, top_k)]
+            rec_ann[qid] = [r.product_id for r in motor.buscar_vector(nombre, v, top_k)]
         res = _medir(rec_ann, consultas, rels)
 
         # Fidelidad ANN: solapamiento del top-k HNSW con el oráculo exacto (todas las consultas).
         solapes = []
         for i, v in enumerate(vec):
             marca = filtradas.filter_value.iloc[i - len(consultas) - len(evaluacion)] if i >= len(consultas) + len(evaluacion) else None
-            ann = [r.product_id for r in busqueda.buscar_vector(cliente, nombre, v, top_k, marca=marca)]
-            exa = [r.product_id for r in busqueda.buscar_vector(cliente, nombre, v, top_k, marca=marca, exacto=True)]
+            ann = [r.product_id for r in motor.buscar_vector(nombre, v, top_k, marca=marca)]
+            exa = [r.product_id for r in motor.buscar_vector(nombre, v, top_k, marca=marca, exacto=True)]
             solapes.append(len(set(ann) & set(exa)) / max(len(exa), 1))
 
-        # Latencia de la búsqueda en Qdrant (vector ya calculado): calentamiento y repeticiones.
+        # Latencia de la búsqueda en el motor (vector ya calculado): calentamiento y repeticiones.
         calentamiento, repeticiones = 5, 20
         for v in vec[:calentamiento]:
-            busqueda.buscar_vector(cliente, nombre, v, top_k)
+            motor.buscar_vector(nombre, v, top_k)
         tiempos = []
         for _ in range(repeticiones):
             for v in vec:
                 t0 = time.perf_counter()
-                busqueda.buscar_vector(cliente, nombre, v, top_k)
+                motor.buscar_vector(nombre, v, top_k)
                 tiempos.append((time.perf_counter() - t0) * 1000)
 
         res["fidelidad_ann"] = {
             "consultas": len(solapes),
             "solape_medio_top10": float(np.mean(solapes)),
             "solape_minimo_top10": float(np.min(solapes)),
-            "hnsw": {k: config.cargar()["qdrant"][k] for k in ["hnsw_m", "hnsw_ef_construct", "hnsw_ef_busqueda"]},
+            "hnsw": motor.parametros_indice(),
         }
         res["latencia"] = {
             "p50_ms": metricas.percentil(tiempos, 50),
@@ -194,22 +209,24 @@ def evaluar(args) -> int:
             "mediciones": len(tiempos),
             "calentamiento": calentamiento,
             "repeticiones_por_consulta": repeticiones,
-            "que_mide": "query_points en Qdrant con el vector ya calculado (sin el embedding de la consulta)",
+            "que_mide": motor.que_mide_latencia,
         }
         res["configuracion"] = {
             "sistema": "denso",
+            "motor": motor.nombre,
             "proveedor": args.proveedor,
             "modelo": emb.modelo,
             "dimension": emb.dimension,
             "representacion": rep,
             "coleccion": nombre,
-            "distancia": config.cargar()["qdrant"]["distancia"],
+            "distancia": motor.parametros_indice()["distancia"],
         }
-        res["entorno"] = _entorno()
-        _guardar_json(EXPERIMENTOS / f"evaluacion__{nombre}.json", res)
+        res["entorno"] = _entorno(motor)
+        _guardar_json(EXPERIMENTOS / f"evaluacion__{_etiqueta(motor.nombre, nombre)}.json", res)
         comparativa.append(
             {
-                "sistema": f"{args.proveedor} · {rep}",
+                "sistema": f"{'' if motor.nombre == 'qdrant' else motor.nombre.capitalize() + ' · '}{args.proveedor} · {rep}",
+                "motor": motor.nombre,
                 **res["media"],
                 "fidelidad_ann": res["fidelidad_ann"]["solape_medio_top10"],
                 "p50_ms": res["latencia"]["p50_ms"],
@@ -234,7 +251,7 @@ def evaluar(args) -> int:
 
     tabla = pd.DataFrame(comparativa)
     sufijo = "__muestra" if args.muestra else ""
-    _guardar_json(EXPERIMENTOS / f"comparativa__{args.proveedor}{sufijo}.json", comparativa)
+    _guardar_json(EXPERIMENTOS / f"comparativa__{_prefijo_motor(motor.nombre)}{args.proveedor}{sufijo}.json", comparativa)
 
     # La comparativa de todas las configuraciones evaluadas (todos los proveedores) acompaña a cada metricas_desarrollo.json.
     comparativa_global = []
@@ -242,9 +259,9 @@ def evaluar(args) -> int:
         if args.muestra or not f.stem.endswith("__muestra"):
             comparativa_global += json.loads(f.read_text(encoding="utf-8"))
     for rep, m in metricas_config.items():
-        destino = _dir_config(args.proveedor, rep, args.muestra)
+        destino = _dir_config(motor.nombre, args.proveedor, rep, args.muestra)
         _guardar_json(destino / "metricas_desarrollo.json", {**m, "comparativa": comparativa_global})
-        if _es_oficial(args.proveedor, rep, args.muestra):
+        if _es_oficial(motor.nombre, args.proveedor, rep, args.muestra):
             _publicar(destino, ["metricas_desarrollo.json"])
     print("\n" + tabla.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
     return 0
@@ -253,9 +270,8 @@ def evaluar(args) -> int:
 # --------------------------------------------------------------------------- eventos
 
 
-def _estado_afectados(cliente, nombre: str, ids: list[str]) -> dict:
-    puntos = cliente.retrieve(nombre, ids=ids, with_payload=True)
-    return {str(p.id): (p.payload.get("catalog_version"), p.payload.get("title")) for p in puntos}
+def _estado_afectados(motor: motores.Motor, nombre: str, ids: list[str]) -> dict:
+    return {i: (p.get("catalog_version"), p.get("title")) for i, p in motor.leer(nombre, ids).items()}
 
 
 def _esperar(condicion, limite_s: float = 10.0) -> float | None:
@@ -269,16 +285,14 @@ def _esperar(condicion, limite_s: float = 10.0) -> float | None:
 
 
 def eventos(args) -> int:
-    from qdrant_client import models
-
-    cliente = almacen.conectar()
+    motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
     emb = embeddings.crear(args.proveedor)
     ev = datos.leer_csv("eventos_catalogo.csv")
     ev["sequence"] = ev["sequence"].astype(int)
     ev = ev.sort_values("sequence")
     ids = ev.record_id.tolist()
-    recuento_inicial = cliente.count(nombre, exact=True).count
+    recuento_inicial = motor.contar(nombre)
     # Alta o actualización se decide con el catálogo original, no con el estado actual de la
     # colección: así la clasificación y el recuento esperado no dependen de ejecuciones previas.
     catalogo = datos.leer_catalogo(args.muestra).set_index("record_id")
@@ -290,21 +304,21 @@ def eventos(args) -> int:
             if f["operation"] == "UPSERT":
                 tipo = "actualizacion" if f["record_id"] in existian else "alta"
                 v = emb.codificar([datos.texto_producto(f, args.representacion)], "documento")[0]
-                cliente.upsert(nombre, points=[models.PointStruct(id=f["record_id"], vector=v.tolist(), payload=datos.payload_producto(f))], wait=True)
+                motor.upsert(nombre, f["record_id"], v, datos.payload_producto(f))
             elif f["operation"] == "DELETE":
                 tipo = "eliminacion"
-                cliente.delete(nombre, points_selector=models.PointIdsList(points=[f["record_id"]]), wait=True)
+                motor.borrar(nombre, f["record_id"])
             else:
                 raise ValueError(f"Operación desconocida en {f['event_id']}: {f['operation']}")
             registro.append({"sequence": f["sequence"], "event_id": f["event_id"], "tipo": tipo, "product_id": f["product_id"]})
         return registro
 
     registro = aplicar()
-    estado_1 = _estado_afectados(cliente, nombre, ids)
-    recuento_1 = cliente.count(nombre, exact=True).count
+    estado_1 = _estado_afectados(motor, nombre, ids)
+    recuento_1 = motor.contar(nombre)
     aplicar()  # segunda ejecución: no debe cambiar nada
-    estado_2 = _estado_afectados(cliente, nombre, ids)
-    recuento_2 = cliente.count(nombre, exact=True).count
+    estado_2 = _estado_afectados(motor, nombre, ids)
+    recuento_2 = motor.contar(nombre)
 
     # Visibilidad: lectura por ID y búsqueda vectorial con el propio texto del producto.
     # Los DELETE no traen texto: se busca con el texto que tenía en el catálogo original.
@@ -315,13 +329,13 @@ def eventos(args) -> int:
         v = emb.codificar([datos.texto_producto(fuente, args.representacion)], "documento")[0]
 
         def por_id():
-            p = cliente.retrieve(nombre, ids=[f["record_id"]], with_payload=True)
+            p = motor.leer(nombre, [f["record_id"]]).get(f["record_id"])
             if tipo == "eliminacion":
-                return not p
-            return bool(p) and p[0].payload.get("catalog_version") == int(f["catalog_version"]) and p[0].payload.get("title") == f["title"]
+                return p is None
+            return p is not None and p.get("catalog_version") == int(f["catalog_version"]) and p.get("title") == f["title"]
 
         def por_busqueda():
-            top = [r.product_id for r in busqueda.buscar_vector(cliente, nombre, v, 10)]
+            top = [r.product_id for r in motor.buscar_vector(nombre, v, 10)]
             return (f["product_id"] not in top) if tipo == "eliminacion" else (f["product_id"] in top)
 
         verificacion.append(
@@ -338,6 +352,7 @@ def eventos(args) -> int:
     esperado = len(catalogo) + sum(r["tipo"] == "alta" for r in registro) - sum(r["tipo"] == "eliminacion" for r in registro)
     informe = {
         "coleccion": nombre,
+        "motor": motor.nombre,
         "recuento_inicial": recuento_inicial,
         "recuento_tras_1a_ejecucion": recuento_1,
         "recuento_tras_2a_ejecucion": recuento_2,
@@ -346,9 +361,9 @@ def eventos(args) -> int:
         "operaciones": {t: sum(r["tipo"] == t for r in registro) for t in ["actualizacion", "eliminacion", "alta"]},
         "verificacion": verificacion,
         "fallos_de_visibilidad": fallos,
-        "nota": "upsert y delete se envían con wait=True: Qdrant confirma tras aplicar la operación; las lecturas se repiten hasta 10 s antes de declarar un fallo",
+        "nota": motor.nota_escrituras,
     }
-    _guardar_json(EXPERIMENTOS / f"eventos__{nombre}.json", informe)
+    _guardar_json(EXPERIMENTOS / f"eventos__{_etiqueta(motor.nombre, nombre)}.json", informe)
     ok = informe["idempotente"] and recuento_2 == esperado and not fallos
     print(f"Recuento {recuento_inicial} → {recuento_1} → {recuento_2} (esperado {esperado}); idempotente={informe['idempotente']}; fallos de visibilidad={len(fallos)}")
     return 0 if ok else 1
@@ -362,13 +377,13 @@ def _jaccard(a: str, b: str) -> float:
     return len(x & y) / len(x | y) if x | y else 0.0
 
 
-def _candidatos(cliente, nombre: str, emb, altas: pd.DataFrame, rep: str, n: int = 5) -> list[dict]:
-    """Para cada alta, los n productos más próximos según Qdrant (generación de candidatos)."""
+def _candidatos(motor: motores.Motor, nombre: str, emb, altas: pd.DataFrame, rep: str, n: int = 5) -> list[dict]:
+    """Para cada alta, los n productos más próximos según el motor (generación de candidatos)."""
     textos = [datos.texto_producto(f, rep) for f in altas.to_dict("records")]
     vec = emb.codificar(textos, "documento")
     filas = []
     for f, v in zip(altas.to_dict("records"), vec):
-        top = busqueda.buscar_vector(cliente, nombre, v, n)
+        top = motor.buscar_vector(nombre, v, n)
         filas.append(
             {
                 "incoming_id": f["incoming_id"],
@@ -426,10 +441,10 @@ def _evaluar_regla(filas: list[dict], umbral: float, regla: str, delta: float) -
 
 def duplicados(args) -> int:
     cfg = config.cargar()["duplicados"]
-    cliente = almacen.conectar()
+    motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
     emb = embeddings.crear(args.proveedor)
-    dev = _candidatos(cliente, nombre, emb, datos.leer_csv("altas_desarrollo.csv"), args.representacion)
+    dev = _candidatos(motor, nombre, emb, datos.leer_csv("altas_desarrollo.csv"), args.representacion)
 
     # Umbrales candidatos: puntos medios entre scores top-1 consecutivos de desarrollo.
     s = sorted({f["score"] for f in dev})
@@ -444,8 +459,8 @@ def duplicados(args) -> int:
         umbral = (min(e["umbral"] for e in empatados) + max(e["umbral"] for e in empatados)) / 2
         calibradas[regla] = {**_evaluar_regla(dev, umbral, regla, cfg["delta_lexico"]), "barrido": [{k: e[k] for k in ["umbral", "precision", "recall", "f1"]} for e in evaluadas]}
 
-    ev = _candidatos(cliente, nombre, emb, datos.leer_csv("altas_evaluacion.csv"), args.representacion)
-    destino = _dir_config(args.proveedor, args.representacion, args.muestra)
+    ev = _candidatos(motor, nombre, emb, datos.leer_csv("altas_evaluacion.csv"), args.representacion)
+    destino = _dir_config(motor.nombre, args.proveedor, args.representacion, args.muestra)
     # Una salida por variante de regla, y resultados_duplicados.csv con la regla elegida en config.toml.
     for regla, cal in calibradas.items():
         decisiones = [_decidir(f, cal["umbral"], regla, cfg["delta_lexico"]) for f in ev]
@@ -460,11 +475,12 @@ def duplicados(args) -> int:
         salida.to_csv(destino / f"resultados_duplicados__{regla}.csv", index=False, lineterminator="\n")
         if regla == cfg["regla"]:
             salida.to_csv(destino / "resultados_duplicados.csv", index=False, lineterminator="\n")
-    if _es_oficial(args.proveedor, args.representacion, args.muestra):
+    if _es_oficial(motor.nombre, args.proveedor, args.representacion, args.muestra):
         _publicar(destino, ["resultados_duplicados.csv"])
     _guardar_json(
-        EXPERIMENTOS / f"duplicados__{nombre}.json",
+        EXPERIMENTOS / f"duplicados__{_etiqueta(motor.nombre, nombre)}.json",
         {
+            "motor": motor.nombre,
             "regla_elegida": cfg["regla"],
             "delta_lexico": cfg["delta_lexico"],
             "reglas_calibradas_en_desarrollo": {
@@ -486,18 +502,18 @@ def duplicados(args) -> int:
 
 
 def resultados(args) -> int:
-    cliente = almacen.conectar()
+    motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
     emb = embeddings.crear(args.proveedor)
     consultas = datos.leer_csv("consultas_evaluacion.csv")
     filas = []
     for c in consultas.to_dict("records"):
-        res = busqueda.buscar(cliente, nombre, emb, c["query_text"], 10)
+        res = motor.buscar(nombre, emb, c["query_text"], 10)
         ids = [r.product_id for r in res]
         if len(ids) != 10 or len(set(ids)) != 10:
             raise RuntimeError(f"{c['evaluation_id']}: el ranking no tiene 10 IDs únicos")
         filas += [{"evaluation_id": c["evaluation_id"], "rank": r.posicion, "product_id": r.product_id, "score": round(r.score, 6)} for r in res]
-    destino = _dir_config(args.proveedor, args.representacion, args.muestra)
+    destino = _dir_config(motor.nombre, args.proveedor, args.representacion, args.muestra)
     pd.DataFrame(filas).to_csv(destino / "resultados_busqueda.csv", index=False, lineterminator="\n")
     log.info("Escrito %s/resultados_busqueda.csv (%d filas)", destino.relative_to(config.RAIZ), len(filas))
 
@@ -505,7 +521,7 @@ def resultados(args) -> int:
     filtradas = datos.leer_csv("consultas_filtradas.csv")
     informe = []
     for c in filtradas.to_dict("records"):
-        res = busqueda.buscar(cliente, nombre, emb, c["query_text"], 10, marca=c["filter_value"])
+        res = motor.buscar(nombre, emb, c["query_text"], 10, marca=c["filter_value"])
         informe.append(
             {
                 "workload_id": c["workload_id"],
@@ -517,7 +533,7 @@ def resultados(args) -> int:
             }
         )
     _guardar_json(destino / "consultas_filtradas.json", informe)
-    if _es_oficial(args.proveedor, args.representacion, args.muestra):
+    if _es_oficial(motor.nombre, args.proveedor, args.representacion, args.muestra):
         _publicar(destino, ["resultados_busqueda.csv", "consultas_filtradas.json"])
     for x in informe:
         print(f"{x['workload_id']} marca={x['marca']}: {x['resultados']} resultados, todos de la marca={x['todos_de_la_marca']}")
@@ -528,9 +544,9 @@ def resultados(args) -> int:
 
 
 def buscar(args) -> int:
-    cliente = almacen.conectar()
+    motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
-    res = busqueda.buscar(cliente, nombre, embeddings.crear(args.proveedor), args.consulta, args.top_k, args.marca)
+    res = motor.buscar(nombre, embeddings.crear(args.proveedor), args.consulta, args.top_k, args.marca)
     if not res:
         print("Sin resultados" + (f": ningún producto activo de la marca {args.marca!r}" if args.marca else ""))
     for r in res:
@@ -539,6 +555,6 @@ def buscar(args) -> int:
 
 
 def limpiar(args) -> int:
-    borradas = almacen.limpiar(almacen.conectar(), confirmar=args.confirmar)
+    borradas = motores.crear(args.motor).limpiar(confirmar=args.confirmar)
     print("Borradas: " + (", ".join(borradas) if borradas else "ninguna (usa --confirmar)"))
     return 0

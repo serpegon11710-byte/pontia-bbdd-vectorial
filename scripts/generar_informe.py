@@ -12,6 +12,7 @@ Los diagramas Mermaid se dibujan con la biblioteca publicada en jsDelivr: hace f
 from __future__ import annotations
 
 import html
+import posixpath
 import re
 import shutil
 import subprocess
@@ -24,6 +25,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "informe" / "informe.md"
 HTML_SALIDA = RAIZ / "informe" / "informe.html"
 PDF_SALIDA = RAIZ / "informe" / "informe.pdf"
+# Destino de los enlaces relativos del informe (ver enlaces_a_github).
+REPOSITORIO_WEB = "https://github.com/serpegon11710-byte/pontia-bbdd-vectorial/blob/main/"
 
 NAVEGADORES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -48,6 +51,7 @@ code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4f7; 
 th code { background: transparent; color: inherit; }
 .mermaid { text-align: center; margin: 6pt 0; page-break-inside: avoid; }
 .mermaid svg { max-height: 8.5cm; }
+img { display: block; max-width: 100%; max-height: 8cm; margin: 6pt auto; page-break-inside: avoid; }
 """
 
 PLANTILLA = """<!DOCTYPE html>
@@ -61,8 +65,25 @@ PLANTILLA = """<!DOCTYPE html>
 """
 
 
+def enlaces_a_github(cuerpo: str) -> str:
+    """Los enlaces relativos (`../docs/...`) apuntan al fichero en GitHub.
+
+    Sin esto, el navegador los resuelve contra la carpeta local del HTML y el PDF guarda rutas
+    `file:///` del equipo que lo generó, con el nombre del usuario.
+    """
+
+    def absoluto(m: re.Match) -> str:
+        destino = m.group(1)
+        if re.match(r"^[a-z]+:|^#", destino):
+            return m.group(0)
+        ruta = posixpath.normpath(posixpath.join("informe", destino))
+        return f'href="{REPOSITORIO_WEB}{ruta}"'
+
+    return re.sub(r'href="([^"]+)"', absoluto, cuerpo)
+
+
 def a_html(texto_md: str) -> str:
-    cuerpo = markdown.markdown(texto_md, extensions=["tables", "fenced_code"])
+    cuerpo = enlaces_a_github(markdown.markdown(texto_md, extensions=["tables", "fenced_code"]))
     # Los bloques ```mermaid salen como <pre><code class="language-mermaid">; Mermaid espera <div class="mermaid">.
     patron = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.S)
     return patron.sub(lambda m: f'<div class="mermaid">{m.group(1)}</div>', cuerpo)
@@ -90,6 +111,8 @@ def main() -> None:
     subprocess.run(orden, check=True, timeout=180)
     if not PDF_SALIDA.is_file():
         sys.exit("El navegador terminó sin escribir el PDF.")
+    if b"file:///" in PDF_SALIDA.read_bytes():
+        sys.exit("El PDF contiene rutas file:/// del equipo: revisar los enlaces del informe.")
     print(f"PDF: {PDF_SALIDA} ({paginas(PDF_SALIDA)} páginas, {PDF_SALIDA.stat().st_size // 1024} KB)")
     print(html.escape("Revisar que el diagrama se ha dibujado (necesita conexión para cargar Mermaid)."))
 
