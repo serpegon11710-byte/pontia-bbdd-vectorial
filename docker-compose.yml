@@ -9,6 +9,32 @@ services:
       - qdrant_datos:/qdrant/storage
     restart: unless-stopped
 
+  # Aplicación en contenedor (entrega 2). Con el perfil «app», `docker compose up -d` sigue
+  # levantando solo Qdrant; la aplicación se ejecuta orden a orden:
+  #   docker compose run --rm app ingestar --representaciones titulo completo
+  app:
+    profiles: ["app"]
+    image: aurum:cpu
+    build: .
+    depends_on:
+      - qdrant
+    # OPENAI_API_KEY y, opcionalmente, AURUM_PROVEEDOR. Sin .env funciona con el proveedor
+    # local (AURUM_PROVEEDOR=local o --proveedor local).
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Dentro de la red de Docker, Qdrant es el servicio «qdrant», no localhost.
+      - QDRANT_URL=http://qdrant:6333
+    volumes:
+      - ./datos:/app/datos:ro
+      - ./resultados:/app/resultados
+      - ./cache:/app/cache
+      # Modelo local de Hugging Face: se descarga la primera vez y se conserva.
+      - huggingface:/cache/huggingface
+
 volumes:
   qdrant_datos:
     name: aurum_qdrant_datos
+  huggingface:
+    name: aurum_huggingface

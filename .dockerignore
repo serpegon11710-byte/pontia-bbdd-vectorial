@@ -1,0 +1,16 @@
+# Ficheros que entran en la imagen (Dockerfile). Lista blanca: se excluye todo y solo se
+# incluye lo necesario para ejecutar la aplicación. Docker no lee .gitignore: este fichero
+# es el único filtro, y deja fuera .env (claves), datos/, cache/ y resultados/.
+*
+
+!aurum/
+!scripts/
+!config.toml
+!pyproject.toml
+!uv.lock
+
+# Dentro de las carpetas incluidas.
+**/__pycache__/
+**/*.py[cod]
+# Genera el PDF del informe con Edge o Chrome: no se ejecuta en el contenedor.
+scripts/generar_informe.py
