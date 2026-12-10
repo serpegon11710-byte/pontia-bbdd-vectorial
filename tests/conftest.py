@@ -58,10 +58,12 @@ def productos_falsos(n: int = 20) -> pd.DataFrame:
 
 @pytest.fixture
 def qdrant():
+    """Qdrant es el motor de la aplicación: si no responde, sus pruebas fallan en vez de saltarse,
+    para que un motor caído no dé un resultado correcto sin haber probado nada."""
     try:
         return almacen.conectar()
-    except almacen.MotorNoDisponible:
-        pytest.skip("Qdrant no está levantado (docker compose up -d)")
+    except almacen.MotorNoDisponible as e:
+        pytest.fail(f"Qdrant es el motor de la aplicación y no responde: {e}")
 
 
 @pytest.fixture
