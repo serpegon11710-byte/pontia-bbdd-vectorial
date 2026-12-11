@@ -9,7 +9,7 @@
   "textos_calculados_en_esta_ejecucion": 0,
   "llamadas_api": 0,
   "segundos_embeddings": 2.1,
-  "segundos_ingesta": 36.0,
+  "segundos_ingesta": 37.9,
   "estado_final": {
     "coleccion": "aurum__local__completo",
     "puntos": 15000,
@@ -17,7 +17,7 @@
     "nota": "Chroma no expone estado de indexación; se comprueba el recuento"
   },
   "entorno": {
-    "fecha": "2026-12-10T23:13:52",
+    "fecha": "2026-12-11T13:33:19",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",

@@ -57,7 +57,7 @@ def test_ingesta_por_lotes(chroma, coleccion, embedder, monkeypatch):
 
 
 def test_formato_de_resultados(chroma, coleccion, poblada, embedder):
-    res = chroma.buscar(coleccion, embedder, "Producto de prueba 3", top_k=5)
+    res = chroma.buscar(coleccion, embedder, "Producto de prueba 3", top_k=5, modo="densa")
     assert [r.posicion for r in res] == [1, 2, 3, 4, 5]
     assert len({r.product_id for r in res}) == 5
     assert all(set(r.dict()) >= {"posicion", "product_id", "title", "brand", "score"} for r in res)
@@ -65,12 +65,12 @@ def test_formato_de_resultados(chroma, coleccion, poblada, embedder):
 
 
 def test_filtro_de_marca(chroma, coleccion, poblada, embedder):
-    res = chroma.buscar(coleccion, embedder, "Producto", top_k=10, marca="NIKE")
+    res = chroma.buscar(coleccion, embedder, "Producto", top_k=10, marca="NIKE", modo="densa")
     assert res and all(r.brand == "NIKE" for r in res)
 
 
 def test_filtro_sin_resultados(chroma, coleccion, poblada, embedder):
-    assert chroma.buscar(coleccion, embedder, "Producto", marca="MarcaInexistente") == []
+    assert chroma.buscar(coleccion, embedder, "Producto", marca="MarcaInexistente", modo="densa") == []
 
 
 def test_ausentes_como_none(chroma, coleccion, poblada):
@@ -83,7 +83,7 @@ def test_ausentes_como_none(chroma, coleccion, poblada):
 def test_coleccion_vacia(chroma, coleccion, embedder):
     chroma.crear_coleccion(coleccion, embedder.dimension)
     with pytest.raises(ColeccionVacia):
-        chroma.buscar(coleccion, embedder, "algo")
+        chroma.buscar(coleccion, embedder, "algo", modo="densa")
 
 
 def test_mutaciones_actualizar_y_borrar(chroma, coleccion, poblada, embedder):

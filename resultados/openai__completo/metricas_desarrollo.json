@@ -1,9 +1,24 @@
 {
-  "ndcg_at_10": 0.6249976832286196,
-  "recall_at_10": 0.2324412146992792,
-  "mrr_at_10": 0.875,
-  "latency_p50_ms": 33.697799997753464,
-  "latency_p95_ms": 55.577719984285075,
+  "busqueda": "hibrida-motor",
+  "ndcg_at_10": 0.6498704398051488,
+  "recall_at_10": 0.24953523179329629,
+  "mrr_at_10": 0.8125,
+  "latency_p50_ms": 38.96665000138455,
+  "latency_p95_ms": 71.4476450051734,
+  "denso": {
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6125,
+    "latencia": {
+      "p50_ms": 37.208850000752136,
+      "p95_ms": 64.15419499753627,
+      "mediciones": 480,
+      "calentamiento": 5,
+      "repeticiones_por_consulta": 20,
+      "que_mide": "query_points en Qdrant con el vector ya calculado (sin el embedding de la consulta)"
+    }
+  },
   "relevantes_para_recall_y_mrr": "E y S (relevancia >= 2)",
   "mapeo_ndcg": {
     "E": 3,
@@ -16,14 +31,16 @@
     "solape_medio_top10": 1.0,
     "solape_minimo_top10": 1.0,
     "hnsw": {
+      "tipo": "HNSW",
+      "distancia": "Cosine",
       "hnsw_m": 16,
       "hnsw_ef_construct": 128,
       "hnsw_ef_busqueda": 128
     }
   },
   "latencia": {
-    "p50_ms": 33.697799997753464,
-    "p95_ms": 55.577719984285075,
+    "p50_ms": 37.208850000752136,
+    "p95_ms": 64.15419499753627,
     "mediciones": 480,
     "calentamiento": 5,
     "repeticiones_por_consulta": 20,
@@ -31,6 +48,7 @@
   },
   "configuracion": {
     "sistema": "denso",
+    "motor": "qdrant",
     "proveedor": "openai",
     "modelo": "text-embedding-3-small",
     "dimension": 1536,
@@ -45,14 +63,60 @@
     "juzgados_en_top10": 0.6125
   },
   "entorno": {
-    "fecha": "2026-12-10T13:40:26",
+    "fecha": "2026-12-11T13:58:14",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "qdrant",
     "qdrant_client": null,
+    "qdrant_servidor": "1.20.3",
     "qdrant_url": "http://localhost:6333"
   },
   "comparativa": [
+    {
+      "sistema": "Chroma · local · titulo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.5395278962492243,
+      "recall_at_10": 0.19867757690338333,
+      "mrr_at_10": 0.6458333333333333,
+      "juzgados_en_top10": 0.5875,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 333.0935500016494,
+      "p95_ms": 625.1160899948445
+    },
+    {
+      "sistema": "Chroma · local · completo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.5255618151127597,
+      "recall_at_10": 0.2066140848398913,
+      "mrr_at_10": 0.71875,
+      "juzgados_en_top10": 0.5375000000000001,
+      "fidelidad_ann": 0.9958333333333332,
+      "p50_ms": 317.7318500020192,
+      "p95_ms": 845.7888149958308
+    },
+    {
+      "sistema": "Chroma · openai · titulo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.5797224778226375,
+      "recall_at_10": 0.19927576903383354,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.575,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 291.613450001023,
+      "p95_ms": 567.3196049971011
+    },
+    {
+      "sistema": "Chroma · openai · completo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.6249976832286196,
+      "recall_at_10": 0.2324412146992792,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6125,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 295.511100001022,
+      "p95_ms": 405.1274349956657
+    },
     {
       "sistema": "BM25 · titulo",
       "ndcg_at_10": 0.529946438075087,
@@ -62,13 +126,14 @@
     },
     {
       "sistema": "local · titulo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.5395278962492243,
       "recall_at_10": 0.19867757690338333,
       "mrr_at_10": 0.6458333333333333,
       "juzgados_en_top10": 0.5875,
       "fidelidad_ann": 1.0,
-      "p50_ms": 29.93509998486843,
-      "p95_ms": 46.37241999298567
+      "p50_ms": 31.803200003196253,
+      "p95_ms": 50.30481999601761
     },
     {
       "sistema": "BM25 · completo",
@@ -79,13 +144,14 @@
     },
     {
       "sistema": "local · completo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.5255618151127597,
       "recall_at_10": 0.2066140848398913,
       "mrr_at_10": 0.71875,
       "juzgados_en_top10": 0.5375000000000001,
       "fidelidad_ann": 1.0,
-      "p50_ms": 29.92324999650009,
-      "p95_ms": 48.42378000175813
+      "p50_ms": 32.76889999688137,
+      "p95_ms": 60.42869999801044
     },
     {
       "sistema": "BM25 · titulo",
@@ -96,13 +162,14 @@
     },
     {
       "sistema": "openai · titulo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.5797224778226375,
       "recall_at_10": 0.19927576903383354,
       "mrr_at_10": 0.875,
       "juzgados_en_top10": 0.575,
       "fidelidad_ann": 1.0,
-      "p50_ms": 30.58995000901632,
-      "p95_ms": 48.26491000858369
+      "p50_ms": 37.144249996345025,
+      "p95_ms": 71.24025999655714
     },
     {
       "sistema": "BM25 · completo",
@@ -113,13 +180,14 @@
     },
     {
       "sistema": "openai · completo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.6249976832286196,
       "recall_at_10": 0.2324412146992792,
       "mrr_at_10": 0.875,
       "juzgados_en_top10": 0.6125,
       "fidelidad_ann": 1.0,
-      "p50_ms": 33.697799997753464,
-      "p95_ms": 55.577719984285075
+      "p50_ms": 37.208850000752136,
+      "p95_ms": 64.15419499753627
     }
   ]
 }

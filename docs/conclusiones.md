@@ -7,20 +7,28 @@
 | Base de datos vectorial | **Qdrant** v1.20.3, HNSW coseno (`m = 16`, `ef_construct = 128`, `ef` de búsqueda 128) | Misma calidad que Chroma, unas 7 veces más rápido, imagen casi 3 veces menor y estado del índice verificable ([Por motor](analisis/por-motor.md)) |
 | Embeddings | **OpenAI `text-embedding-3-small`** | Mejor calidad en las tres métricas y única configuración densa que supera con claridad a BM25. La caché hace que cada texto se pague una sola vez ([Modelo local frente a cloud](analisis/local-vs-cloud.md)) |
 | Representación | **`completo`**: título, marca, color, características y descripción, sin HTML | Con OpenAI mejora a `titulo` en nDCG (+0,045) y Recall ([Por parámetro](analisis/por-parametro.md#representación-textual)) |
-| Búsqueda | **Densa**, con el filtro de marca y de productos activos dentro de la consulta | La única que cumple el contrato del sistema con los eventos y los filtros. La híbrida, que mide mejor, se adaptará en la entrega 8 ([más abajo](#la-búsqueda-híbrida-todavía-no)) |
+| Búsqueda | **Híbrida con el BM25 integrado en Qdrant**: vector y texto en una sola consulta, fusionados con RRF (`k = 60`), con el filtro de marca y de productos activos en las dos partes | Cumple el contrato con los eventos y los filtros, mejora a la densa en todas las configuraciones y tarda lo mismo que ella ([más abajo](#por-qué-la-búsqueda-híbrida-integrada)) |
 | Duplicados | **Regla `score_lexico`**, umbral calibrado con las altas de desarrollo (0,7352 con los datos de la actividad) | F1 = 1,000 en desarrollo; no puede empeorar la decisión de duplicado ([Por parámetro](analisis/por-parametro.md#regla-de-duplicados)) |
 
-Resultado en desarrollo: **nDCG@10 0,625, Recall@10 0,232 y MRR@10 0,875** ([tabla de resultados](analisis/README.md#calidad-de-la-búsqueda)). El índice no pierde nada frente a la búsqueda exacta, y la búsqueda tarda unos 32 ms (p50) con el vector de la consulta ya calculado.
+Resultado en desarrollo: **nDCG@10 0,650, Recall@10 0,250 y MRR@10 0,813** (la búsqueda densa sola: 0,625, 0,232 y 0,875) ([tabla de resultados](analisis/README.md#calidad-de-la-búsqueda)). La búsqueda tarda en torno a 35–40 ms (p50) con el vector de la consulta ya calculado, lo mismo que la densa medida en la misma ejecución.
 
-## La búsqueda híbrida, todavía no
+## Por qué la búsqueda híbrida integrada
 
-Fusionar el ranking denso con el de BM25 mide mejor en todas las configuraciones (0,662 con OpenAI · `completo`). No se recomienda todavía porque su BM25 se calcula en Python sobre el CSV inicial: no ve los eventos ni aplica los filtros de marca y de productos activos, y la aplicación no la usa al buscar ni al generar los resultados. El análisis completo está en [Por qué no se recomienda todavía](analisis/por-parametro.md#por-qué-no-se-recomienda-todavía).
+Se compararon tres formas de combinar el ranking denso con el de BM25 ([análisis completo](analisis/por-parametro.md#búsqueda-híbrida)):
+- BM25 calculado en la aplicación, con Qdrant.
+- BM25 calculado en la aplicación, con Chroma.
+- BM25 integrado en Qdrant.
 
-Adaptarla está previsto en la [entrega 8](desarrollo/README.md#entregas): la búsqueda híbrida verá los eventos, aplicará los filtros y la usarán `buscar` y `resultados`. Entonces pasará a ser la configuración recomendada.
+Las tres ven los eventos y respetan los filtros. Las razones para elegir la integrada:
+- **Calidad.** Iguala o supera a la de la aplicación: empatan con OpenAI · `completo` (0,650 frente a 0,662, dentro del ruido de 8 consultas) y gana en las otras tres configuraciones. Su BM25 reduce las palabras a su raíz en español y encuentra más por sí solo.
+- **Latencia.** Tarda lo mismo que la búsqueda densa (35 ms frente a 36 ms). La de la aplicación tarda casi el doble y necesita construir su índice BM25 cada vez que arranca un proceso.
+- **Disponibilidad.** Chroma local no tiene búsqueda híbrida integrada ([Por motor](analisis/por-motor.md#búsqueda-híbrida-integrada-solo-en-qdrant)).
+
+La búsqueda híbrida integrada pierde algo de MRR frente a la densa (0,813 frente a 0,875): en alguna consulta, el primer resultado relevante aparece más abajo. Gana en nDCG y en Recall, que miden el top-10 completo.
 
 ## Alternativa sin clave ni coste
 
-El modelo local `multilingual-e5-small` con la representación `titulo`, para quien no pueda depender de un proveedor externo. Su calidad apenas supera a BM25 (nDCG 0,540) y su primera ingesta tarda unos 13 minutos en CPU. Se activa sin tocar `config.toml`, con `AURUM_PROVEEDOR=local` y `--representacion titulo` ([Instalación](instalacion/README.md#prioridad)).
+El modelo local `multilingual-e5-small` con la representación `titulo`, para quien no pueda depender de un proveedor externo. Con la búsqueda híbrida integrada alcanza nDCG 0,654, al nivel de OpenAI; con la densa sola se queda en 0,540. Su primera ingesta tarda unos 13 minutos en CPU. Se activa sin tocar `config.toml`, con `AURUM_PROVEEDOR=local` y `--representacion titulo` ([Instalación](instalacion/README.md#prioridad)).
 
 ## Transcripción de `config.toml`
 
@@ -70,8 +78,11 @@ espera_indexacion_s = 300
 
 [busqueda]
 top_k = 10
+modo = "hibrida"
 
 [hibrido]
+bm25 = "motor"
+idioma_motor = "spanish"
 k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50

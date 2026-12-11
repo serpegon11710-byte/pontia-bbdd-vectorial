@@ -164,14 +164,16 @@
     "solape_medio_top10": 1.0,
     "solape_minimo_top10": 1.0,
     "hnsw": {
+      "tipo": "HNSW",
+      "distancia": "Cosine",
       "hnsw_m": 16,
       "hnsw_ef_construct": 128,
       "hnsw_ef_busqueda": 128
     }
   },
   "latencia": {
-    "p50_ms": 33.697799997753464,
-    "p95_ms": 55.577719984285075,
+    "p50_ms": 37.208850000752136,
+    "p95_ms": 64.15419499753627,
     "mediciones": 480,
     "calentamiento": 5,
     "repeticiones_por_consulta": 20,
@@ -179,6 +181,7 @@
   },
   "configuracion": {
     "sistema": "denso",
+    "motor": "qdrant",
     "proveedor": "openai",
     "modelo": "text-embedding-3-small",
     "dimension": 1536,
@@ -187,11 +190,13 @@
     "distancia": "Cosine"
   },
   "entorno": {
-    "fecha": "2026-12-10T13:40:26",
+    "fecha": "2026-12-11T13:58:14",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "qdrant",
     "qdrant_client": null,
+    "qdrant_servidor": "1.20.3",
     "qdrant_url": "http://localhost:6333"
   }
 }

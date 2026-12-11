@@ -13,7 +13,6 @@ import numpy as np
 import pandas as pd
 
 from aurum import config, datos, embeddings, lexico, metricas, motores
-from aurum.hibrido import rrf
 
 log = logging.getLogger("aurum")
 
@@ -89,7 +88,8 @@ def ingestar(args) -> int:
         t_emb = time.perf_counter() - t0
         motor.crear_coleccion(nombre, emb.dimension, recrear=args.recrear)
         t0 = time.perf_counter()
-        motor.ingestar(nombre, productos, vectores)
+        # El texto codificado se guarda también en el motor: lo puntúa el BM25 de la búsqueda híbrida.
+        motor.ingestar(nombre, productos, vectores, textos)
         t_ing = time.perf_counter() - t0
         estado = motor.esperar_indexacion(nombre, esperados=len(productos))
         _guardar_json(
@@ -235,12 +235,38 @@ def evaluar(args) -> int:
             }
         )
 
+        # Búsqueda final: si config.toml elige la híbrida, las métricas principales son las suyas
+        # (con su latencia completa, vector ya calculado) y las del denso quedan como referencia.
+        elegida = _busqueda_configurada()
+        principal = {**res["media"], "latencia": res["latencia"]}
+        bm25_final = elegida.split("-", 1)[1] if elegida != "densa" else None
+        if bm25_final and (bm25_final == "aplicacion" or motor.bm25_integrado):
+            textos_dev = dict(zip(consultas.query_id, consultas.query_text))
+            rec_final = {q: [r.product_id for r in motor.buscar_hibrido(nombre, v, textos_dev[q], top_k, bm25=bm25_final)] for q, v in vec_dev.items()}
+            t_final = []
+            for _ in range(repeticiones):
+                for q, v in vec_dev.items():
+                    t0 = time.perf_counter()
+                    motor.buscar_hibrido(nombre, v, textos_dev[q], top_k, bm25=bm25_final)
+                    t_final.append((time.perf_counter() - t0) * 1000)
+            lat_final = {
+                "p50_ms": metricas.percentil(t_final, 50),
+                "p95_ms": metricas.percentil(t_final, 95),
+                "mediciones": len(t_final),
+                "que_mide": f"búsqueda {elegida} completa con el vector de la consulta ya calculado",
+            }
+            principal = {**_medir(rec_final, consultas, rels)["media"], "latencia": lat_final}
+        elif bm25_final:
+            elegida = "densa"  # el motor no tiene la híbrida integrada: sus métricas son las del denso
+
         metricas_config[rep] = {
-            "ndcg_at_10": res["media"]["ndcg_at_10"],
-            "recall_at_10": res["media"]["recall_at_10"],
-            "mrr_at_10": res["media"]["mrr_at_10"],
-            "latency_p50_ms": res["latencia"]["p50_ms"],
-            "latency_p95_ms": res["latencia"]["p95_ms"],
+            "busqueda": elegida,
+            "ndcg_at_10": principal["ndcg_at_10"],
+            "recall_at_10": principal["recall_at_10"],
+            "mrr_at_10": principal["mrr_at_10"],
+            "latency_p50_ms": principal["latencia"]["p50_ms"],
+            "latency_p95_ms": principal["latencia"]["p95_ms"],
+            "denso": {**res["media"], "latencia": res["latencia"]},
             "relevantes_para_recall_y_mrr": "E y S (relevancia >= 2)",
             "mapeo_ndcg": {"E": 3, "S": 2, "C": 1, "I": 0},
             "fidelidad_ann": res["fidelidad_ann"],
@@ -271,68 +297,86 @@ def evaluar(args) -> int:
 # --------------------------------------------------------------------------- búsqueda híbrida
 
 
-def hibrido(args) -> int:
-    """Entrega 6: BM25, denso e híbrido (RRF) con las mismas consultas, candidatos y métricas.
+def _frente_al_denso(res: dict, sistema: str) -> dict:
+    dif = [res[sistema]["por_consulta"][q]["ndcg_at_10"] - res["denso"]["por_consulta"][q]["ndcg_at_10"] for q in res["denso"]["por_consulta"]]
+    return {
+        "consultas_que_mejoran": sum(d > 1e-9 for d in dif),
+        "consultas_que_empeoran": sum(d < -1e-9 for d in dif),
+        "consultas_iguales": sum(abs(d) <= 1e-9 for d in dif),
+    }
 
-    Los tres sistemas salen de la misma ejecución: el denso y el BM25 son los rankings que se
-    fusionan (sus 10 primeros), de modo que la comparación no depende de otra ejecución.
+
+def hibrido(args) -> int:
+    """Entregas 6 y 8: BM25, denso e híbrido (RRF) con las mismas consultas, candidatos y métricas.
+
+    Desde la entrega 8 el BM25 se calcula sobre el estado actual de la colección, no sobre el CSV:
+    - bm25 / hibrido: BM25 y fusión en la aplicación (Qdrant y Chroma).
+    - bm25_motor / hibrido_motor: BM25 y fusión dentro de Qdrant (solo Qdrant).
+    Se evalúa sobre el catálogo inicial (antes de los eventos), que es el que tiene juicios.
     """
     motor = motores.crear(args.motor)
-    productos = datos.leer_catalogo(args.muestra)
     consultas = datos.leer_csv("consultas_desarrollo.csv")
     rels = _relevancias()
     cfg = config.cargar()
     top_k, h = cfg["busqueda"]["top_k"], cfg["hibrido"]
     emb = embeddings.crear(args.proveedor)
+    modos_bm25 = ["aplicacion"] + (["motor"] if motor.bm25_integrado else [])
+    sufijo_modo = {"aplicacion": "", "motor": "_motor"}
     filas = []
 
     for rep in args.representaciones:
-        textos = [datos.texto_producto(f, rep) for f in productos.to_dict("records")]
-        bm25 = lexico.BM25(productos.product_id.tolist(), textos)
         nombre = config.nombre_coleccion(args.proveedor, rep, args.muestra)
         vec = emb.codificar(list(consultas.query_text), "consulta")
+        cons = list(zip(consultas.to_dict("records"), vec))
 
-        lex, den = {}, {}
-        for c, v in zip(consultas.to_dict("records"), vec):
-            lex[c["query_id"]] = [p for p, _ in bm25.buscar(c["query_text"], h["candidatos"])]
-            den[c["query_id"]] = [r.product_id for r in motor.buscar_vector(nombre, v, h["candidatos"])]
-        # El denso va primero: en un empate de RRF decide su orden.
-        fusion = {kk: {q: [p for p, _ in rrf([den[q], lex[q]], kk, top_k)] for q in den} for kk in h["barrido_k"]}
-        if h["k_rrf"] not in fusion:
-            fusion[h["k_rrf"]] = {q: [p for p, _ in rrf([den[q], lex[q]], h["k_rrf"], top_k)] for q in den}
+        # Índice BM25 de la aplicación: se construye una vez, leyendo la colección (se mide aparte).
+        t0 = time.perf_counter()
+        indice = motor.indice_lexico(nombre)
+        construccion_s = time.perf_counter() - t0
 
-        res = {
-            "bm25": _medir({q: v[:top_k] for q, v in lex.items()}, consultas, rels),
-            "denso": _medir({q: v[:top_k] for q, v in den.items()}, consultas, rels),
-            "hibrido": _medir(fusion[h["k_rrf"]], consultas, rels),
-        }
-        barrido = [{"k_rrf": kk, **_medir(f, consultas, rels)["media"]} for kk, f in sorted(fusion.items())]
+        den = {c["query_id"]: [r.product_id for r in motor.buscar_vector(nombre, v, h["candidatos"])] for c, v in cons}
+        res = {"denso": _medir({q: v[:top_k] for q, v in den.items()}, consultas, rels)}
+        lex, barridos = {}, {}
+        for modo in modos_bm25:
+            s = sufijo_modo[modo]
+            lex[modo] = {c["query_id"]: motor.buscar_bm25(nombre, c["query_text"], h["candidatos"], bm25=modo) for c, _ in cons}
+            res[f"bm25{s}"] = _medir({q: v[:top_k] for q, v in lex[modo].items()}, consultas, rels)
+            fusion = {}
+            for kk in sorted(set(h["barrido_k"]) | {h["k_rrf"]}):
+                fusion[kk] = {
+                    c["query_id"]: [r.product_id for r in motor.buscar_hibrido(nombre, v, c["query_text"], top_k, bm25=modo, k_rrf=kk)]
+                    for c, v in cons
+                }
+            res[f"hibrido{s}"] = _medir(fusion[h["k_rrf"]], consultas, rels)
+            barridos[modo] = [{"k_rrf": kk, **_medir(f, consultas, rels)["media"]} for kk, f in fusion.items()]
 
-        # Consulta a consulta: dónde la fusión gana o pierde frente al denso.
+        # Consulta a consulta: dónde cada sistema gana o pierde frente al denso.
         por_consulta = {}
         for q in den:
-            nd = {s: res[s]["por_consulta"][q]["ndcg_at_10"] for s in res}
             por_consulta[q] = {
                 "consulta": res["denso"]["por_consulta"][q]["consulta"],
-                **{f"ndcg_{s}": v for s, v in nd.items()},
-                "solape_denso_bm25_top10": len(set(den[q][:top_k]) & set(lex[q][:top_k])),
+                **{f"ndcg_{s}": r["por_consulta"][q]["ndcg_at_10"] for s, r in res.items()},
+                **{f"solape_denso_bm25{sufijo_modo[m]}_top10": len(set(den[q][:top_k]) & set(lex[m][q][:top_k])) for m in modos_bm25},
             }
-        dif = [p["ndcg_hibrido"] - p["ndcg_denso"] for p in por_consulta.values()]
 
-        # Latencia de la consulta híbrida completa (vector ya calculado): BM25 + motor + RRF.
-        tiempos = {"bm25": [], "motor": [], "rrf": []}
-        for _ in range(5):
-            for c, v in zip(consultas.to_dict("records"), vec):
-                t0 = time.perf_counter()
-                l = [p for p, _ in bm25.buscar(c["query_text"], h["candidatos"])]
-                t1 = time.perf_counter()
-                d = [r.product_id for r in motor.buscar_vector(nombre, v, h["candidatos"])]
-                t2 = time.perf_counter()
-                rrf([d, l], h["k_rrf"], top_k)
-                t3 = time.perf_counter()
-                tiempos["bm25"].append((t1 - t0) * 1000)
-                tiempos["motor"].append((t2 - t1) * 1000)
-                tiempos["rrf"].append((t3 - t2) * 1000)
+        # Latencia de la consulta híbrida completa con el vector ya calculado (sin el embedding).
+        latencia = {}
+        for modo in modos_bm25:
+            for c, v in cons[:3]:  # calentamiento
+                motor.buscar_hibrido(nombre, v, c["query_text"], top_k, bm25=modo)
+            t = []
+            for _ in range(10):
+                for c, v in cons:
+                    t0 = time.perf_counter()
+                    motor.buscar_hibrido(nombre, v, c["query_text"], top_k, bm25=modo)
+                    t.append((time.perf_counter() - t0) * 1000)
+            latencia[f"hibrido{sufijo_modo[modo]}"] = {"p50": metricas.percentil(t, 50), "p95": metricas.percentil(t, 95), "mediciones": len(t)}
+        latencia["construccion_indice_bm25_aplicacion_s"] = round(construccion_s, 2)
+        latencia["documentos_indice_bm25_aplicacion"] = len(indice)
+        latencia["que_mide"] = {
+            "hibrido": "BM25 de la aplicación (índice ya construido) + búsqueda del vector en el motor + fusión RRF en Python",
+            "hibrido_motor": "una sola consulta a Qdrant: BM25 del índice de texto + vector, fusionados por Qdrant",
+        }
 
         salida = {
             "configuracion": {
@@ -343,27 +387,21 @@ def hibrido(args) -> int:
                 "coleccion": nombre,
                 "k_rrf": h["k_rrf"],
                 "candidatos_por_ranking": h["candidatos"],
-                "orden_en_empate": "denso, después BM25",
+                "bm25_evaluados": modos_bm25,
+                "bm25_aplicacion": "Okapi BM25 (k1=1,5, b=0,75) sin raíz de palabras, sobre la payload de la colección",
+                "bm25_motor": f"índice de texto de Qdrant con puntuación BM25 (k=1,2, b=0,75 por defecto), raíz en {h['idioma_motor']}" if motor.bm25_integrado else None,
+                "orden_en_empate": "aplicación: denso, después BM25; motor: el de Qdrant",
             },
             "media": {s: r["media"] for s, r in res.items()},
-            "barrido_k_rrf": barrido,
-            "frente_al_denso": {
-                "consultas_que_mejoran": sum(d > 1e-9 for d in dif),
-                "consultas_que_empeoran": sum(d < -1e-9 for d in dif),
-                "consultas_iguales": sum(abs(d) <= 1e-9 for d in dif),
-            },
+            "barrido_k_rrf": barridos["aplicacion"],
+            **({"barrido_k_rrf_motor": barridos["motor"]} if "motor" in barridos else {}),
+            "frente_al_denso": {s: _frente_al_denso(res, s) for s in res if s != "denso"},
             "por_consulta": por_consulta,
-            "latencia_ms": {
-                **{f"{s}_p50": metricas.percentil(t, 50) for s, t in tiempos.items()},
-                "total_p50": metricas.percentil([a + b + c for a, b, c in zip(*tiempos.values())], 50),
-                "total_p95": metricas.percentil([a + b + c for a, b, c in zip(*tiempos.values())], 95),
-                "mediciones": len(tiempos["rrf"]),
-                "que_mide": "BM25 en Python sobre el catálogo + búsqueda del vector en el motor + fusión; el vector de la consulta ya está calculado",
-            },
+            "latencia_ms": latencia,
             "entorno": _entorno(motor),
         }
         _guardar_json(EXPERIMENTOS / f"hibrido__{_etiqueta(motor.nombre, nombre)}.json", salida)
-        for s in ["bm25", "denso", "hibrido"]:
+        for s in res:
             filas.append({"motor": motor.nombre, "proveedor": args.proveedor, "representacion": rep, "sistema": s, **res[s]["media"]})
 
     sufijo = "__muestra" if args.muestra else ""
@@ -409,8 +447,9 @@ def eventos(args) -> int:
         for f in ev.to_dict("records"):
             if f["operation"] == "UPSERT":
                 tipo = "actualizacion" if f["record_id"] in existian else "alta"
-                v = emb.codificar([datos.texto_producto(f, args.representacion)], "documento")[0]
-                motor.upsert(nombre, f["record_id"], v, datos.payload_producto(f))
+                texto = datos.texto_producto(f, args.representacion)
+                v = emb.codificar([texto], "documento")[0]
+                motor.upsert(nombre, f["record_id"], v, datos.payload_producto(f, texto))
             elif f["operation"] == "DELETE":
                 tipo = "eliminacion"
                 motor.borrar(nombre, f["record_id"])
@@ -426,13 +465,18 @@ def eventos(args) -> int:
     estado_2 = _estado_afectados(motor, nombre, ids)
     recuento_2 = motor.contar(nombre)
 
-    # Visibilidad: lectura por ID y búsqueda vectorial con el propio texto del producto.
+    # Visibilidad: lectura por ID y búsqueda (densa y cada híbrida) con el propio texto del producto.
     # Los DELETE no traen texto: se busca con el texto que tenía en el catálogo original.
+    # La híbrida con el BM25 en la aplicación se comprueba de dos formas: con el índice que la
+    # aplicación reconstruye tras sus escrituras y con uno nuevo leído de la colección (otro proceso).
+    modos_bm25 = ["aplicacion"] + (["motor"] if motor.bm25_integrado else [])
+    otro_proceso = motores.crear(motor.nombre)
     verificacion = []
     for f in ev.to_dict("records"):
         tipo = next(r["tipo"] for r in registro if r["event_id"] == f["event_id"])
         fuente = catalogo.loc[f["record_id"]].to_dict() if tipo == "eliminacion" else f
-        v = emb.codificar([datos.texto_producto(fuente, args.representacion)], "documento")[0]
+        texto = datos.texto_producto(fuente, args.representacion)
+        v = emb.codificar([texto], "documento")[0]
 
         def por_id():
             p = motor.leer(nombre, [f["record_id"]]).get(f["record_id"])
@@ -440,21 +484,28 @@ def eventos(args) -> int:
                 return p is None
             return p is not None and p.get("catalog_version") == int(f["catalog_version"]) and p.get("title") == f["title"]
 
+        def visible(ids: list[str]) -> bool:
+            return (f["product_id"] not in ids) if tipo == "eliminacion" else (f["product_id"] in ids)
+
         def por_busqueda():
-            top = [r.product_id for r in motor.buscar_vector(nombre, v, 10)]
-            return (f["product_id"] not in top) if tipo == "eliminacion" else (f["product_id"] in top)
+            return visible([r.product_id for r in motor.buscar_vector(nombre, v, 10)])
 
-        verificacion.append(
-            {
-                "sequence": f["sequence"],
-                "tipo": tipo,
-                "product_id": f["product_id"],
-                "visible_por_id_ms": _esperar(por_id),
-                "visible_por_busqueda_ms": _esperar(por_busqueda),
-            }
-        )
+        def por_hibrida(m, modo):
+            return lambda: visible([r.product_id for r in m.buscar_hibrido(nombre, v, texto, 10, bm25=modo)])
 
-    fallos = [x for x in verificacion if x["visible_por_id_ms"] is None or x["visible_por_busqueda_ms"] is None]
+        fila = {
+            "sequence": f["sequence"],
+            "tipo": tipo,
+            "product_id": f["product_id"],
+            "visible_por_id_ms": _esperar(por_id),
+            "visible_por_busqueda_ms": _esperar(por_busqueda),
+        }
+        for modo in modos_bm25:
+            fila[f"visible_hibrida_{modo}_ms"] = _esperar(por_hibrida(motor, modo))
+        fila["visible_hibrida_aplicacion_otro_proceso_ms"] = _esperar(por_hibrida(otro_proceso, "aplicacion"))
+        verificacion.append(fila)
+
+    fallos = [x for x in verificacion if any(x[k] is None for k in x if k.startswith("visible_"))]
     esperado = len(catalogo) + sum(r["tipo"] == "alta" for r in registro) - sum(r["tipo"] == "eliminacion" for r in registro)
     informe = {
         "coleccion": nombre,
@@ -607,43 +658,63 @@ def duplicados(args) -> int:
 # --------------------------------------------------------------------------- resultados
 
 
+def _busqueda_configurada() -> str:
+    """Etiqueta de la búsqueda elegida en config.toml: densa, hibrida-aplicacion o hibrida-motor."""
+    cfg = config.cargar()
+    return "densa" if cfg["busqueda"]["modo"] == "densa" else f"hibrida-{cfg['hibrido']['bm25']}"
+
+
 def resultados(args) -> int:
+    """Ficheros de resultados con cada búsqueda que admite el motor (sufijo __<búsqueda>) y, sin
+    sufijo, con la elegida en config.toml ([busqueda] modo y [hibrido] bm25)."""
     motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
     emb = embeddings.crear(args.proveedor)
     consultas = datos.leer_csv("consultas_evaluacion.csv")
-    filas = []
-    for c in consultas.to_dict("records"):
-        res = motor.buscar(nombre, emb, c["query_text"], 10)
-        ids = [r.product_id for r in res]
-        if len(ids) != 10 or len(set(ids)) != 10:
-            raise RuntimeError(f"{c['evaluation_id']}: el ranking no tiene 10 IDs únicos")
-        filas += [{"evaluation_id": c["evaluation_id"], "rank": r.posicion, "product_id": r.product_id, "score": round(r.score, 6)} for r in res]
-    destino = _dir_config(motor.nombre, args.proveedor, args.representacion, args.muestra)
-    pd.DataFrame(filas).to_csv(destino / "resultados_busqueda.csv", index=False, lineterminator="\n")
-    log.info("Escrito %s/resultados_busqueda.csv (%d filas)", destino.relative_to(config.RAIZ), len(filas))
-
-    # Consultas filtradas: comprobar que todos los resultados son de la marca pedida.
     filtradas = datos.leer_csv("consultas_filtradas.csv")
-    informe = []
-    for c in filtradas.to_dict("records"):
-        res = motor.buscar(nombre, emb, c["query_text"], 10, marca=c["filter_value"])
-        informe.append(
-            {
-                "workload_id": c["workload_id"],
-                "consulta": c["query_text"],
-                "marca": c["filter_value"],
-                "resultados": len(res),
-                "todos_de_la_marca": all(r.brand == c["filter_value"] for r in res),
-                "top": [r.dict() for r in res],
-            }
-        )
-    _guardar_json(destino / "consultas_filtradas.json", informe)
+    destino = _dir_config(motor.nombre, args.proveedor, args.representacion, args.muestra)
+    elegida = _busqueda_configurada()
+    variantes = motor.variantes_busqueda()
+    if elegida not in [e for e, _, _ in variantes]:
+        raise motores.NoDisponibleEnMotor(f"La búsqueda {elegida!r} de config.toml no existe en {motor.nombre}")
+    correcto = True
+    for etiqueta, modo, bm25 in variantes:
+        filas = []
+        for c in consultas.to_dict("records"):
+            res = motor.buscar(nombre, emb, c["query_text"], 10, modo=modo, bm25=bm25)
+            ids = [r.product_id for r in res]
+            if len(ids) != 10 or len(set(ids)) != 10:
+                raise RuntimeError(f"{c['evaluation_id']} ({etiqueta}): el ranking no tiene 10 IDs únicos")
+            filas += [{"evaluation_id": c["evaluation_id"], "rank": r.posicion, "product_id": r.product_id, "score": round(r.score, 6)} for r in res]
+        tabla = pd.DataFrame(filas)
+        tabla.to_csv(destino / f"resultados_busqueda__{etiqueta}.csv", index=False, lineterminator="\n")
+
+        # Consultas filtradas: comprobar que todos los resultados son de la marca pedida.
+        informe = []
+        for c in filtradas.to_dict("records"):
+            res = motor.buscar(nombre, emb, c["query_text"], 10, marca=c["filter_value"], modo=modo, bm25=bm25)
+            informe.append(
+                {
+                    "workload_id": c["workload_id"],
+                    "consulta": c["query_text"],
+                    "marca": c["filter_value"],
+                    "busqueda": etiqueta,
+                    "resultados": len(res),
+                    "todos_de_la_marca": all(r.brand == c["filter_value"] for r in res),
+                    "top": [r.dict() for r in res],
+                }
+            )
+        _guardar_json(destino / f"consultas_filtradas__{etiqueta}.json", informe)
+        if etiqueta == elegida:
+            tabla.to_csv(destino / "resultados_busqueda.csv", index=False, lineterminator="\n")
+            _guardar_json(destino / "consultas_filtradas.json", informe)
+        for x in informe:
+            print(f"{etiqueta:20s} {x['workload_id']} marca={x['marca']}: {x['resultados']} resultados, todos de la marca={x['todos_de_la_marca']}")
+        correcto = correcto and all(x["todos_de_la_marca"] and x["resultados"] > 0 for x in informe)
+    log.info("resultados_busqueda.csv y consultas_filtradas.json de %s: búsqueda %s", destino.relative_to(config.RAIZ), elegida)
     if _es_oficial(motor.nombre, args.proveedor, args.representacion, args.muestra):
         _publicar(destino, ["resultados_busqueda.csv", "consultas_filtradas.json"])
-    for x in informe:
-        print(f"{x['workload_id']} marca={x['marca']}: {x['resultados']} resultados, todos de la marca={x['todos_de_la_marca']}")
-    return 0 if all(x["todos_de_la_marca"] and x["resultados"] > 0 for x in informe) else 1
+    return 0 if correcto else 1
 
 
 # --------------------------------------------------------------------------- búsqueda
@@ -652,7 +723,7 @@ def resultados(args) -> int:
 def buscar(args) -> int:
     motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
-    res = motor.buscar(nombre, embeddings.crear(args.proveedor), args.consulta, args.top_k, args.marca)
+    res = motor.buscar(nombre, embeddings.crear(args.proveedor), args.consulta, args.top_k, args.marca, modo=args.modo, bm25=args.bm25)
     if not res:
         print("Sin resultados" + (f": ningún producto activo de la marca {args.marca!r}" if args.marca else ""))
     for r in res:

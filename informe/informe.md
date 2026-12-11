@@ -29,8 +29,8 @@ flowchart LR
     T --> E["embeddings.py<br/>OpenAI o e5-small"]
     E <--> C[("caché SQLite")]
     E --> A["almacen.py<br/>upsert por record_id<br/>espera de indexación"]
-    A --> Q[("Qdrant 1.20.3<br/>HNSW coseno<br/>índices de payload")]
-    B["busqueda.py<br/>ANN + filtro de marca<br/>búsqueda exacta"] --> Q
+    A --> Q[("Qdrant 1.20.3<br/>HNSW coseno<br/>índices de payload<br/>índice de texto BM25")]
+    B["búsqueda híbrida<br/>vector + BM25, RRF<br/>filtro de marca"] --> Q
     O["ordenes.py<br/>ingestar · evaluar · eventos<br/>duplicados · resultados"] --> A
     O --> B
     O --> L["lexico.py<br/>BM25"]
@@ -46,7 +46,7 @@ flowchart LR
 | Métrica y score | Coseno sobre vectores normalizados a norma 1 | El score es una similitud (más alto = más parecido), no una distancia; con norma 1, coseno y producto escalar coinciden |
 | Índice | HNSW con `m = 16`, `ef_construct = 128` y `hnsw_ef = 128` en búsqueda | Valores estándar para 15.000 vectores; su efecto se mide contra búsqueda exacta |
 | Umbral de indexación | 100 KB | Qdrant aplica el umbral **por segmento**: con el valor inicial de 1.000 KB, la muestra quedó en estado `green` con 0 vectores indexados; la espera de indexación lo detectó |
-| Payload | Índices sobre `brand`, `product_id` y `active` | El filtro de marca se ejecuta en la base de datos durante la búsqueda |
+| Payload | Índices sobre `brand`, `product_id` y `active`, y el texto del producto con un índice de texto BM25 (raíz de palabras en español) | El filtro de marca se ejecuta en la base de datos durante la búsqueda, y la búsqueda híbrida se resuelve en una sola consulta (sección 11) |
 | Caché de embeddings | SQLite, clave = modelo + tipo + texto | Cada texto se paga o calcula una sola vez; reconstruir una colección no cuesta nada |
 
 **Ingesta idempotente y verificación.** La ingesta va por lotes (128 textos para embeddings, 256 puntos para Qdrant) con `upsert` y `wait=True` sobre el `record_id`: repetirla sobrescribe los mismos puntos. Antes de aceptar consultas, el sistema espera a que la colección esté en `green`, con el recuento esperado y todos los vectores indexados; si no ocurre en 300 s, falla en lugar de buscar sobre un índice incompleto. La colección se reconstruye desde cero con `--recrear`.
@@ -153,28 +153,56 @@ Con los mismos vectores, la calidad no depende del motor: las diferencias de cal
 
 ## 11. Búsqueda híbrida: BM25 + vectores
 
-El BM25 y el denso fallan en consultas distintas. En «estantes sin taladro habitacion», con el modelo local y `completo`, no comparten ningún producto del top-10: el denso da nDCG 0,095 y el BM25 0,697. Se fusionaron los dos rankings con Reciprocal Rank Fusion (RRF): cada producto suma `1 / (60 + posición)` en cada ranking, con los 50 primeros de cada uno. RRF solo usa posiciones, así que no hace falta normalizar ni ponderar puntuaciones de escalas distintas, algo que con 8 consultas no se podría ajustar.
+El BM25 y el denso fallan en consultas distintas. En «estantes sin taladro habitacion», con el modelo local y `completo`, no comparten ningún producto del top-10: el denso da nDCG 0,095 y el BM25 0,725.
 
-| Configuración | BM25 | Denso | Híbrido |
-|---|---|---|---|
-| OpenAI · `titulo` | 0,530 | 0,580 | **0,619** |
-| OpenAI · `completo` | 0,552 | 0,625 | **0,662** |
-| local · `titulo` | 0,530 | 0,540 | **0,644** |
-| local · `completo` | 0,552 | 0,526 | **0,585** |
+**Cómo se fusionan.** Los dos rankings se fusionan con Reciprocal Rank Fusion (RRF): cada producto suma `1 / (60 + posición)` en cada ranking, con los 50 primeros de cada uno. RRF solo usa posiciones, así que no hace falta normalizar ni ponderar puntuaciones de escalas distintas, algo que con 8 consultas no se podría ajustar.
 
-![nDCG@10 de BM25, denso e híbrido por configuración](../docs/img/comparativa_hibrida.png)
+**Requisito del contrato.** Para ser la búsqueda del sistema, los dos rankings tienen que ver el mismo estado del catálogo y aplicar los mismos filtros. Por eso el texto de cada producto se guarda en la colección, junto a su vector, y los eventos lo actualizan.
 
-La fusión mejora a los dos sistemas en las 4 combinaciones, en nDCG y en Recall, y con cualquier `k` del barrido (10, 30, 60 y 100). La mayor ganancia es la del modelo local con `titulo`: con la fusión supera al denso de OpenAI. El coste extra es el del BM25 en Python, de unos 20 a 50 ms por consulta; la fusión no cuesta nada medible.
+**Tres entornos.** Se compararon tres formas de calcular el BM25:
+- **En la aplicación, con Qdrant y con Chroma.** Okapi BM25 en Python sobre el texto de la colección, sin raíz de palabras. Es el mismo código en los dos motores.
+- **Integrado en Qdrant.** Su índice de texto con puntuación BM25 y raíz de palabras en español. Qdrant busca por texto y por vector y fusiona los dos rankings en una sola consulta, con los filtros en las dos partes.
 
-Al evaluarla apareció un hallazgo de método: las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5.
+Chroma 1.5.9 en local no ofrece esta opción: rechaza los índices dispersos y la API de búsqueda que hace la fusión, que solo existen en Chroma Cloud. Una petición para llevarla al Chroma de un nodo sigue abierta sin respuesta del equipo (#6716 en el repositorio de Chroma).
+
+| Configuración | Densa | Aplicación (Qdrant / Chroma) | **Integrada (Qdrant)** | Latencia p50: densa / aplicación / integrada |
+|---|---|---|---|---|
+| OpenAI · `titulo` | 0,580 | 0,625 / 0,619 | **0,648** | 48 / 46 / 34 ms |
+| OpenAI · `completo` | 0,625 | 0,662 / 0,662 | **0,650** | 36 / 61 / 35 ms |
+| local · `titulo` | 0,540 | 0,633 / 0,645 | **0,654** | 32 / 45 / 33 ms |
+| local · `completo` | 0,526 | 0,585 / 0,589 | **0,645** | 33 / 104 / 40 ms |
+
+*nDCG@10 con `k = 60`. Latencias en Qdrant, con el vector de la consulta ya calculado. La híbrida de la aplicación tarda en Chroma entre 291 y 340 ms.*
+
+![nDCG@10 de la búsqueda híbrida en los tres entornos, con la densa como referencia](../docs/img/comparativa_hibrida.png)
+
+**Resultados:**
+- **Contrato.** Los tres entornos ven las altas, los cambios y las bajas, y respetan el filtro de marca en las 8 configuraciones.
+- **Mismo código, distinto motor.** Con el BM25 en la aplicación, Qdrant y Chroma dan casi la misma calidad; Chroma es mucho más lento, como en la búsqueda densa (sección 10).
+- **Aplicación frente a integrada.**
+  - Con OpenAI · `completo` empatan dentro del ruido de 8 consultas; en las otras tres configuraciones gana la integrada.
+  - El BM25 de Qdrant, con raíz de palabras, supera por sí solo al de la aplicación (0,636–0,656 frente a 0,530–0,552).
+  - La integrada tarda lo mismo que la densa. La de la aplicación hace dos búsquedas y construye su índice BM25 al arrancar cada proceso, entre 2 y 13 s.
+- **Frente a la densa.** La integrada la supera en las cuatro configuraciones y con cualquier `k` del barrido (10, 30, 60 y 100). Con ella, modelo y representación apenas importan: todas quedan entre 0,645 y 0,654.
+
+**Un hallazgo de método.** Al evaluar la primera versión de la híbrida, las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5.
 
 ## 12. Decisión recomendada para Aurum Market
 
-**Configuración final: OpenAI `text-embedding-3-small` con la representación `completo`, Qdrant con HNSW coseno (`m = 16`, `hnsw_ef = 128`) y la regla de duplicados `score_lexico` con umbral 0,7352.** Es la mejor en las tres métricas de ranking, la única que supera a BM25 de forma consistente y la que mejor resuelve los duplicados en desarrollo. El coste de la API es pequeño y la caché evita repetirlo. Es la configuración de `config.toml` que genera los ficheros oficiales de `resultados/`.
+**Configuración final:**
+- OpenAI `text-embedding-3-small` con la representación `completo`.
+- Qdrant con HNSW coseno (`m = 16`, `hnsw_ef = 128`).
+- **Búsqueda híbrida con el BM25 integrado en Qdrant** (`k = 60`).
+- Regla de duplicados `score_lexico`, con umbral 0,7352.
 
-**Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable; asumiendo que su calidad apenas supera a BM25. Antes de adoptarla convendría probar un modelo local mayor de la misma familia.
+Es la configuración de `config.toml` que genera los ficheros oficiales de `resultados/`. En desarrollo da nDCG@10 0,650, Recall@10 0,250 y MRR@10 0,813, con una latencia de 35 a 40 ms por búsqueda, la misma que la densa.
 
-**Por qué no la búsqueda híbrida, aunque mide mejor** (sección 11). Su BM25 se calcula en Python sobre el CSV del catálogo inicial: no ve los eventos, así que podría devolver productos dados de baja; no aplica los filtros de marca y de productos activos; y la aplicación no la usa al buscar ni al generar los resultados. No cumple el contrato del sistema. Para adoptarla, los dos rankings tienen que ver el mismo estado del catálogo y aplicar los mismos filtros (por ejemplo, con el índice léxico dentro del motor), y conviene confirmar la mejora con más consultas juzgadas. Esa adaptación está prevista en la entrega 8 del repositorio, que pasará a recomendarla.
+**Por qué esta configuración:**
+- **Modelo y representación.** OpenAI · `completo` es la mejor configuración densa en las tres métricas, la única que supera a BM25 de forma consistente y la que mejor resuelve los duplicados en desarrollo, que usan los vectores densos. El coste de la API es pequeño y la caché evita repetirlo.
+- **Búsqueda híbrida integrada** (sección 11). Cumple el contrato con los eventos y los filtros, mejora a la densa en nDCG y Recall (0,650 frente a 0,625) y tarda lo mismo que ella. Frente a la híbrida de la aplicación, empata en calidad con este modelo, es casi el doble de rápida y no necesita mantener un índice en cada proceso.
+- **El precio:** pierde algo de MRR frente a la densa (0,813 frente a 0,875), porque en alguna consulta el primer relevante aparece más abajo. Con 8 consultas, la mejora en nDCG es pequeña. Conviene confirmarla con más consultas juzgadas.
+
+**Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable. Con la búsqueda híbrida integrada alcanza nDCG 0,654, al nivel de OpenAI; con la densa sola apenas superaba a BM25. Sus umbrales de duplicados se calibran aparte (sección 9).
 
 El `config.toml` de esta configuración, que es el que trae el repositorio, está transcrito en el anexo B, y cómo ejecutarla, en el anexo A.
 
@@ -223,9 +251,21 @@ docker compose down
 - **Orden.** `evaluar` mide sobre el catálogo inicial y los eventos se aplican después (sección 4). Para repetir desde el principio, la primera orden es `ingestar --recrear`.
 - **Configuración.** El contenedor usa el `config.toml` del repositorio, que es el de la configuración recomendada (sección 12 y anexo B). Sin clave de OpenAI, `-e AURUM_PROVEEDOR=local` en cada orden usa el modelo local.
 - **Coste y tiempo.** La primera ingesta con OpenAI tarda unos 8 minutos y es la única que paga llamadas a la API: los embeddings quedan en una caché local y las ejecuciones siguientes los reutilizan.
-- **Qué produce.** En `resultados/`: `resultados_busqueda.csv` (top-10 de cada consulta de evaluación), `resultados_duplicados.csv` (decisión, producto y score de cada alta de evaluación), `consultas_filtradas.json` y `metricas_desarrollo.json`.
+- **Qué produce.** En `resultados/`:
+  - `resultados_busqueda.csv`: top-10 de cada consulta de evaluación, con la búsqueda híbrida integrada.
+  - `resultados_duplicados.csv`: decisión, producto y score de cada alta de evaluación.
+  - `consultas_filtradas.json` y `metricas_desarrollo.json`.
+  - Una copia de los resultados por cada búsqueda (`__densa`, `__hibrida-aplicacion`, `__hibrida-motor`) en la carpeta de cada configuración.
 
-La aplicación también puede construirse a partir del `Dockerfile` o ejecutarse en el equipo con Python 3.13 y uv. Las pruebas automáticas (71, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza en los dos motores, las variables de configuración, la fusión RRF y la coherencia de la documentación (enlaces y transcripción de `config.toml`); se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado. El repositorio no contiene claves, datos del docente ni volúmenes de los motores.
+La aplicación también puede construirse a partir del `Dockerfile` o ejecutarse en el equipo con Python 3.13 y uv.
+
+**Pruebas automáticas** (`pytest`). Cubren, en los dos motores:
+- identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza;
+- la búsqueda híbrida en los tres entornos (palabra, marca, inactivos, altas, cambios y bajas).
+
+Cubren también las variables de configuración, la fusión RRF y la coherencia de la documentación (enlaces y transcripción de `config.toml`). Se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado.
+
+El repositorio no contiene claves, datos del docente ni volúmenes de los motores.
 
 <div style="page-break-before: always"></div>
 
@@ -277,8 +317,11 @@ espera_indexacion_s = 300
 
 [busqueda]
 top_k = 10
+modo = "hibrida"
 
 [hibrido]
+bm25 = "motor"
+idioma_motor = "spanish"
 k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50
@@ -288,9 +331,19 @@ regla = "score_lexico"
 delta_lexico = 0.03
 ```
 
-- **Lo que decide la configuración:** `[embeddings] proveedor` (OpenAI), `[representacion] final` (`completo`), `[motor] por_defecto` (Qdrant), los parámetros de HNSW y `[duplicados] regla` (`score_lexico`).
+- **Lo que decide la configuración:**
+  - `[embeddings] proveedor` (OpenAI);
+  - `[representacion] final` (`completo`);
+  - `[motor] por_defecto` (Qdrant) y los parámetros de HNSW;
+  - `[busqueda] modo` (`hibrida`) con `[hibrido] bm25` (`motor`: el BM25 integrado en Qdrant);
+  - `[duplicados] regla` (`score_lexico`).
 - **`[representacion] comparadas`** son las representaciones que se ingieren y evalúan para la comparación; los ficheros de resultados se generan con la `final`.
 - **El umbral de duplicados no está en el fichero:** se calibra con las altas de desarrollo en cada ejecución (0,7352 con los datos de la actividad).
 - **`indexing_threshold_kb`** es el tamaño a partir del cual Qdrant construye el HNSW, y se aplica a cada segmento (sección 3).
-- **`[chroma]`** repite los parámetros de HNSW de Qdrant para que la comparación sea del motor, y **`[hibrido]`** solo lo usa la evaluación de la búsqueda híbrida (sección 11).
+- **`[chroma]`** repite los parámetros de HNSW de Qdrant para que la comparación sea del motor.
+- **`[hibrido]`:**
+  - `bm25` elige dónde se calcula el BM25: `aplicacion` (en Python, en cualquier motor) o `motor` (integrado, solo en Qdrant).
+  - `idioma_motor` es el idioma de la raíz de palabras del índice de texto de Qdrant.
+  - `barrido_k` y `candidatos` solo los usa la comparación de la sección 11.
+- **Con Chroma**, `bm25 = "motor"` no existe: hay que elegir `aplicacion` o la búsqueda `densa`.
 - **Variables de entorno:** `OPENAI_API_KEY` (en `.env`, a partir de `.env_template`); `AURUM_PROVEEDOR` y `AURUM_MOTOR` cambian el proveedor y el motor sin editar el fichero, y las opciones `--proveedor` y `--motor` de cada orden prevalecen sobre ambos.

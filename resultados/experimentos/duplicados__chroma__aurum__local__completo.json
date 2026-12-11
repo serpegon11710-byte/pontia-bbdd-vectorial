@@ -38,13 +38,13 @@
           "f1": 0.631578947368421
         },
         {
-          "umbral": 0.8827648475000001,
+          "umbral": 0.8834150125,
           "precision": 0.5454545454545454,
           "recall": 0.8571428571428571,
           "f1": 0.6666666666666665
         },
         {
-          "umbral": 0.88548735,
+          "umbral": 0.8861375149999999,
           "precision": 0.6,
           "recall": 0.8571428571428571,
           "f1": 0.7058823529411764
@@ -129,13 +129,13 @@
           "f1": 0.7368421052631579
         },
         {
-          "umbral": 0.8827648475000001,
+          "umbral": 0.8834150125,
           "precision": 0.6363636363636364,
           "recall": 1.0,
           "f1": 0.7777777777777778
         },
         {
-          "umbral": 0.88548735,
+          "umbral": 0.8861375149999999,
           "precision": 0.7,
           "recall": 1.0,
           "f1": 0.8235294117647058
@@ -483,6 +483,12 @@
       "titulo_alta": "Juego educativo magnético para aprender constelaciones",
       "top": [
         {
+          "product_id": "B07S2G3ZQH",
+          "title": "Science4you-5600983615120 Magia Cientifica para Niños +8 Años, Multicolor (80002191)",
+          "score": 0.88585752,
+          "jaccard_titulo": 0.06666666666666667
+        },
+        {
           "product_id": "0241313333",
           "title": "Gira y aprende: Tablas de Multiplicar (Aprendizaje y desarrollo)",
           "score": 0.88455719,
@@ -505,16 +511,10 @@
           "title": "AUNMAS Juguetes astronómicos de Bricolaje Ensamblar los Juguetes experimentales de la Ciencia Planetas simulados Sistema Solar Modelo Artesanía Regalo de los niños",
           "score": 0.87681073,
           "jaccard_titulo": 0.0
-        },
-        {
-          "product_id": "8408187759",
-          "title": "Diario para familias modernas: Juegos, actividades y otras propuestas para disfrutar juntos (Superfamilias)",
-          "score": 0.876224816,
-          "jaccard_titulo": 0.058823529411764705
         }
       ],
-      "score": 0.88455719,
-      "margen": 0.006621243999999971,
+      "score": 0.88585752,
+      "margen": 0.0013003299999999607,
       "es_duplicado": false,
       "referencia": null
     },
@@ -649,6 +649,12 @@
           "jaccard_titulo": 0.0
         },
         {
+          "product_id": "B07HB81GLJ",
+          "title": "Plato para Maceta Mediterranea (30-40 cm)",
+          "score": 0.87806025,
+          "jaccard_titulo": 0.0
+        },
+        {
           "product_id": "B07JZ4D52N",
           "title": "Abrótano Macho 10cm Hierba Natural en Maceta Artemisa Abrotanum",
           "score": 0.877385914,
@@ -665,16 +671,10 @@
           "title": "Rubi 71899 Maceta, Negro, 1000 g",
           "score": 0.8726533,
           "jaccard_titulo": 0.0
-        },
-        {
-          "product_id": "8417113630",
-          "title": "Panadería y pastelería Sin Gluten",
-          "score": 0.87070596,
-          "jaccard_titulo": 0.0
         }
       ],
       "score": 0.880972505,
-      "margen": 0.003586591000000028,
+      "margen": 0.0029122550000000302,
       "es_duplicado": false,
       "referencia": null
     },
@@ -747,10 +747,10 @@
           "jaccard_titulo": 0.13333333333333333
         },
         {
-          "product_id": "B01ANT1K1K",
-          "title": "Nooz - Gafas de Lectura Mixtas sin Patillas - Ovaladas Blanco +1,5 - Siempre a Mano",
-          "score": 0.87742776,
-          "jaccard_titulo": 0.09523809523809523
+          "product_id": "B074P2WVNQ",
+          "title": "Carrillones de viento. Luz LED Solar, Carrillón con luz impermeable. Color cambiante de exterior e interior para hogar / fiesta / decoración nocturna de jardín / ventana / iluminación de patio, Hooks",
+          "score": 0.87553054,
+          "jaccard_titulo": 0.1
         }
       ],
       "score": 0.89267519,

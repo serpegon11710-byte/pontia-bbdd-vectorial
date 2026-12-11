@@ -3,6 +3,7 @@
     "workload_id": "FILTER-001",
     "consulta": "herramienta inalámbrica para perforar",
     "marca": "Einhell",
+    "busqueda": "densa",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
@@ -112,6 +113,7 @@
     "workload_id": "FILTER-002",
     "consulta": "tableta ligera para estudiar y tomar apuntes",
     "marca": "Apple",
+    "busqueda": "densa",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
@@ -221,6 +223,7 @@
     "workload_id": "FILTER-003",
     "consulta": "zapatillas cómodas para salir a correr",
     "marca": "NIKE",
+    "busqueda": "densa",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
@@ -330,6 +333,7 @@
     "workload_id": "FILTER-004",
     "consulta": "monitor para trabajar con varias ventanas",
     "marca": "SAMSUNG",
+    "busqueda": "densa",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [

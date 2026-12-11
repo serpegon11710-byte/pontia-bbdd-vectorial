@@ -65,11 +65,15 @@ def texto_producto(fila: dict, representacion: str) -> str:
     raise ValueError(f"Representación desconocida: {representacion!r}")
 
 
-def payload_producto(fila: dict) -> dict:
-    """Metadatos que se guardan junto al vector. Tipos normalizados y ausentes como None."""
+def payload_producto(fila: dict, texto: str | None = None) -> dict:
+    """Metadatos que se guardan junto al vector. Tipos normalizados y ausentes como None.
+
+    `texto` es el texto de la representación que se codificó: se guarda en el motor para que la
+    búsqueda híbrida lo puntúe con BM25 sobre el estado actual de la colección (entrega 8).
+    """
     version = fila.get("catalog_version")
     activo = fila.get("active")
-    return {
+    payload = {
         "product_id": fila.get("product_id"),
         "title": fila.get("title"),
         "brand": fila.get("brand"),
@@ -78,3 +82,6 @@ def payload_producto(fila: dict) -> dict:
         "catalog_version": int(version) if version else None,
         "active": str(activo).lower() == "true" if activo is not None else None,
     }
+    if texto is not None:
+        payload["texto"] = texto
+    return payload

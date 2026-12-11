@@ -20,6 +20,6 @@ git checkout entrega-1-openai-local   # el repositorio tal como estaba en esa en
 | 5 | Entrega 5: Chroma como segundo motor y comparación de 8 configuraciones | `entrega-5-chroma` | Hecha | [Chroma como segundo motor](entrega-5-chroma.md) |
 | 6 | Entrega 6: búsqueda híbrida BM25 + vectores | `entrega-6-hibrida` | Hecha | [Búsqueda híbrida](entrega-6-busqueda-hibrida.md) |
 | 7 | Entrega 7: documentación reorganizada por lector | `entrega-7-documentacion` | Hecha | [Documentación reorganizada](entrega-7-documentacion.md) |
-| 8 | Búsqueda híbrida en la aplicación y recomendada | — | Prevista | — |
+| 8 | Entrega 8: búsqueda híbrida en la aplicación, en tres entornos | `entrega-8-hibrida` | Hecha | [Búsqueda híbrida en la aplicación](entrega-8-hibrida-en-la-aplicacion.md) |
 
 La entrega 1 es la presentada dentro del plazo; las siguientes son ampliaciones sobre el mismo repositorio.

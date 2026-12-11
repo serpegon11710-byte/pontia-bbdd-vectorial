@@ -8,8 +8,8 @@
   "productos": 15000,
   "textos_calculados_en_esta_ejecucion": 0,
   "llamadas_api": 0,
-  "segundos_embeddings": 7.6,
-  "segundos_ingesta": 41.7,
+  "segundos_embeddings": 7.7,
+  "segundos_ingesta": 55.1,
   "estado_final": {
     "coleccion": "aurum__openai__titulo",
     "puntos": 15000,
@@ -17,7 +17,7 @@
     "nota": "Chroma no expone estado de indexación; se comprueba el recuento"
   },
   "entorno": {
-    "fecha": "2026-12-10T23:04:30",
+    "fecha": "2026-12-11T13:18:03",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",

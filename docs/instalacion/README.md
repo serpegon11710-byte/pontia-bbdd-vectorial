@@ -22,8 +22,22 @@ docker compose up -d                                                          # 
 ```
 
 - **Contenido:** el código de `aurum/` y `scripts/`, `config.toml` y las dependencias, con `torch` para CPU. Ocupa 2,2 GB y es pública, así que se descarga sin iniciar sesión.
-- **Versión:** la anotación OCI `org.opencontainers.image.version` indica la entrega con cuyo código se construyó (`docker image inspect aurum:cpu`).
 - **Con la etiqueta `aurum:cpu`**, `docker compose run --rm app …` usa la imagen descargada y no construye nada.
+
+### A qué entrega pertenece la imagen
+
+El código va dentro de la imagen; del repositorio solo se monta `config.toml`. Por eso la imagen tiene que ser de la misma entrega que el repositorio. La imagen lo dice en su label OCI `org.opencontainers.image.version`, que es la etiqueta de Git de la entrega con cuyo código se construyó (por ejemplo, `entrega-8-hibrida`):
+
+```bash
+docker image inspect aurum:cpu --format "{{json .Config.Labels}}"   # busca org.opencontainers.image.version
+git describe --tags --abbrev=0                                      # la entrega del repositorio clonado
+```
+
+El primer comando muestra todos los labels de la imagen. Funciona igual en bash, cmd y PowerShell. La forma que extrae solo ese label, `--format '{{ index .Config.Labels "org.opencontainers.image.version" }}'`, falla en Windows PowerShell 5.1 (`function "org" not defined`), porque al pasar el argumento a `docker` quita las comillas dobles de dentro. En bash y en cmd funciona.
+
+- **Si coinciden**, la imagen ejecuta el código del repositorio.
+- **Las entregas que solo cambian la documentación no publican imagen nueva.** La imagen vale si es de la última entrega anterior que cambió el código. Esa entrega se ve en la [bitácora](../desarrollo/README.md#entregas).
+- **Si la imagen es de una entrega anterior que sí cambió el código** (por ejemplo, porque se descargó antes), hay que repetir `docker pull` y `docker tag`. Si la publicada sigue siendo anterior, se construye con la opción 2, que usa el código del repositorio.
 
 ## 2. Construir la imagen
 
@@ -99,13 +113,13 @@ Las órdenes son las mismas en las tres opciones; solo cambia cómo se lanzan:
 
 | Orden | Qué hace |
 |---|---|
-| `ingestar` | Calcula los embeddings (con caché) e inserta el catálogo en el motor; espera a que el índice esté listo. `--recrear` borra la colección antes |
+| `ingestar` | Calcula los embeddings (con caché) e inserta el catálogo en el motor, con su texto para el BM25 de la búsqueda híbrida; espera a que el índice esté listo. `--recrear` borra la colección antes |
 | `evaluar` | Métricas de desarrollo, baseline BM25, fidelidad del índice y latencia |
-| `hibrido` | Evaluación de la búsqueda híbrida BM25 + vectores |
-| `buscar "<consulta>"` | Búsqueda de una consulta, con `--marca` opcional |
-| `eventos` | Aplica `eventos_catalogo.csv` y verifica que cada cambio es visible |
+| `hibrido` | Evaluación de la búsqueda híbrida BM25 + vectores en cada entorno que admite el motor |
+| `buscar "<consulta>"` | Búsqueda de una consulta, con `--marca` opcional; `--modo densa\|hibrida` y `--bm25 aplicacion\|motor` cambian la búsqueda de `config.toml` |
+| `eventos` | Aplica `eventos_catalogo.csv` y verifica que cada cambio es visible, también en las búsquedas híbridas |
 | `duplicados` | Calibra la regla de duplicados con desarrollo y decide las altas de evaluación |
-| `resultados` | Genera los ficheros de resultados de búsqueda y de consultas filtradas |
+| `resultados` | Genera los ficheros de resultados de búsqueda y de consultas filtradas: uno por cada búsqueda que admite el motor y, sin sufijo, el de la elegida en `config.toml` |
 | `limpiar --confirmar` | Borra las colecciones de la actividad (sin `--confirmar` no borra nada) |
 
 Opciones comunes: `--motor qdrant|chroma`, `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). `ingestar`, `evaluar` e `hibrido` aceptan `--representaciones` (varias); el resto, `--representacion` (una). Ayuda: `--help`.
@@ -149,7 +163,10 @@ Los valores que trae el repositorio son los de la configuración recomendada; su
 | `[chroma]` | `url` | Dirección de Chroma (la sustituye `CHROMA_URL`) |
 | | `hnsw_m`, `hnsw_ef_construct`, `hnsw_ef_busqueda`, `lote_ingesta`, `espera_indexacion_s` | Igual que en Qdrant, con los mismos valores para que la comparación sea del motor y no del ajuste |
 | `[busqueda]` | `top_k` | Resultados por defecto de `buscar` (`resultados` siempre genera 10) |
-| `[hibrido]` | `k_rrf` | Constante `k` de la fusión RRF |
+| | `modo` | Búsqueda de `buscar` y `resultados`, y la de las métricas principales de `evaluar`: `densa` (solo vectores) o `hibrida` (BM25 + vectores). La detección de duplicados usa siempre los vectores |
+| `[hibrido]` | `bm25` | Dónde se calculan el BM25 y la fusión de la búsqueda híbrida: `aplicacion` (en Python, sobre el estado actual de la colección; Qdrant y Chroma) o `motor` (dentro de Qdrant; Chroma local no lo admite) |
+| | `idioma_motor` | Idioma de la raíz de las palabras del BM25 de Qdrant (stemmer Snowball, por ejemplo `spanish`); `ninguno` lo desactiva |
+| | `k_rrf` | Constante `k` de la fusión RRF |
 | | `barrido_k` | Valores de `k` que `hibrido` registra como sensibilidad |
 | | `candidatos` | Candidatos de cada ranking antes de fusionar |
 | `[duplicados]` | `regla` | `score` (el top-1 es duplicado si su score supera el umbral) o `score_lexico` (además, entre candidatos casi empatados, elige el de título más parecido) |
@@ -193,6 +210,7 @@ python -m pytest tests        # en el equipo (opción 3), con el motor seleccion
 | `tests/test_qdrant.py`, `tests/test_chroma.py` | En cada motor, con una colección temporal propia: ingesta idempotente, lotes, filtros de marca, mutaciones, formato de resultados, colección vacía y limpieza |
 | `tests/test_config.py` | Variables `AURUM_PROVEEDOR`, `AURUM_MOTOR` y `CHROMA_URL`, incluidos los valores no válidos |
 | `tests/test_hibrido.py` | Fusión RRF |
+| `tests/test_hibrido_motores.py` | Búsqueda híbrida en los tres entornos (Qdrant y Chroma con el BM25 en la aplicación, Qdrant con el BM25 integrado): encuentra por palabra, respeta la marca, no devuelve inactivos y ve altas, cambios y bajas; Chroma da un error claro con el BM25 integrado |
 | `tests/test_documentacion.py` | Enlaces relativos de los Markdown y transcripción de `config.toml` en [Conclusiones](../conclusiones.md) |
 
 - Usan un embedder falso (vectores deterministas a partir del texto): no necesitan clave de OpenAI ni el modelo local.
@@ -202,14 +220,15 @@ python -m pytest tests        # en el equipo (opción 3), con el motor seleccion
 
 ## Tiempos de referencia
 
-Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo:
+Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo. Son tiempos orientativos, de una sola ejecución:
 
-| Paso | Tiempo |
-|---|---|
-| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez; segundos con la caché |
-| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); segundos con la caché |
-| `evaluar` | ~1 min |
-| `eventos`, `duplicados`, `resultados` | Segundos cada una |
+| Paso | Qdrant | Chroma |
+|---|---|---|
+| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez (embeddings); ~3 min con la caché | ~2,5 min con la caché |
+| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); ~3 min con la caché | ~2,5 min con la caché |
+| `evaluar` | 1,5 min | 6–8 min |
+| `hibrido` | 1–1,5 min | 2–3 min |
+| `eventos`, `duplicados`, `resultados` | De segundos a 2 min cada una | De 15 s a 2 min cada una |
 
 ## Fallos previsibles
 
@@ -221,3 +240,5 @@ Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo:
 | `La colección … no existe o está vacía` | Ejecutar antes `ingestar` con el mismo motor, proveedor y representación |
 | `La colección no quedó lista a tiempo` | El motor no terminó de indexar en `espera_indexacion_s`: repetir, o ampliar ese tiempo |
 | `… tiene dimensión X y el modelo produce Y` | La colección se creó con otro modelo: `ingestar --recrear` |
+| `… documentos … no tienen texto en la payload` | La colección se ingirió antes de la entrega 8, sin el texto que necesita el BM25: repetir `ingestar` (los embeddings salen de la caché) |
+| `chroma no tiene búsqueda híbrida integrada en local` | `[hibrido] bm25 = "motor"` con Chroma: usar `aplicacion` o Qdrant |

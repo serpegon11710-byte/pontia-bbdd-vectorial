@@ -1,4 +1,5 @@
 {
+  "motor": "qdrant",
   "regla_elegida": "score_lexico",
   "delta_lexico": 0.03,
   "reglas_calibradas_en_desarrollo": {
