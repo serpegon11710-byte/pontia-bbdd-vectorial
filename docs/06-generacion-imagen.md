@@ -65,6 +65,26 @@ Con la etiqueta `aurum:cpu`, las órdenes del modo 2 (`docker compose run --rm a
 
 Las pruebas funcionales del contenedor (ingesta, búsqueda, selección de proveedor) son las de la entrega 2, en [Integrar torch en Docker](05-torch-en-docker.md): la imagen publicada es la misma.
 
+## Actualización con la entrega 6 (2026-12-11)
+
+La imagen de la entrega 3 no llevaba el cliente de Chroma: con ella solo funcionaba Qdrant. Se reconstruyó con el código del commit de la entrega 6 y se publicó con las mismas etiquetas, `cpu` y `latest`, que ahora apuntan a la imagen nueva. El código se extrajo del commit con `git archive`, de modo que en la imagen no puede entrar nada que no esté versionado. La descripción menciona los dos motores.
+
+La imagen identifica su código con la anotación OCI `org.opencontainers.image.version=entrega-6-hibrida`, el nombre de la etiqueta de Git de la entrega, que es también el título del commit. No usa `org.opencontainers.image.revision` (el hash del commit): si el commit de la entrega se corrige con un amend y la etiqueta se mueve, el hash anterior deja de estar en el historial, pero la etiqueta sigue apuntando al código de la entrega.
+
+`scripts/grafica_hibrida.py`, nuevo en la entrega 6, se excluyó de la imagen en `.dockerignore`, igual que `scripts/graficas_comparativa.py`: los dos dibujan gráficas con matplotlib, que no está en la imagen, y se ejecutan fuera del contenedor con `uv run --with matplotlib`.
+
+| Prueba | Resultado |
+|---|---|
+| Versión de la imagen (`org.opencontainers.image.version`) | `entrega-6-hibrida` |
+| Paquetes dentro de la imagen (`docker run --entrypoint python …`) | `chromadb` 1.5.9, `qdrant_client`, `torch` 2.15.0+cpu y el módulo `aurum.hibrido` |
+| Scripts de gráficas en la imagen | No están: ni `scripts/grafica_hibrida.py` ni `scripts/graficas_comparativa.py` |
+| Ayuda de la aplicación | Incluye la orden `hibrido` |
+| `docker compose run --rm app buscar "lentejas sin gluten" --motor qdrant` y `--motor chroma` | Los mismos 3 primeros resultados y scores en los dos motores |
+| Subida de `cpu` y `latest` | Correcta: las dos con el mismo digest |
+| Manifiesto y descarga sin credenciales | Correctos |
+
+Las versiones anteriores (la de la entrega 3 y una primera construcción de la entrega 6, publicada sin la exclusión del script de la gráfica) quedan en el paquete sin etiqueta: `docker pull …:cpu` y `…:latest` descargan la nueva.
+
 ## Incidencias
 
 ### El inicio de sesión en `ghcr.io` falla desde PowerShell 5.1

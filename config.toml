@@ -55,6 +55,15 @@ espera_indexacion_s = 300
 [busqueda]
 top_k = 10
 
+[hibrido]
+# Búsqueda híbrida (entrega 6): fusión RRF del ranking denso y del de BM25 (ver aurum/hibrido.py).
+# k de RRF: 60, el valor del artículo original; no se ajusta con las 8 consultas de desarrollo
+# (serían pocas para calibrarlo sin sobreajustar). barrido_k solo se registra, como sensibilidad.
+k_rrf = 60
+barrido_k = [10, 30, 60, 100]
+# Candidatos que aporta cada ranking antes de fusionar.
+candidatos = 50
+
 [duplicados]
 # "score": el top-1 de Qdrant es duplicado si su score >= umbral (calibrado con desarrollo).
 # "score_lexico": además, entre candidatos que superan el umbral y están a menos de delta_lexico

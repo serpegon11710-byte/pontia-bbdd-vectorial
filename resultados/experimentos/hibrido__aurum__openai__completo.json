@@ -1,0 +1,143 @@
+{
+  "configuracion": {
+    "motor": "qdrant",
+    "proveedor": "openai",
+    "modelo": "text-embedding-3-small",
+    "representacion": "completo",
+    "coleccion": "aurum__openai__completo",
+    "k_rrf": 60,
+    "candidatos_por_ranking": 50,
+    "orden_en_empate": "denso, después BM25"
+  },
+  "media": {
+    "bm25": {
+      "ndcg_at_10": 0.5516511553222051,
+      "recall_at_10": 0.18726416952223401,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6125
+    },
+    "denso": {
+      "ndcg_at_10": 0.6249976832286196,
+      "recall_at_10": 0.2324412146992792,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6125
+    },
+    "hibrido": {
+      "ndcg_at_10": 0.6619703199088568,
+      "recall_at_10": 0.25274035999842454,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6625
+    }
+  },
+  "barrido_k_rrf": [
+    {
+      "k_rrf": 10,
+      "ndcg_at_10": 0.6445978926020023,
+      "recall_at_10": 0.2356463429044074,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6375
+    },
+    {
+      "k_rrf": 30,
+      "ndcg_at_10": 0.6632141283138163,
+      "recall_at_10": 0.25274035999842454,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6625
+    },
+    {
+      "k_rrf": 60,
+      "ndcg_at_10": 0.6619703199088568,
+      "recall_at_10": 0.25274035999842454,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6625
+    },
+    {
+      "k_rrf": 100,
+      "ndcg_at_10": 0.6619703199088568,
+      "recall_at_10": 0.25274035999842454,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6625
+    }
+  ],
+  "frente_al_denso": {
+    "consultas_que_mejoran": 5,
+    "consultas_que_empeoran": 2,
+    "consultas_iguales": 1
+  },
+  "por_consulta": {
+    "13357": {
+      "consulta": "base tapizada 160x200 sin patas",
+      "ndcg_bm25": 0.729642167154697,
+      "ndcg_denso": 0.7308397438101047,
+      "ndcg_hibrido": 0.6911961234368909,
+      "solape_denso_bm25_top10": 2
+    },
+    "18868": {
+      "consulta": "botines marrones mujer tacon medio",
+      "ndcg_bm25": 0.155823744736126,
+      "ndcg_denso": 0.4116246535478423,
+      "ndcg_hibrido": 0.5070235245549575,
+      "solape_denso_bm25_top10": 2
+    },
+    "28703": {
+      "consulta": "convertibles 2 en 1 portátil tactil",
+      "ndcg_bm25": 0.7901314056020938,
+      "ndcg_denso": 0.6434035614033737,
+      "ndcg_hibrido": 0.8236998933965709,
+      "solape_denso_bm25_top10": 3
+    },
+    "31224": {
+      "consulta": "cámaras bridge baratas",
+      "ndcg_bm25": 0.23230120691461892,
+      "ndcg_denso": 0.4678570359858007,
+      "ndcg_hibrido": 0.5488065257360283,
+      "solape_denso_bm25_top10": 2
+    },
+    "33633": {
+      "consulta": "disfraz halloween talla grande hombre",
+      "ndcg_bm25": 0.04209923526420769,
+      "ndcg_denso": 0.0,
+      "ndcg_hibrido": 0.0,
+      "solape_denso_bm25_top10": 4
+    },
+    "38249": {
+      "consulta": "estantes sin taladro habitacion",
+      "ndcg_bm25": 0.6970710715214056,
+      "ndcg_denso": 0.8318477135310891,
+      "ndcg_hibrido": 0.8512360941594272,
+      "solape_denso_bm25_top10": 3
+    },
+    "43240": {
+      "consulta": "funda ipad air 4 sin tapa",
+      "ndcg_bm25": 0.7661404113844916,
+      "ndcg_denso": 0.9388633982505332,
+      "ndcg_hibrido": 0.8738003979869795,
+      "solape_denso_bm25_top10": 4
+    },
+    "61533": {
+      "consulta": "lentejas sin gluten",
+      "ndcg_bm25": 1.0,
+      "ndcg_denso": 0.9755453593002132,
+      "ndcg_hibrido": 1.0,
+      "solape_denso_bm25_top10": 7
+    }
+  },
+  "latencia_ms": {
+    "bm25_p50": 47.34774999997171,
+    "motor_p50": 40.78564999963419,
+    "rrf_p50": 0.3152999997837469,
+    "total_p50": 88.75890000035724,
+    "total_p95": 161.62800499960213,
+    "mediciones": 40,
+    "que_mide": "BM25 en Python sobre el catálogo + búsqueda del vector en el motor + fusión; el vector de la consulta ya está calculado"
+  },
+  "entorno": {
+    "fecha": "2026-12-11T01:01:18",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "qdrant",
+    "qdrant_client": null,
+    "qdrant_url": "http://localhost:6333"
+  }
+}

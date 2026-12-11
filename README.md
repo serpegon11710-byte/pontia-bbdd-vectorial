@@ -20,6 +20,7 @@ git tag -n                            # lista las etiquetas con su título
 | 3 | Entrega 3: imagen de la aplicación publicada en ghcr.io | `entrega-3-ghcr` | Imagen ya construida y pública en `ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial`, descargable sin construirla |
 | 4 | Entrega 4: pruebas automáticas en GitHub Actions | `entrega-4-ci` | Las pruebas de `tests/` se ejecutan en GitHub Actions en cada push, con Qdrant como contenedor de servicio |
 | 5 | Entrega 5: Chroma como segundo motor y comparación de 8 configuraciones | `entrega-5-chroma` | Chroma en Docker como segundo motor vectorial, con el mismo protocolo que Qdrant; opción `--motor` y variable `AURUM_MOTOR`; comparación de 2 motores × 2 proveedores × 2 representaciones con gráficas; CI con los dos motores |
+| 6 | Entrega 6: búsqueda híbrida BM25 + vectores | `entrega-6-hibrida` | Fusión RRF del ranking denso y del BM25 (orden `hibrido`), comparada con cada uno por separado en las 8 configuraciones; mejora a los dos en las 4 combinaciones de proveedor y representación |
 
 La entrega 1 es la presentada dentro del plazo; las siguientes son ampliaciones posteriores sobre el mismo repositorio.
 
@@ -40,6 +41,7 @@ Calidad de la búsqueda sobre las 8 consultas de desarrollo (relevancia ESCI; pa
 
 - **Configuración final** (la de `config.toml`, que genera los ficheros oficiales de `resultados/`): OpenAI `text-embedding-3-small` con la representación `completo`, Qdrant con HNSW coseno y la regla de duplicados `score_lexico` con umbral 0,7352 (F1 = 1,000 en desarrollo).
 - **Alternativa sin coste ni clave:** el modelo local con la representación `titulo`.
+- **Búsqueda híbrida** (entrega 6): fusionar el ranking denso con el BM25 (RRF) mejora a los dos en las 4 combinaciones. Llega a nDCG 0,662 con OpenAI `completo` y a 0,644 con el modelo local `titulo`. Se evalúa aparte y no cambia la configuración final, porque el BM25 vive en Python y no aplica los filtros ni los eventos ([Búsqueda híbrida](docs/09-busqueda-hibrida.md)).
 - El top-10 del índice HNSW coincide al 100 % con la búsqueda exacta en todas las configuraciones: las diferencias vienen del modelo y de la representación, no del índice.
 
 Para regenerar el PDF a partir del Markdown (necesita Microsoft Edge o Google Chrome, y conexión para dibujar el diagrama):
@@ -64,6 +66,7 @@ En Windows: `.\uv-run.ps1 --with markdown python scripts/generar_informe.py` (ve
 | [Generación de la imagen](docs/06-generacion-imagen.md) | Construcción y publicación de la imagen en `ghcr.io` (entrega 3) |
 | [Integración continua](docs/07-integracion-continua.md) | Pruebas automáticas en GitHub Actions (entrega 4; con los dos motores desde la entrega 5) |
 | [Chroma como segundo motor](docs/08-chroma.md) | Adaptador de Chroma, protocolo repetido en los dos motores y comparación de las 8 configuraciones (entrega 5) |
+| [Búsqueda híbrida](docs/09-busqueda-hibrida.md) | Fusión RRF de BM25 y vectores, resultados frente a cada sistema por separado y hallazgo sobre el estado de la colección al evaluar (entrega 6) |
 
 ## Requisitos
 
@@ -102,6 +105,7 @@ python -m aurum ingestar --representaciones titulo completo
 
 # 4. Evaluar: métricas de desarrollo, baseline BM25, fidelidad ANN y latencia
 python -m aurum evaluar --representaciones titulo completo
+python -m aurum hibrido --representaciones titulo completo   # entrega 6: BM25, denso e híbrido (RRF); antes de los eventos (docs/09)
 
 # 5. Eventos, duplicados y resultados (por cada representación)
 python -m aurum eventos     --representacion completo
@@ -149,6 +153,8 @@ Para analizar los resultados con un script propio, conviene conocer su estructur
 | `ingesta__<coleccion>.json` | `coleccion`, `proveedor`, `modelo`, `dimension`, `representacion`, `productos`, `textos_calculados_en_esta_ejecucion`, `llamadas_api`, `segundos_embeddings`, `segundos_ingesta`, `estado_final` (estado, puntos, vectores indexados, segmentos), `entorno` |
 | `evaluacion__<coleccion>.json` | `media` (`ndcg_at_10`, `recall_at_10`, `mrr_at_10`, `juzgados_en_top10`); `por_consulta`: **diccionario** `{query_id: {consulta, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10, recuperados}}`, con `recuperados` = lista ordenada de `product_id`; `fidelidad_ann`; `latencia`; `configuracion`; `entorno` |
 | `evaluacion__bm25__<representacion>.json` | `media`, `por_consulta` (mismo formato) y `configuracion` |
+| `hibrido__<coleccion>.json` | `configuracion` (con `k_rrf` y `candidatos_por_ranking`); `media`: `{bm25, denso, hibrido}`, cada uno con las métricas medias; `barrido_k_rrf` (lista); `frente_al_denso` (consultas que mejoran, empeoran o quedan iguales); `por_consulta`: **diccionario** `{query_id: {consulta, ndcg_bm25, ndcg_denso, ndcg_hibrido, solape_denso_bm25_top10}}`; `latencia_ms`; `entorno` |
+| `comparativa_hibrida__<proveedor>.json` | **Lista**: `{motor, proveedor, representacion, sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, con `sistema` = `bm25`, `denso` o `hibrido` |
 | `comparativa__<proveedor>.json` | **Lista** de sistemas: `{sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, más `fidelidad_ann`, `p50_ms` y `p95_ms` en los densos |
 | `eventos__<coleccion>.json` | Recuentos (`recuento_inicial`, tras cada ejecución y esperado), `idempotente`, `operaciones` por tipo, `verificacion` (lista: `sequence`, `tipo`, `product_id`, `visible_por_id_ms`, `visible_por_busqueda_ms`) y `fallos_de_visibilidad` |
 | `duplicados__<coleccion>.json` | `regla_elegida`, `delta_lexico`, `reglas_calibradas_en_desarrollo` (por regla: `umbral`, TP/FP/FN/TN, `precision`, `recall`, `f1`, `errores`, `barrido`), `casos_desarrollo` y `casos_evaluacion` (listas: `incoming_id`, `titulo_alta`, `top`, `score`, `margen`, `es_duplicado`, `referencia`) |
@@ -229,7 +235,7 @@ docker compose run --rm app evaluar --representaciones titulo completo
 
 El resto de órdenes y opciones son las del modo 2.
 
-La imagen publicada corresponde a la entrega 3: no incluye el cliente de Chroma (`chromadb-client`), así que con ella solo funciona Qdrant. Para usar `--motor chroma` en contenedor, construir la imagen (modo 2).
+La imagen publicada se construyó con el código de la entrega 6 y lo indica con la anotación OCI `org.opencontainers.image.version=entrega-6-hibrida`, el nombre de la etiqueta de Git de esa entrega. Incluye el cliente de Chroma y la orden `hibrido`, así que funciona con los dos motores (`--motor qdrant|chroma`).
 
 ## Datos
 
@@ -299,7 +305,7 @@ uv sync              # Linux / macOS
 | `python-dotenv` | Cargar las variables de `.env` |
 | `pytest` (solo desarrollo) | Pruebas automáticas de `tests/` |
 | `markdown` (solo para el informe, con `uv run --with`) | Convertir `informe/informe.md` a HTML antes de imprimirlo a PDF |
-| `matplotlib` (solo para las gráficas, con `uv run --with`) | Dibujar las gráficas de la comparación de las 8 configuraciones (`scripts/graficas_comparativa.py`) |
+| `matplotlib` (solo para las gráficas, con `uv run --with`) | Dibujar las gráficas de la comparación de las 8 configuraciones (`scripts/graficas_comparativa.py`) y de la búsqueda híbrida (`scripts/grafica_hibrida.py`) |
 
 La primera instalación descarga `torch`, que es grande (cientos de MB): puede tardar varios minutos.
 
