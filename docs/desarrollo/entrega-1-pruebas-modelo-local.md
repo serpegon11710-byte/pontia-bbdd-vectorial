@@ -33,7 +33,7 @@ Ingesta de los 1.500 productos de `catalogo_muestra.csv` con las dos representac
 python -m aurum ingestar --proveedor local --muestra --representaciones titulo completo
 ```
 
-**Primer intento: fallo de indexación.** La colección `titulo` quedó con los 1.500 puntos y estado `green`, pero con 0 vectores indexados. El umbral de indexación (`indexing_threshold`, entonces 1.000 KB) se aplica a cada segmento, y los 4 segmentos de la muestra tenían unos 576 KB cada uno. La espera de indexación agotó su tiempo y rechazó la colección en lugar de aceptar consultas sin índice. Se bajó el umbral a 100 KB (ver [Investigación y desarrollo](01-investigacion-y-desarrollo.md)).
+**Primer intento: fallo de indexación.** La colección `titulo` quedó con los 1.500 puntos y estado `green`, pero con 0 vectores indexados. El umbral de indexación (`indexing_threshold`, entonces 1.000 KB) se aplica a cada segmento, y los 4 segmentos de la muestra tenían unos 576 KB cada uno. La espera de indexación agotó su tiempo y rechazó la colección en lugar de aceptar consultas sin índice. Se bajó el umbral a 100 KB (ver [Investigación y desarrollo](entrega-1-investigacion-y-desarrollo.md)).
 
 **Segundo intento: correcto.**
 
@@ -76,7 +76,7 @@ Observación: tras repetir el *upsert*, Qdrant informó de más vectores indexad
 python -m aurum evaluar --proveedor local --representaciones titulo completo
 ```
 
-Sobre el **catálogo original** (sin eventos), con la CPU libre (ver el orden de ejecución en el [diseño experimental](02-diseno-experimental.md)).
+Sobre el **catálogo original** (sin eventos), con la CPU libre (ver el orden de ejecución en el [diseño experimental](../analisis/metodologia.md)).
 
 | Sistema | nDCG@10 | Recall@10 | MRR@10 | Top-10 con juicio | Fidelidad ANN | p50 | p95 |
 |---|---|---|---|---|---|---|---|
@@ -151,7 +151,7 @@ OpenAI admite hasta 8.191 tokens por texto, así que no corta ninguno, y su mode
 
 ### Prueba 7 — Comparación OpenAI frente a modelo local (2026-12-10)
 
-Comparación de las dos configuraciones de cada proveedor con el mismo protocolo ([diseño experimental](02-diseno-experimental.md)), los mismos datos y el mismo índice (Qdrant, HNSW con los mismos parámetros). Fuentes: pruebas 2 a 6 de este documento y pruebas 2, 5 y 7 de [Pruebas con OpenAI](03-pruebas-openai.md).
+Comparación de las dos configuraciones de cada proveedor con el mismo protocolo ([diseño experimental](../analisis/metodologia.md)), los mismos datos y el mismo índice (Qdrant, HNSW con los mismos parámetros). Fuentes: pruebas 2 a 6 de este documento y pruebas 2, 5 y 7 de [Pruebas con OpenAI](entrega-1-pruebas-openai.md).
 
 **Calidad del ranking** (8 consultas de desarrollo, catálogo original):
 

@@ -63,7 +63,7 @@ Con la etiqueta `aurum:cpu`, las órdenes del modo 2 (`docker compose run --rm a
 | Descarga sin credenciales (`docker --config <carpeta vacía> pull`) | Correcta: se descarga la imagen subida. Las capas ya estaban en el equipo, así que no se volvieron a transferir: se comprueba el acceso anónimo, no la velocidad de descarga |
 | Ejecución de la imagen descargada (`docker run --rm …:latest`) | Muestra la ayuda de `python -m aurum` |
 
-Las pruebas funcionales del contenedor (ingesta, búsqueda, selección de proveedor) son las de la entrega 2, en [Integrar torch en Docker](05-torch-en-docker.md): la imagen publicada es la misma.
+Las pruebas funcionales del contenedor (ingesta, búsqueda, selección de proveedor) son las de la entrega 2, en [Integrar torch en Docker](entrega-2-torch-en-docker.md): la imagen publicada es la misma.
 
 ## Actualización con la entrega 6 (2026-12-11)
 

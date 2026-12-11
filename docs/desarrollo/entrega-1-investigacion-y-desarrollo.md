@@ -1,10 +1,10 @@
 # Investigación y desarrollo
 
-Proceso general seguido para construir el sistema: qué se investigó, qué se decidió y por qué, y qué hace cada script y módulo del repositorio. El protocolo de pruebas común está en [Diseño experimental](02-diseno-experimental.md), y los resultados de cada proveedor de embeddings, en sus propios documentos ([OpenAI](03-pruebas-openai.md), [modelo local](04-pruebas-modelo-local.md)).
+Proceso general seguido para construir el sistema: qué se investigó, qué se decidió y por qué, y qué hace cada script y módulo del repositorio. El protocolo de pruebas común está en [Diseño experimental](../analisis/metodologia.md), y los resultados de cada proveedor de embeddings, en sus propios documentos ([OpenAI](entrega-1-pruebas-openai.md), [modelo local](entrega-1-pruebas-modelo-local.md)).
 
 ## 1. Exploración de los datos
 
-Script: [`scripts/explorar_datos.py`](../scripts/explorar_datos.py). Lee todos los ficheros de `datos/` y muestra recuentos, valores ausentes, longitudes y comprobaciones cruzadas.
+Script: [`scripts/explorar_datos.py`](../../scripts/explorar_datos.py). Lee todos los ficheros de `datos/` y muestra recuentos, valores ausentes, longitudes y comprobaciones cruzadas.
 
 ```bash
 python scripts/explorar_datos.py
@@ -44,28 +44,28 @@ Otros ficheros:
 | Valores ausentes | Celda vacía → `None` → `null` en Qdrant | Política única en todo el sistema |
 | Identificador de los puntos | `record_id` (UUIDv5 del manifiesto) como ID del punto en Qdrant | Repetir la ingesta o un evento sobrescribe el mismo punto: ingesta idempotente |
 | Filtros | Marca y `active` como condiciones de payload dentro de la consulta, con índice de payload | El filtro se aplica durante la búsqueda, no después: siempre devuelve 10 resultados de la marca si existen |
-| Duplicados | Top-5 candidatos de Qdrant; regla `score_lexico` (umbral calibrado en desarrollo + desempate por título) | Justificación en [Pruebas con OpenAI](03-pruebas-openai.md), prueba 5 |
-| Orden de ejecución | Métricas sobre el catálogo original; eventos, duplicados y resultados sobre el catálogo final | Ver [Diseño experimental](02-diseno-experimental.md#5-orden-de-ejecución) |
+| Duplicados | Top-5 candidatos de Qdrant; regla `score_lexico` (umbral calibrado en desarrollo + desempate por título) | Justificación en [Pruebas con OpenAI](entrega-1-pruebas-openai.md), prueba 5 |
+| Orden de ejecución | Métricas sobre el catálogo original; eventos, duplicados y resultados sobre el catálogo final | Ver [Diseño experimental](../analisis/metodologia.md#5-orden-de-ejecución) |
 
 ## 3. Módulos y scripts
 
 | Módulo | Responsabilidad |
 |---|---|
-| [`config.toml`](../config.toml) | Configuración de la ejecución: proveedor y modelos, representaciones, parámetros de Qdrant y del HNSW, regla de duplicados |
-| [`aurum/config.py`](../aurum/config.py) | Carga `config.toml` y `.env`; nombres de colección |
-| [`aurum/datos.py`](../aurum/datos.py) | Lectura de los CSV, política de nulos, limpieza del texto, representaciones y payload |
-| [`aurum/embeddings.py`](../aurum/embeddings.py) | Proveedores OpenAI y local con una interfaz común y caché persistente; errores de proveedor no disponible |
-| [`aurum/almacen.py`](../aurum/almacen.py) | Conexión con Qdrant, creación de colecciones (HNSW, índices de payload), ingesta por lotes con *upsert*, espera de indexación y limpieza (solo colecciones `aurum__*` y solo con confirmación) |
-| [`aurum/busqueda.py`](../aurum/busqueda.py) | Búsqueda por vector o por texto, con filtro de marca y de productos activos; búsqueda exacta para medir la fidelidad del ANN |
-| [`aurum/lexico.py`](../aurum/lexico.py) | Baseline BM25 propio (tokenizador sin acentos, `k1=1,5`, `b=0,75`) |
-| [`aurum/hibrido.py`](../aurum/hibrido.py) | Fusión RRF de rankings para la búsqueda híbrida BM25 + vectores (entrega 6, [Búsqueda híbrida](09-busqueda-hibrida.md)) |
-| [`aurum/metricas.py`](../aurum/metricas.py) | nDCG@10, Recall@10, MRR@10, fracción del top-10 con juicio y percentiles de latencia |
-| [`aurum/ordenes.py`](../aurum/ordenes.py) | Las órdenes de la línea de comandos: `ingestar`, `evaluar`, `buscar`, `eventos`, `duplicados`, `resultados`, `limpiar` y, desde la entrega 6, `hibrido`; escriben `resultados/` |
-| [`aurum/__main__.py`](../aurum/__main__.py) | Punto de entrada `python -m aurum` y traducción de los errores previstos a mensajes y código de salida 2 |
-| [`scripts/explorar_datos.py`](../scripts/explorar_datos.py) | Exploración inicial de los datos (sección 1) |
-| [`scripts/analizar_errores.py`](../scripts/analizar_errores.py) | nDCG por consulta y top-10 con etiquetas ESCI, para atribuir errores (prueba 6 de [Pruebas con OpenAI](03-pruebas-openai.md)) |
-| [`tests/`](../tests/) | 20 pruebas automáticas (`pytest`): datos, embeddings y métricas, y Qdrant (idempotencia, lotes, filtros, mutaciones, formato, colección vacía y limpieza). Las de Qdrant usan una colección temporal propia. Desde la entrega 4, si Qdrant no está levantado terminan en error en vez de saltarse, y se ejecutan en GitHub Actions en cada push ([Integración continua](07-integracion-continua.md)); la entrega 5 añade las de Chroma y la regla del motor seleccionado, y la entrega 6 las de la fusión RRF (`tests/test_hibrido.py`) |
-| [`scripts/grafica_hibrida.py`](../scripts/grafica_hibrida.py) | Gráfica de nDCG@10 de BM25, denso e híbrido por configuración (entrega 6) |
+| [`config.toml`](../../config.toml) | Configuración de la ejecución: proveedor y modelos, representaciones, parámetros de Qdrant y del HNSW, regla de duplicados |
+| [`aurum/config.py`](../../aurum/config.py) | Carga `config.toml` y `.env`; nombres de colección |
+| [`aurum/datos.py`](../../aurum/datos.py) | Lectura de los CSV, política de nulos, limpieza del texto, representaciones y payload |
+| [`aurum/embeddings.py`](../../aurum/embeddings.py) | Proveedores OpenAI y local con una interfaz común y caché persistente; errores de proveedor no disponible |
+| [`aurum/almacen.py`](../../aurum/almacen.py) | Conexión con Qdrant, creación de colecciones (HNSW, índices de payload), ingesta por lotes con *upsert*, espera de indexación y limpieza (solo colecciones `aurum__*` y solo con confirmación) |
+| [`aurum/busqueda.py`](../../aurum/busqueda.py) | Búsqueda por vector o por texto, con filtro de marca y de productos activos; búsqueda exacta para medir la fidelidad del ANN |
+| [`aurum/lexico.py`](../../aurum/lexico.py) | Baseline BM25 propio (tokenizador sin acentos, `k1=1,5`, `b=0,75`) |
+| [`aurum/hibrido.py`](../../aurum/hibrido.py) | Fusión RRF de rankings para la búsqueda híbrida BM25 + vectores (entrega 6, [Búsqueda híbrida](entrega-6-busqueda-hibrida.md)) |
+| [`aurum/metricas.py`](../../aurum/metricas.py) | nDCG@10, Recall@10, MRR@10, fracción del top-10 con juicio y percentiles de latencia |
+| [`aurum/ordenes.py`](../../aurum/ordenes.py) | Las órdenes de la línea de comandos: `ingestar`, `evaluar`, `buscar`, `eventos`, `duplicados`, `resultados`, `limpiar` y, desde la entrega 6, `hibrido`; escriben `resultados/` |
+| [`aurum/__main__.py`](../../aurum/__main__.py) | Punto de entrada `python -m aurum` y traducción de los errores previstos a mensajes y código de salida 2 |
+| [`scripts/explorar_datos.py`](../../scripts/explorar_datos.py) | Exploración inicial de los datos (sección 1) |
+| [`scripts/analizar_errores.py`](../../scripts/analizar_errores.py) | nDCG por consulta y top-10 con etiquetas ESCI, para atribuir errores (prueba 6 de [Pruebas con OpenAI](entrega-1-pruebas-openai.md)) |
+| [`tests/`](../../tests/) | 20 pruebas automáticas (`pytest`): datos, embeddings y métricas, y Qdrant (idempotencia, lotes, filtros, mutaciones, formato, colección vacía y limpieza). Las de Qdrant usan una colección temporal propia. Desde la entrega 4, si Qdrant no está levantado terminan en error en vez de saltarse, y se ejecutan en GitHub Actions en cada push ([Integración continua](entrega-4-integracion-continua.md)); la entrega 5 añade las de Chroma y la regla del motor seleccionado, y la entrega 6 las de la fusión RRF (`tests/test_hibrido.py`) |
+| [`scripts/grafica_hibrida.py`](../../scripts/grafica_hibrida.py) | Gráfica de nDCG@10 de BM25, denso e híbrido por configuración (entrega 6) |
 
 ## 4. Incidencias del entorno
 

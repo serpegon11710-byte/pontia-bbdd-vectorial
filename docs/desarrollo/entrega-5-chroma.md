@@ -1,6 +1,6 @@
 # Chroma como segundo motor y comparación de 8 configuraciones
 
-Corresponde a la entrega 5. El objetivo es comparar **dos bases de datos vectoriales con los mismos vectores**: Qdrant (el motor de las entregas 1 a 4) y Chroma, repitiendo en Chroma el mismo protocolo que en Qdrant ([Diseño experimental](02-diseno-experimental.md)). Con los dos proveedores de embeddings y las dos representaciones textuales, son 8 configuraciones.
+Corresponde a la entrega 5. El objetivo es comparar **dos bases de datos vectoriales con los mismos vectores**: Qdrant (el motor de las entregas 1 a 4) y Chroma, repitiendo en Chroma el mismo protocolo que en Qdrant ([Diseño experimental](../analisis/metodologia.md)). Con los dos proveedores de embeddings y las dos representaciones textuales, son 8 configuraciones.
 
 Como los vectores salen de la misma caché, las diferencias de calidad entre motores solo pueden venir del índice o de cómo cada motor aplica los filtros; las de tiempo, del motor y de su cliente.
 
@@ -20,7 +20,7 @@ Como los vectores salen de la misma caché, las diferencias de calidad entre mot
 | Espera tras la ingesta | Hasta que el recuento coincide con el esperado | Chroma no expone un estado de indexación como el `green` de Qdrant |
 | Escrituras | `upsert` y `delete` por `record_id` | No hay equivalente de `wait=True`: la verificación de los eventos repite las lecturas hasta 10 s, como con Qdrant |
 | Nombres de los resultados | Los de Qdrant no cambian; los de Chroma llevan el prefijo `chroma__` | Los ficheros de las entregas anteriores siguen siendo válidos, y Chroma nunca sustituye a los resultados oficiales |
-| Pruebas automáticas | El motor seleccionado (`AURUM_MOTOR` o `config.toml`) tiene que responder: si no, sus pruebas terminan en error. Si el que no responde es el otro motor, sus pruebas se saltan. En GitHub Actions se ejecutan una vez con cada motor seleccionado | Un motor caído no puede dar un resultado correcto sin haber probado nada ([Integración continua](07-integracion-continua.md)) |
+| Pruebas automáticas | El motor seleccionado (`AURUM_MOTOR` o `config.toml`) tiene que responder: si no, sus pruebas terminan en error. Si el que no responde es el otro motor, sus pruebas se saltan. En GitHub Actions se ejecutan una vez con cada motor seleccionado | Un motor caído no puede dar un resultado correcto sin haber probado nada ([Integración continua](entrega-4-integracion-continua.md)) |
 
 ## Uso
 
@@ -71,7 +71,7 @@ El protocolo completo se ejecutó en Chroma con las 4 combinaciones de proveedor
 
 nDCG@10, Recall@10 y MRR@10 son **idénticos en los dos motores** en las 4 configuraciones. La única diferencia es la fidelidad de Chroma en local · `completo`: su top-10 aproximado no coincide del todo con el exacto en alguna consulta, sin que cambien las métricas de calidad.
 
-![nDCG@10 por configuración y motor](img/comparativa_ndcg.png)
+![nDCG@10 por configuración y motor](../img/comparativa_ndcg.png)
 
 **Eventos.** En las 4 colecciones de Chroma, aplicar dos veces los 24 eventos del catálogo deja el recuento en 15.000 (idempotente) y sin fallos de visibilidad: cada alta y actualización se lee con sus valores nuevos y cada baja desaparece.
 
@@ -99,7 +99,7 @@ Los umbrales coinciden con los de Qdrant hasta la sexta cifra decimal; las difer
 | local · `titulo` | 30,1 ms | 50,7 ms | 236,4 ms | 347,8 ms |
 | local · `completo` | 31,7 ms | 51,2 ms | 241,1 ms | 389,1 ms |
 
-![Latencia de la búsqueda por configuración y motor](img/comparativa_latencia.png)
+![Latencia de la búsqueda por configuración y motor](../img/comparativa_latencia.png)
 
 **Qué mide.** El tiempo de una llamada a `buscar_vector` desde Python: además de la búsqueda, en los dos motores incluye comprobar que la colección existe y tiene puntos. Los servidores corren en Docker en el mismo equipo y se consultan por HTTP. No incluye el cálculo del vector de la consulta.
 

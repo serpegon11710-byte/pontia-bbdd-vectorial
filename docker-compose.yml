@@ -42,6 +42,8 @@ services:
       - ./datos:/app/datos:ro
       - ./resultados:/app/resultados
       - ./cache:/app/cache
+      # La configuración del repositorio sustituye a la de la imagen: se cambia sin reconstruirla.
+      - ./config.toml:/app/config.toml:ro
       # Modelo local de Hugging Face: se descarga la primera vez y se conserva.
       - huggingface:/cache/huggingface
 

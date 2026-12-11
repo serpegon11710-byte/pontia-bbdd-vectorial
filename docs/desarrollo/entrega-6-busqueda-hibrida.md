@@ -27,7 +27,7 @@ Cada ejecución escribe `resultados/experimentos/hibrido__<colección>.json`, co
 
 En la primera ejecución, el denso dio peor que en la entrega 5. Con OpenAI y `completo`, el nDCG@10 bajó de 0,625 a 0,535, y lo mismo pasó en Qdrant y en Chroma.
 
-La causa es el orden del protocolo ([Diseño experimental](02-diseno-experimental.md)): la evaluación se hace sobre el catálogo inicial, y después se aplican los eventos. Las colecciones guardaban ya el estado posterior a los eventos. En 4 de las 8 consultas, un producto añadido por los eventos (`AURUM-NEW-005` a `AURUM-NEW-008`) entraba en el top-10. Como no tiene juicio de relevancia, cuenta como no relevante y desplaza a uno que sí lo era. El BM25, en cambio, se calcula sobre el CSV inicial, así que la comparación tampoco era justa.
+La causa es el orden del protocolo ([Diseño experimental](../analisis/metodologia.md)): la evaluación se hace sobre el catálogo inicial, y después se aplican los eventos. Las colecciones guardaban ya el estado posterior a los eventos. En 4 de las 8 consultas, un producto añadido por los eventos (`AURUM-NEW-005` a `AURUM-NEW-008`) entraba en el top-10. Como no tiene juicio de relevancia, cuenta como no relevante y desplaza a uno que sí lo era. El BM25, en cambio, se calcula sobre el CSV inicial, así que la comparación tampoco era justa.
 
 Por eso la búsqueda híbrida se evalúa en el orden del protocolo, en los dos motores y con los dos proveedores:
 1. `ingestar --recrear`, con los embeddings de la caché y sin llamadas a la API.
@@ -55,7 +55,7 @@ Calidad sobre las 8 consultas de desarrollo, en Qdrant:
 | | Denso | 0,526 | 0,207 | 0,719 |
 | | **Híbrido** | **0,585** | **0,232** | **0,781** |
 
-![nDCG@10 de BM25, denso e híbrido por configuración](img/comparativa_hibrida.png)
+![nDCG@10 de BM25, denso e híbrido por configuración](../img/comparativa_hibrida.png)
 
 - **La fusión mejora a los dos sistemas en las 4 configuraciones**, en nDCG y en Recall. En MRR la mejora o empata.
 - **La mayor ganancia es la del modelo local con `titulo`**: de 0,540 a 0,644 en nDCG, y de 0,646 a 0,893 en MRR. Con la fusión, el modelo gratuito supera al denso de OpenAI con `completo` (0,625), que es la configuración final.
@@ -74,7 +74,7 @@ Calidad sobre las 8 consultas de desarrollo, en Qdrant:
 Los casos más claros:
 - «estantes sin taladro habitacion» (local, `completo`): el denso da 0,095 y el BM25 0,697, sin ningún producto en común en el top-10. La fusión sube a 0,394.
 - «funda ipad air 4 sin tapa»: empeora en las 4 configuraciones (con OpenAI y `completo`, de 0,939 a 0,874). El denso ya acertaba, y la fusión mete productos del BM25 que repiten palabras pero no son relevantes.
-- «disfraz halloween talla grande hombre» sigue por debajo de 0,2 en todos los sistemas. En la [atribución de errores](03-pruebas-openai.md) se clasificó como un error de los datos: un juicio de relevancia incoherente. La fusión no puede arreglarlo.
+- «disfraz halloween talla grande hombre» sigue por debajo de 0,2 en todos los sistemas. En la [atribución de errores](entrega-1-pruebas-openai.md) se clasificó como un error de los datos: un juicio de relevancia incoherente. La fusión no puede arreglarlo.
 
 **Sensibilidad a `k`** (nDCG@10, Qdrant):
 
