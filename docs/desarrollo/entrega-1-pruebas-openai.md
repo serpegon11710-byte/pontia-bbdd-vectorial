@@ -41,7 +41,7 @@ Hay menos textos que productos porque algunos productos comparten título o text
 python -m aurum evaluar --proveedor openai
 ```
 
-Ocho consultas de desarrollo; protocolo en [Diseño experimental](02-diseno-experimental.md).
+Ocho consultas de desarrollo; protocolo en [Diseño experimental](../analisis/metodologia.md).
 
 | Sistema | nDCG@10 | Recall@10 | MRR@10 | Top-10 con juicio | Fidelidad ANN | Latencia p50 | Latencia p95 |
 |---|---|---|---|---|---|---|---|
@@ -182,7 +182,7 @@ Para una persona son resultados excelentes, pero no tienen juicio en `relevancia
 
 ### Prueba 7 — Repetición con el orden de ejecución definitivo (2026-12-10, 13:36–13:45)
 
-Ejecución desatendida, con la CPU libre, siguiendo las dos fases del [diseño experimental](02-diseno-experimental.md#5-orden-de-ejecución):
+Ejecución desatendida, con la CPU libre, siguiendo las dos fases del [diseño experimental](../analisis/metodologia.md#5-orden-de-ejecución):
 
 1. **Catálogo original** (13:36–13:40): `ingestar --recrear` (todos los vectores de la caché, sin llamadas de pago) y `evaluar`.
 2. **Catálogo final** (13:44): `eventos` → `duplicados` → `resultados` para `titulo` y `completo`.

@@ -1,0 +1,223 @@
+# Instalación
+
+El sistema tiene dos piezas:
+
+- **Los motores vectoriales**, Qdrant y Chroma, que siempre se ejecutan en Docker.
+- **La aplicación de Python** (`python -m aurum`), que hace la ingesta, la búsqueda y la evaluación. Puede ejecutarse en un contenedor o en el equipo.
+
+| Opción | Aplicación | Qué necesita | Cuándo usarla |
+|---|---|---|---|
+| **1. Descargar la imagen** (preferida) | Contenedor con la imagen publicada en `ghcr.io` | Docker | Para ejecutar el sistema sin instalar Python ni construir nada |
+| 2. Construir la imagen | Contenedor construido con el `Dockerfile` del repositorio | Docker | Para probar cambios en el código dentro del contenedor |
+| 3. En el equipo | Entorno virtual de Python con uv | Docker, Python 3.13 y [uv](https://docs.astral.sh/uv/) | Para desarrollar |
+
+Las tres usan los mismos datos (ver [Dónde van los datos](../prueba-docente.md#dónde-van-los-datos)), la misma configuración y la misma caché de embeddings.
+
+## 1. Descargar la imagen
+
+```bash
+docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu
+docker tag ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu aurum:cpu   # el nombre que usa docker-compose.yml
+docker compose up -d                                                          # Qdrant y Chroma
+```
+
+- **Contenido:** el código de `aurum/` y `scripts/`, `config.toml` y las dependencias, con `torch` para CPU. Ocupa 2,2 GB y es pública, así que se descarga sin iniciar sesión.
+- **Versión:** la anotación OCI `org.opencontainers.image.version` indica la entrega con cuyo código se construyó (`docker image inspect aurum:cpu`).
+- **Con la etiqueta `aurum:cpu`**, `docker compose run --rm app …` usa la imagen descargada y no construye nada.
+
+## 2. Construir la imagen
+
+```bash
+docker compose up -d                # Qdrant y Chroma
+docker compose build app            # imagen aurum:cpu: unos 8 min la primera vez; segundos si solo cambia el código
+```
+
+La imagen tiene dos etapas sobre `python:3.13-slim`. En Linux, `torch` sale del índice de PyTorch para CPU, sin las bibliotecas de CUDA. Solo entra lo que permite la lista blanca de `.dockerignore`: ni `.env`, ni datos, ni caché.
+
+## 3. Aplicación en el equipo
+
+```bash
+uv sync                             # Linux / macOS
+.\uv-sync.ps1                       # Windows (ver «Scripts uv-*.ps1 en Windows»)
+docker compose up -d                # Qdrant y Chroma
+```
+
+`python` es el del entorno virtual (`.\.venv\Scripts\python.exe` en Windows, o con el entorno activado).
+
+### Scripts `uv-*.ps1` en Windows
+
+Las órdenes de referencia son las de `uv`. En Windows, las que instalan paquetes se lanzan con un script de la raíz del repositorio, **desde la propia raíz**:
+
+| Orden de referencia | En Windows |
+|---|---|
+| `uv add paquete` | `.\uv-add.ps1 paquete` |
+| `uv sync [opciones]` | `.\uv-sync.ps1 [opciones]` |
+| `uv remove paquete` | `.\uv-remove.ps1 paquete` |
+| `uv run …` | `.\uv-run.ps1 …` |
+| `uv pip install …` | `.\uv-pip-install.ps1 …` |
+| `uv pip sync requirements.txt` | `.\uv-pip-sync.ps1 requirements.txt` |
+
+**Por qué.** `uv` guarda su caché en el perfil del usuario (`%LOCALAPPDATA%\uv\cache`, en la unidad `C:`). Si el repositorio está en otra unidad, la caché y el `.venv` quedan en unidades distintas: `uv` no puede crear *hardlinks* y copia cada paquete, lo que con `torch` supone más tiempo y espacio. Los scripts fijan `UV_CACHE_DIR` en `<unidad actual>\.uv-cache`, de modo que caché y entorno comparten unidad. En Linux, en macOS o con el repositorio en la unidad del perfil, se usan directamente las órdenes de `uv`.
+
+**Salida redirigida.** Los scripts admiten redirigir su salida de errores (`*>`, `2>` o `2>&1`) y devuelven el código de salida de `uv`. En PowerShell 5.1, la primera línea de progreso de `uv` aparece con formato de error (`NativeCommandError`), pero es solo presentación.
+
+### Dependencias de Python
+
+Declaradas en `pyproject.toml` y fijadas en `uv.lock`:
+
+| Paquete | Para qué se usa |
+|---|---|
+| `sentence-transformers` | Embeddings del modelo local; instala también `transformers` |
+| `torch` | Motor de cálculo del modelo local. Se declara directamente para fijar su origen en Linux (índice de PyTorch para CPU); en Windows y macOS se instala la de PyPI, que ya es para CPU |
+| `openai` | Embeddings con la API de OpenAI |
+| `qdrant-client` | SDK nativo de Qdrant |
+| `chromadb-client` | Cliente HTTP ligero de Chroma, sin el motor embebido |
+| `pandas` | Lectura de los CSV de `datos/` |
+| `python-dotenv` | Carga de `.env` |
+| `pytest` (solo desarrollo) | Pruebas automáticas de `tests/` |
+| `markdown` (solo con `uv run --with`) | Generar el PDF del informe |
+| `matplotlib` (solo con `uv run --with`) | Dibujar las gráficas del análisis |
+
+La primera instalación descarga `torch`, de cientos de MB.
+
+## Motores y modelo local
+
+| Componente | Documento |
+|---|---|
+| Qdrant | [Instalar Qdrant](qdrant.md) |
+| Chroma | [Instalar Chroma](chroma.md) |
+| Modelo de embeddings local | [Instalar el modelo local](modelo-local.md) |
+
+## Cómo se ejecutan las órdenes
+
+Las órdenes son las mismas en las tres opciones; solo cambia cómo se lanzan:
+
+| Opción | Forma |
+|---|---|
+| 1 y 2 (contenedor) | `docker compose run --rm app <orden> [opciones]` |
+| 3 (equipo) | `python -m aurum <orden> [opciones]` |
+
+| Orden | Qué hace |
+|---|---|
+| `ingestar` | Calcula los embeddings (con caché) e inserta el catálogo en el motor; espera a que el índice esté listo. `--recrear` borra la colección antes |
+| `evaluar` | Métricas de desarrollo, baseline BM25, fidelidad del índice y latencia |
+| `hibrido` | Evaluación de la búsqueda híbrida BM25 + vectores |
+| `buscar "<consulta>"` | Búsqueda de una consulta, con `--marca` opcional |
+| `eventos` | Aplica `eventos_catalogo.csv` y verifica que cada cambio es visible |
+| `duplicados` | Calibra la regla de duplicados con desarrollo y decide las altas de evaluación |
+| `resultados` | Genera los ficheros de resultados de búsqueda y de consultas filtradas |
+| `limpiar --confirmar` | Borra las colecciones de la actividad (sin `--confirmar` no borra nada) |
+
+Opciones comunes: `--motor qdrant|chroma`, `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). `ingestar`, `evaluar` e `hibrido` aceptan `--representaciones` (varias); el resto, `--representacion` (una). Ayuda: `--help`.
+
+En contenedor:
+- Se montan `datos/` (solo lectura), `cache/`, `resultados/` y `config.toml` (solo lectura) del repositorio. Los resultados quedan en el mismo sitio que en la opción 3, la caché se comparte entre opciones y los cambios en `config.toml` se aplican sin reconstruir la imagen.
+- La aplicación llega a los motores como `http://qdrant:6333` y `http://chroma:8000` (variables fijadas en `docker-compose.yml`).
+- Sin argumentos, el contenedor muestra la ayuda.
+
+## Parámetros de configuración
+
+### Prioridad
+
+Para el motor y el proveedor, cada nivel sustituye al anterior:
+
+1. `config.toml`.
+2. Variable de entorno (`AURUM_MOTOR`, `AURUM_PROVEEDOR`), en `.env` o con `-e` en Docker.
+3. Opción de la orden (`--motor`, `--proveedor`).
+
+Los valores que trae el repositorio son los de la configuración recomendada; su justificación y su transcripción están en [Conclusiones](../conclusiones.md). Se pueden cambiar: los resultados describirán entonces otra configuración.
+
+### `config.toml`
+
+| Sección | Parámetro | Significado |
+|---|---|---|
+| `[datos]` | `directorio`, `catalogo_completo`, `catalogo_muestra` | Carpeta de los datos y nombres de los dos catálogos |
+| `[embeddings]` | `proveedor` | Proveedor por defecto: `openai` o `local` |
+| | `modelo_openai`, `modelo_local` | Modelo de cada proveedor |
+| | `lote` | Textos por petición a OpenAI o por lote de cálculo local |
+| | `cache` | Fichero SQLite de la caché de embeddings |
+| `[representacion]` | `comparadas` | Representaciones textuales que ingieren y evalúan `ingestar`, `evaluar` e `hibrido` por defecto: `titulo` (título y marca) y `completo` (campo `text` sin HTML) |
+| | `final` | Representación de `eventos`, `duplicados`, `resultados` y `buscar`, y la que publica los ficheros oficiales de `resultados/` |
+| `[motor]` | `por_defecto` | Motor por defecto: `qdrant` o `chroma` |
+| `[qdrant]` | `url` | Dirección de Qdrant (la sustituye `QDRANT_URL`) |
+| | `prefijo_coleccion` | Prefijo de las colecciones; `limpiar` solo borra las que empiezan así. Chroma usa el mismo |
+| | `distancia` | Métrica del índice (`Cosine`) |
+| | `hnsw_m`, `hnsw_ef_construct`, `hnsw_ef_busqueda` | Parámetros del índice HNSW |
+| | `indexing_threshold_kb` | Tamaño (KB de vectores) a partir del cual Qdrant construye el HNSW. Se aplica **a cada segmento**: con 1.000 KB, la muestra con el modelo local (4 segmentos de unos 576 KB) se quedaba sin índice |
+| | `lote_ingesta` | Puntos por petición de inserción |
+| | `espera_indexacion_s` | Segundos máximos de espera a que la colección quede indexada |
+| `[chroma]` | `url` | Dirección de Chroma (la sustituye `CHROMA_URL`) |
+| | `hnsw_m`, `hnsw_ef_construct`, `hnsw_ef_busqueda`, `lote_ingesta`, `espera_indexacion_s` | Igual que en Qdrant, con los mismos valores para que la comparación sea del motor y no del ajuste |
+| `[busqueda]` | `top_k` | Resultados por defecto de `buscar` (`resultados` siempre genera 10) |
+| `[hibrido]` | `k_rrf` | Constante `k` de la fusión RRF |
+| | `barrido_k` | Valores de `k` que `hibrido` registra como sensibilidad |
+| | `candidatos` | Candidatos de cada ranking antes de fusionar |
+| `[duplicados]` | `regla` | `score` (el top-1 es duplicado si su score supera el umbral) o `score_lexico` (además, entre candidatos casi empatados, elige el de título más parecido) |
+| | `delta_lexico` | Distancia máxima al primero para que un candidato entre en el desempate de `score_lexico` |
+
+El umbral de duplicados no se configura: `duplicados` lo calibra con `altas_desarrollo.csv` en cada ejecución.
+
+### Variables de entorno
+
+```bash
+cp .env_template .env    # y rellenar los valores
+```
+
+| Variable | Obligatoria | Uso |
+|---|---|---|
+| `OPENAI_API_KEY` | Solo con el proveedor `openai` | Clave de la API de OpenAI |
+| `AURUM_PROVEEDOR` | No | Sustituye a `[embeddings] proveedor` |
+| `AURUM_MOTOR` | No | Sustituye a `[motor] por_defecto` |
+| `QDRANT_URL` | No | Sustituye a `[qdrant] url` |
+| `CHROMA_URL` | No | Sustituye a `[chroma] url` |
+| `AURUM_CONFIG` | No | Ruta de otro fichero de configuración, en lugar de `config.toml`. Permite probar otra configuración sin cambiar la recomendada |
+
+### Caché de embeddings y costes
+
+Calcular embeddings es la operación más cara: con OpenAI cuesta dinero por texto enviado, y en local, minutos de CPU. Por eso se guardan en `cache/embeddings/`, que no se versiona.
+
+- **Cada texto se calcula una sola vez** por modelo. Repetir la ingesta, recrear la colección o cargar el mismo catálogo en otro motor lee los vectores de la caché, sin llamadas a la API.
+- **La caché se identifica por modelo y por texto:** si cambia el modelo o la forma de construir el texto, se calculan vectores nuevos.
+- **Para empezar de cero**, basta con borrar `cache/embeddings/`.
+
+## Pruebas automáticas
+
+```bash
+python -m pytest tests        # en el equipo (opción 3), con el motor seleccionado levantado
+```
+
+| Fichero | Qué comprueba |
+|---|---|
+| `tests/test_datos.py` | Limpieza del texto, política de nulos, representaciones y, con el catálogo real, identificadores únicos y estables |
+| `tests/test_embeddings_y_metricas.py` | Lotes y normalización, caché de embeddings, rechazo de textos vacíos y métricas de ranking |
+| `tests/test_qdrant.py`, `tests/test_chroma.py` | En cada motor, con una colección temporal propia: ingesta idempotente, lotes, filtros de marca, mutaciones, formato de resultados, colección vacía y limpieza |
+| `tests/test_config.py` | Variables `AURUM_PROVEEDOR`, `AURUM_MOTOR` y `CHROMA_URL`, incluidos los valores no válidos |
+| `tests/test_hibrido.py` | Fusión RRF |
+| `tests/test_documentacion.py` | Enlaces relativos de los Markdown y transcripción de `config.toml` en [Conclusiones](../conclusiones.md) |
+
+- Usan un embedder falso (vectores deterministas a partir del texto): no necesitan clave de OpenAI ni el modelo local.
+- **El motor seleccionado tiene que estar levantado**: si no responde, sus pruebas terminan en error en vez de saltarse. Las del otro motor se saltan si no está levantado.
+- Se saltan, además, las que leen el catálogo real si falta `datos/`, y la de la transcripción de `config.toml` fuera de GitHub Actions (en local, el fichero puede estar cambiado a propósito).
+- GitHub Actions las ejecuta en cada push, una vez con cada motor seleccionado (`.github/workflows/pruebas.yml`).
+
+## Tiempos de referencia
+
+Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo:
+
+| Paso | Tiempo |
+|---|---|
+| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez; segundos con la caché |
+| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); segundos con la caché |
+| `evaluar` | ~1 min |
+| `eventos`, `duplicados`, `resultados` | Segundos cada una |
+
+## Fallos previsibles
+
+| Síntoma | Causa y solución |
+|---|---|
+| `Qdrant no responde en …` o `Chroma no responde en …` | El motor no está levantado: `docker compose up -d` (con Docker arrancado) |
+| `Falta OPENAI_API_KEY` u `OpenAI rechaza la clave` | Clave ausente, caducada o sin saldo en `.env`; o usar `--proveedor local` |
+| `No se encuentra …\datos\…` | Falta la carpeta `datos/` ([Dónde van los datos](../prueba-docente.md#dónde-van-los-datos)) |
+| `La colección … no existe o está vacía` | Ejecutar antes `ingestar` con el mismo motor, proveedor y representación |
+| `La colección no quedó lista a tiempo` | El motor no terminó de indexar en `espera_indexacion_s`: repetir, o ampliar ese tiempo |
+| `… tiene dimensión X y el modelo produce Y` | La colección se creó con otro modelo: `ingestar --recrear` |

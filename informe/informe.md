@@ -2,7 +2,7 @@
 
 **Informe de la práctica · Bases de Datos Vectoriales · Pontia · diciembre de 2026**
 
-Este informe narra el problema, las alternativas probadas, la arquitectura final, los resultados y la decisión recomendada. El detalle de cada prueba, con fechas, órdenes y salidas, está en la carpeta `docs/` del repositorio; aquí se resume lo necesario para entender qué se hizo, qué ocurrió y por qué.
+Este informe narra el problema, las alternativas probadas, la arquitectura final, los resultados y la decisión recomendada. Los anexos explican cómo ejecutar el sistema (anexo A) y transcriben la configuración recomendada (anexo B). Se lee por sí solo, sin el repositorio.
 
 ## 1. Problema y contrato del sistema
 
@@ -149,7 +149,7 @@ El protocolo completo se repitió en Chroma 1.5.9 con los mismos vectores (desde
 
 ![Latencia de la búsqueda por configuración y motor](../docs/img/comparativa_latencia.png)
 
-Con los mismos vectores, la calidad no depende del motor: las diferencias de calidad vienen del modelo y de la representación (sección 9). Chroma es unas 7 veces más lento y su imagen, casi 3 veces mayor. Detalle en [Chroma como segundo motor](../docs/08-chroma.md).
+Con los mismos vectores, la calidad no depende del motor: las diferencias de calidad vienen del modelo y de la representación (sección 9). Chroma es unas 7 veces más lento y su imagen, casi 3 veces mayor.
 
 ## 11. Búsqueda híbrida: BM25 + vectores
 
@@ -166,7 +166,7 @@ El BM25 y el denso fallan en consultas distintas. En «estantes sin taladro habi
 
 La fusión mejora a los dos sistemas en las 4 combinaciones, en nDCG y en Recall, y con cualquier `k` del barrido (10, 30, 60 y 100). La mayor ganancia es la del modelo local con `titulo`: con la fusión supera al denso de OpenAI. El coste extra es el del BM25 en Python, de unos 20 a 50 ms por consulta; la fusión no cuesta nada medible.
 
-Al evaluarla apareció un hallazgo de método: las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5. Detalle en [Búsqueda híbrida](../docs/09-busqueda-hibrida.md).
+Al evaluarla apareció un hallazgo de método: las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5.
 
 ## 12. Decisión recomendada para Aurum Market
 
@@ -174,7 +174,9 @@ Al evaluarla apareció un hallazgo de método: las colecciones guardaban el esta
 
 **Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable; asumiendo que su calidad apenas supera a BM25. Antes de adoptarla convendría probar un modelo local mayor de la misma familia.
 
-**Siguiente paso: la búsqueda híbrida** (sección 11). Mejora en todas las configuraciones, pero hoy su BM25 se calcula en Python sobre el CSV, así que no aplica los filtros de marca y de productos activos ni ve los eventos. Para adoptarla, el índice léxico tendría que vivir en el motor, por ejemplo con vectores dispersos y la fusión RRF de la Query API de Qdrant, y habría que confirmar la mejora con más consultas juzgadas.
+**Por qué no la búsqueda híbrida, aunque mide mejor** (sección 11). Su BM25 se calcula en Python sobre el CSV del catálogo inicial: no ve los eventos, así que podría devolver productos dados de baja; no aplica los filtros de marca y de productos activos; y la aplicación no la usa al buscar ni al generar los resultados. No cumple el contrato del sistema. Para adoptarla, los dos rankings tienen que ver el mismo estado del catálogo y aplicar los mismos filtros (por ejemplo, con el índice léxico dentro del motor), y conviene confirmar la mejora con más consultas juzgadas. Esa adaptación está prevista en la entrega 8 del repositorio, que pasará a recomendarla.
+
+El `config.toml` de esta configuración, que es el que trae el repositorio, está transcrito en el anexo B, y cómo ejecutarla, en el anexo A.
 
 ## 13. Qué cambiaría al crecer el catálogo
 
@@ -191,6 +193,104 @@ Al evaluarla apareció un hallazgo de método: las colecciones guardaban el esta
 - La regla léxica de duplicados mejora un único caso de desarrollo.
 - Todo se ejecutó en un único equipo; los tiempos describen esta ejecución.
 
-## Reproducibilidad
+<div style="page-break-before: always"></div>
 
-El README describe la instalación (Python 3.13 con uv, Qdrant y Chroma con `docker compose`), las variables (`.env` a partir de `.env_template`), las órdenes en orden, los tiempos aproximados y los fallos previsibles. Las pruebas automáticas (45, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza en los dos motores, las variables de configuración y la fusión RRF; se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado. El repositorio no contiene claves, datos del docente ni volúmenes de los motores.
+## Anexo A. Cómo ejecutar el sistema
+
+La forma más práctica es la imagen publicada de la aplicación, que lleva el código y sus dependencias (con `torch` para CPU). Solo hace falta Docker y una clave de OpenAI.
+
+```bash
+git clone https://github.com/serpegon11710-byte/pontia-bbdd-vectorial.git
+cd pontia-bbdd-vectorial
+# copiar la carpeta de datos de la actividad en datos/
+cp .env_template .env                 # y escribir OPENAI_API_KEY
+
+docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu
+docker tag ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu aurum:cpu
+docker compose up -d                  # Qdrant y Chroma
+
+docker compose run --rm app ingestar      # catálogo inicial
+docker compose run --rm app evaluar       # métricas de desarrollo
+docker compose run --rm app eventos       # cambios del catálogo
+docker compose run --rm app duplicados    # altas de evaluación
+docker compose run --rm app resultados    # ranking de evaluación y consultas filtradas
+
+docker compose run --rm app limpiar --confirmar   # solo las colecciones de la actividad
+docker compose down
+```
+
+- **Datos.** La carpeta `datos/` no se versiona (el repositorio es público): contiene `catalogo_productos.csv.gz`, `catalogo_muestra.csv`, las consultas, las relevancias, los eventos, las altas y `manifest.json`.
+- **Orden.** `evaluar` mide sobre el catálogo inicial y los eventos se aplican después (sección 4). Para repetir desde el principio, la primera orden es `ingestar --recrear`.
+- **Configuración.** El contenedor usa el `config.toml` del repositorio, que es el de la configuración recomendada (sección 12 y anexo B). Sin clave de OpenAI, `-e AURUM_PROVEEDOR=local` en cada orden usa el modelo local.
+- **Coste y tiempo.** La primera ingesta con OpenAI tarda unos 8 minutos y es la única que paga llamadas a la API: los embeddings quedan en una caché local y las ejecuciones siguientes los reutilizan.
+- **Qué produce.** En `resultados/`: `resultados_busqueda.csv` (top-10 de cada consulta de evaluación), `resultados_duplicados.csv` (decisión, producto y score de cada alta de evaluación), `consultas_filtradas.json` y `metricas_desarrollo.json`.
+
+La aplicación también puede construirse a partir del `Dockerfile` o ejecutarse en el equipo con Python 3.13 y uv. Las pruebas automáticas (71, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza en los dos motores, las variables de configuración, la fusión RRF y la coherencia de la documentación (enlaces y transcripción de `config.toml`); se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado. El repositorio no contiene claves, datos del docente ni volúmenes de los motores.
+
+<div style="page-break-before: always"></div>
+
+## Anexo B. `config.toml` de la configuración recomendada
+
+Es el fichero que trae el repositorio y con el que se generaron los resultados.
+
+```toml
+# Configuración de la ejecución. Qué es cada parámetro: docs/instalacion/README.md#parámetros-de-configuración
+# Por qué estos valores (configuración recomendada): docs/conclusiones.md
+
+[datos]
+directorio = "datos"
+catalogo_completo = "catalogo_productos.csv.gz"
+catalogo_muestra = "catalogo_muestra.csv"
+
+[embeddings]
+proveedor = "openai"
+modelo_openai = "text-embedding-3-small"
+modelo_local = "intfloat/multilingual-e5-small"
+lote = 128
+cache = "cache/embeddings/embeddings.sqlite"
+
+[representacion]
+comparadas = ["titulo", "completo"]
+final = "completo"
+
+[motor]
+por_defecto = "qdrant"
+
+[qdrant]
+url = "http://localhost:6333"
+prefijo_coleccion = "aurum"
+distancia = "Cosine"
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+indexing_threshold_kb = 100
+lote_ingesta = 256
+espera_indexacion_s = 300
+
+[chroma]
+url = "http://localhost:8000"
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+lote_ingesta = 256
+espera_indexacion_s = 300
+
+[busqueda]
+top_k = 10
+
+[hibrido]
+k_rrf = 60
+barrido_k = [10, 30, 60, 100]
+candidatos = 50
+
+[duplicados]
+regla = "score_lexico"
+delta_lexico = 0.03
+```
+
+- **Lo que decide la configuración:** `[embeddings] proveedor` (OpenAI), `[representacion] final` (`completo`), `[motor] por_defecto` (Qdrant), los parámetros de HNSW y `[duplicados] regla` (`score_lexico`).
+- **`[representacion] comparadas`** son las representaciones que se ingieren y evalúan para la comparación; los ficheros de resultados se generan con la `final`.
+- **El umbral de duplicados no está en el fichero:** se calibra con las altas de desarrollo en cada ejecución (0,7352 con los datos de la actividad).
+- **`indexing_threshold_kb`** es el tamaño a partir del cual Qdrant construye el HNSW, y se aplica a cada segmento (sección 3).
+- **`[chroma]`** repite los parámetros de HNSW de Qdrant para que la comparación sea del motor, y **`[hibrido]`** solo lo usa la evaluación de la búsqueda híbrida (sección 11).
+- **Variables de entorno:** `OPENAI_API_KEY` (en `.env`, a partir de `.env_template`); `AURUM_PROVEEDOR` y `AURUM_MOTOR` cambian el proveedor y el motor sin editar el fichero, y las opciones `--proveedor` y `--motor` de cada orden prevalecen sobre ambos.

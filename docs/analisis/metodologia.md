@@ -1,6 +1,6 @@
-# Diseño experimental
+# Metodología
 
-Protocolo común que se aplica, sin cambios, a cada modelo de embeddings. Los documentos de [OpenAI](03-pruebas-openai.md) y del [modelo local](04-pruebas-modelo-local.md) registran los resultados de aplicarlo; las reglas están aquí, para que la comparación entre modelos se haga siempre con los mismos criterios.
+Protocolo común que se aplica, sin cambios, a cada configuración: motor, modelo de embeddings y representación textual. Las reglas están aquí, para que todas las comparaciones se hagan con los mismos criterios; los resultados, en [Análisis y resultados](README.md).
 
 ## 1. Configuraciones comparadas
 
@@ -15,7 +15,9 @@ Ambas se comparan con el **baseline léxico BM25** sobre el mismo texto, para se
 
 Parámetros fijos en todas las configuraciones: métrica coseno con vectores de norma 1, HNSW con `m=16`, `ef_construct=128` y `hnsw_ef=128`, y `top_k=10`.
 
-**Motor (entrega 5).** El mismo protocolo se repite en una segunda base de datos vectorial, Chroma, con los mismos vectores (de la caché) y los mismos parámetros de HNSW. Con 2 motores, 2 proveedores y 2 representaciones resultan 8 configuraciones; el detalle está en [Chroma como segundo motor](08-chroma.md). Donde este documento dice «Qdrant», en Chroma se aplica lo equivalente: el criterio de la prueba 1 es el recuento (Chroma no expone un estado de indexación) y el oráculo de la prueba 4 es una búsqueda exacta en Python (Chroma no tiene `exact=True`). La latencia de los dos motores se compara además en una medición conjunta, en la misma sesión (`scripts/medir_latencia.py`).
+**Motor.** El mismo protocolo se repite en una segunda base de datos vectorial, Chroma, con los mismos vectores (de la caché) y los mismos parámetros de HNSW. Con 2 motores, 2 proveedores y 2 representaciones resultan 8 configuraciones ([Por motor](por-motor.md)).
+
+**Búsqueda híbrida.** Sobre las mismas 8 configuraciones, la orden `hibrido` compara BM25, denso y su fusión RRF en una misma ejecución ([Por parámetro](por-parametro.md#búsqueda-híbrida)). Donde este documento dice «Qdrant», en Chroma se aplica lo equivalente: el criterio de la prueba 1 es el recuento (Chroma no expone un estado de indexación) y el oráculo de la prueba 4 es una búsqueda exacta en Python (Chroma no tiene `exact=True`). La latencia de los dos motores se compara además en una medición conjunta, en la misma sesión (`scripts/medir_latencia.py`).
 
 ## 2. Pruebas
 
@@ -41,7 +43,7 @@ Cada prueba se ejecuta con una orden de `python -m aurum`; los resultados detall
 ## 4. Detección de duplicados
 
 - **Candidato:** el producto más próximo que devuelve Qdrant (top-1) para el texto de la nueva ficha, con la misma representación que la colección.
-- **Regla:** duplicado si el score coseno del top-1 supera un umbral. Se comparan dos variantes para elegir *qué* producto se señala: `score` (siempre el top-1) y `score_lexico` (entre los candidatos que superan el umbral y están a menos de `delta_lexico` del primero, el de título más parecido por Jaccard de palabras). Las dos se calibran con desarrollo; la elegida se fija en `config.toml` y su justificación se documenta con los resultados de cada modelo.
+- **Regla:** duplicado si el score coseno del top-1 supera un umbral. Se comparan dos variantes para elegir *qué* producto se señala: `score` (siempre el top-1) y `score_lexico` (entre los candidatos que superan el umbral y están a menos de `delta_lexico` del primero, el de título más parecido por Jaccard de palabras). Las dos se calibran con desarrollo; la elegida se fija en `config.toml` y su justificación está en [Por parámetro](por-parametro.md#regla-de-duplicados).
 - **Calibración:** el umbral se elige con `altas_desarrollo.csv` entre los puntos medios de los scores observados, maximizando F1; a igualdad, el más alto, para no bloquear altas legítimas. El conjunto de evaluación no se inspecciona.
 - **Acierto:** una predicción positiva solo cuenta como verdadero positivo si el candidato es el `reference_product_id` correcto.
 

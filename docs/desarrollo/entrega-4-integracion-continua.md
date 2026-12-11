@@ -2,7 +2,7 @@
 
 Las pruebas automáticas de `tests/` se ejecutan en GitHub Actions en cada push a `main`, en cada pull request y a mano desde la pestaña *Actions* del repositorio. El estado de la última ejecución se ve en la insignia del README y en la pestaña *Actions*.
 
-Workflow: [`.github/workflows/pruebas.yml`](../.github/workflows/pruebas.yml).
+Workflow: [`.github/workflows/pruebas.yml`](../../.github/workflows/pruebas.yml).
 
 ## Qué hace
 
@@ -45,7 +45,7 @@ pytest informa de los fallos de un fixture como *errores* (no como pruebas falli
 
 ## Ampliación con Chroma (entrega 5)
 
-Con Chroma como segundo motor ([Chroma como segundo motor](08-chroma.md)), el workflow cambia así:
+Con Chroma como segundo motor ([Chroma como segundo motor](entrega-5-chroma.md)), el workflow cambia así:
 
 - Levanta también **Chroma** como contenedor de servicio (`chromadb/chroma:1.5.9`, la versión de `docker-compose.yml`) y espera a que responda en `/api/v2/heartbeat`, igual que con Qdrant.
 - Ejecuta las pruebas **dos veces**, una con `AURUM_MOTOR=qdrant` y otra con `AURUM_MOTOR=chroma` (matriz `motor`). Los dos motores están levantados en ambas ejecuciones, así que las pruebas de los dos se ejecutan siempre.
