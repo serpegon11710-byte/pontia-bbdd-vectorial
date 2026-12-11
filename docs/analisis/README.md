@@ -105,6 +105,10 @@ python scripts/medir_latencia.py                                      # latencia
 python scripts/analizar_errores.py --proveedor openai --representacion completo   # nDCG por consulta y top-10 con etiquetas
 uv run --with matplotlib python scripts/graficas_comparativa.py       # docs/img/comparativa_ndcg.png y comparativa_latencia.png
 uv run --with matplotlib python scripts/grafica_hibrida.py            # docs/img/comparativa_hibrida.png y latencia_hibrida.png
+
+# Tiempos de ingesta repetidos (unos 75 min: reingesta desde cero 5 veces cada configuración):
+python scripts/medir_tiempos.py --repeticiones 5                      # resultados/experimentos/tiempos_ingesta.json
+uv run --with matplotlib python scripts/grafica_tiempos.py            # docs/img/tiempos_ingesta.png
 ```
 
 Con la caché de embeddings llena, nada de esto llama a la API ni recalcula vectores.
@@ -135,7 +139,8 @@ Formato de los JSON de `experimentos/`. Ojo: `por_consulta` es un **diccionario*
 
 | Fichero | Claves principales |
 |---|---|
-| `ingesta__<coleccion>.json` | `coleccion`, `proveedor`, `modelo`, `dimension`, `representacion`, `productos`, `textos_calculados_en_esta_ejecucion`, `llamadas_api`, `segundos_embeddings`, `segundos_ingesta`, `estado_final`, `entorno` |
+| `ingesta__<coleccion>.json` | `coleccion`, `proveedor`, `modelo`, `dimension`, `representacion`, `productos`, `textos_calculados_en_esta_ejecucion`, `llamadas_api`, `segundos_embeddings`, `segundos_crear_coleccion`, `segundos_ingesta`, `segundos_indexacion`, `estado_final`, `entorno`. Es una sola ejecución: la última. Los de la muestra (`__muestra`) son de la entrega 1 y no tienen `segundos_crear_coleccion` ni `segundos_indexacion` |
+| `tiempos_ingesta.json` | Mediciones repetidas de la ingesta (`scripts/medir_tiempos.py`): `repeticiones`, `orden`, `cache_completa`, `entorno` por motor; `configuraciones` (lista por motor, proveedor y representación: cada medida con `n`, `media`, `minimo`, `maximo`, `desviacion` y lo mismo separado en `primera` y `segunda` posición de su ejecución); `procesos` (`segundos_proceso` y `segundos_resto` por motor y proveedor); `mediciones` (cada repetición) |
 | `evaluacion__<coleccion>.json` | `media` (`ndcg_at_10`, `recall_at_10`, `mrr_at_10`, `juzgados_en_top10`); `por_consulta`: `{query_id: {consulta, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10, recuperados}}`, con `recuperados` = lista ordenada de `product_id`; `fidelidad_ann`; `latencia`; `configuracion`; `entorno` |
 | `evaluacion__bm25__<representacion>.json` | `media`, `por_consulta` (mismo formato) y `configuracion` |
 | `hibrido__<coleccion>.json` | `configuracion` (con `k_rrf`, `candidatos_por_ranking` y `bm25_evaluados`); `media`: `{bm25, denso, hibrido}`, más `bm25_motor` e `hibrido_motor` en Qdrant; `barrido_k_rrf` y, en Qdrant, `barrido_k_rrf_motor`; `frente_al_denso`; `por_consulta`: `{query_id: {consulta, ndcg_<sistema>, solape_denso_bm25_top10}}`; `latencia_ms`: `{hibrido, hibrido_motor: {p50, p95, mediciones}, construccion_indice_bm25_aplicacion_s}`; `entorno` |

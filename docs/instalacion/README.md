@@ -220,12 +220,14 @@ python -m pytest tests        # en el equipo (opción 3), con el motor seleccion
 
 ## Tiempos de referencia
 
-Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo. Son tiempos orientativos, de una sola ejecución:
+Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo. Las pruebas no se hicieron en un sistema dedicado: las cifras son aproximadas y pueden variar por cargas ajenas.
+
+`ingestar` con la caché llena se midió 5 veces por configuración (media y, entre paréntesis, mínimo y máximo; detalle en la [bitácora de la entrega 9](../desarrollo/entrega-9-mediciones-de-tiempo.md)). El resto de pasos son de una sola ejecución:
 
 | Paso | Qdrant | Chroma |
 |---|---|---|
-| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez (embeddings); ~3 min con la caché | ~2,5 min con la caché |
-| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); ~3 min con la caché | ~2,5 min con la caché |
+| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez (embeddings); con la caché, 3,1 min (2,4–4,4) | Con la caché, 3,3 min (2,5–3,9) |
+| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); con la caché, 3,0 min (2,1–5,2) | Con la caché, 3,9 min (3,4–4,6) |
 | `evaluar` | 1,5 min | 6–8 min |
 | `hibrido` | 1–1,5 min | 2–3 min |
 | `eventos`, `duplicados`, `resultados` | De segundos a 2 min cada una | De 15 s a 2 min cada una |

@@ -86,12 +86,16 @@ def ingestar(args) -> int:
         t0 = time.perf_counter()
         vectores = emb.codificar(textos, "documento")
         t_emb = time.perf_counter() - t0
+        t0 = time.perf_counter()
         motor.crear_coleccion(nombre, emb.dimension, recrear=args.recrear)
+        t_col = time.perf_counter() - t0
         t0 = time.perf_counter()
         # El texto codificado se guarda también en el motor: lo puntúa el BM25 de la búsqueda híbrida.
         motor.ingestar(nombre, productos, vectores, textos)
         t_ing = time.perf_counter() - t0
+        t0 = time.perf_counter()
         estado = motor.esperar_indexacion(nombre, esperados=len(productos))
+        t_idx = time.perf_counter() - t0
         _guardar_json(
             EXPERIMENTOS / f"ingesta__{_etiqueta(motor.nombre, nombre)}.json",
             {
@@ -105,7 +109,9 @@ def ingestar(args) -> int:
                 "textos_calculados_en_esta_ejecucion": emb.textos_calculados,
                 "llamadas_api": emb.llamadas_api,
                 "segundos_embeddings": round(t_emb, 1),
+                "segundos_crear_coleccion": round(t_col, 1),
                 "segundos_ingesta": round(t_ing, 1),
+                "segundos_indexacion": round(t_idx, 1),
                 "estado_final": estado,
                 "entorno": _entorno(motor),
             },
