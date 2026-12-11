@@ -8,8 +8,10 @@
   "productos": 15000,
   "textos_calculados_en_esta_ejecucion": 0,
   "llamadas_api": 0,
-  "segundos_embeddings": 2.5,
-  "segundos_ingesta": 18.8,
+  "segundos_embeddings": 2.3,
+  "segundos_crear_coleccion": 2.3,
+  "segundos_ingesta": 18.3,
+  "segundos_indexacion": 12.3,
   "estado_final": {
     "coleccion": "aurum__local__completo",
     "estado": "green",
@@ -19,7 +21,7 @@
     "segmentos": 4
   },
   "entorno": {
-    "fecha": "2026-12-11T14:02:45",
+    "fecha": "2026-12-11T16:29:28",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",

@@ -17,3 +17,4 @@ scripts/generar_informe.py
 # Dibuja las gráficas con matplotlib, que no está en la imagen: se ejecuta con uv run --with.
 scripts/graficas_comparativa.py
 scripts/grafica_hibrida.py
+scripts/grafica_tiempos.py
