@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from aurum import config, datos, embeddings, lexico, metricas, motores
+from aurum.hibrido import rrf
 
 log = logging.getLogger("aurum")
 
@@ -263,6 +264,111 @@ def evaluar(args) -> int:
         _guardar_json(destino / "metricas_desarrollo.json", {**m, "comparativa": comparativa_global})
         if _es_oficial(motor.nombre, args.proveedor, rep, args.muestra):
             _publicar(destino, ["metricas_desarrollo.json"])
+    print("\n" + tabla.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
+    return 0
+
+
+# --------------------------------------------------------------------------- búsqueda híbrida
+
+
+def hibrido(args) -> int:
+    """Entrega 6: BM25, denso e híbrido (RRF) con las mismas consultas, candidatos y métricas.
+
+    Los tres sistemas salen de la misma ejecución: el denso y el BM25 son los rankings que se
+    fusionan (sus 10 primeros), de modo que la comparación no depende de otra ejecución.
+    """
+    motor = motores.crear(args.motor)
+    productos = datos.leer_catalogo(args.muestra)
+    consultas = datos.leer_csv("consultas_desarrollo.csv")
+    rels = _relevancias()
+    cfg = config.cargar()
+    top_k, h = cfg["busqueda"]["top_k"], cfg["hibrido"]
+    emb = embeddings.crear(args.proveedor)
+    filas = []
+
+    for rep in args.representaciones:
+        textos = [datos.texto_producto(f, rep) for f in productos.to_dict("records")]
+        bm25 = lexico.BM25(productos.product_id.tolist(), textos)
+        nombre = config.nombre_coleccion(args.proveedor, rep, args.muestra)
+        vec = emb.codificar(list(consultas.query_text), "consulta")
+
+        lex, den = {}, {}
+        for c, v in zip(consultas.to_dict("records"), vec):
+            lex[c["query_id"]] = [p for p, _ in bm25.buscar(c["query_text"], h["candidatos"])]
+            den[c["query_id"]] = [r.product_id for r in motor.buscar_vector(nombre, v, h["candidatos"])]
+        # El denso va primero: en un empate de RRF decide su orden.
+        fusion = {kk: {q: [p for p, _ in rrf([den[q], lex[q]], kk, top_k)] for q in den} for kk in h["barrido_k"]}
+        if h["k_rrf"] not in fusion:
+            fusion[h["k_rrf"]] = {q: [p for p, _ in rrf([den[q], lex[q]], h["k_rrf"], top_k)] for q in den}
+
+        res = {
+            "bm25": _medir({q: v[:top_k] for q, v in lex.items()}, consultas, rels),
+            "denso": _medir({q: v[:top_k] for q, v in den.items()}, consultas, rels),
+            "hibrido": _medir(fusion[h["k_rrf"]], consultas, rels),
+        }
+        barrido = [{"k_rrf": kk, **_medir(f, consultas, rels)["media"]} for kk, f in sorted(fusion.items())]
+
+        # Consulta a consulta: dónde la fusión gana o pierde frente al denso.
+        por_consulta = {}
+        for q in den:
+            nd = {s: res[s]["por_consulta"][q]["ndcg_at_10"] for s in res}
+            por_consulta[q] = {
+                "consulta": res["denso"]["por_consulta"][q]["consulta"],
+                **{f"ndcg_{s}": v for s, v in nd.items()},
+                "solape_denso_bm25_top10": len(set(den[q][:top_k]) & set(lex[q][:top_k])),
+            }
+        dif = [p["ndcg_hibrido"] - p["ndcg_denso"] for p in por_consulta.values()]
+
+        # Latencia de la consulta híbrida completa (vector ya calculado): BM25 + motor + RRF.
+        tiempos = {"bm25": [], "motor": [], "rrf": []}
+        for _ in range(5):
+            for c, v in zip(consultas.to_dict("records"), vec):
+                t0 = time.perf_counter()
+                l = [p for p, _ in bm25.buscar(c["query_text"], h["candidatos"])]
+                t1 = time.perf_counter()
+                d = [r.product_id for r in motor.buscar_vector(nombre, v, h["candidatos"])]
+                t2 = time.perf_counter()
+                rrf([d, l], h["k_rrf"], top_k)
+                t3 = time.perf_counter()
+                tiempos["bm25"].append((t1 - t0) * 1000)
+                tiempos["motor"].append((t2 - t1) * 1000)
+                tiempos["rrf"].append((t3 - t2) * 1000)
+
+        salida = {
+            "configuracion": {
+                "motor": motor.nombre,
+                "proveedor": args.proveedor,
+                "modelo": emb.modelo,
+                "representacion": rep,
+                "coleccion": nombre,
+                "k_rrf": h["k_rrf"],
+                "candidatos_por_ranking": h["candidatos"],
+                "orden_en_empate": "denso, después BM25",
+            },
+            "media": {s: r["media"] for s, r in res.items()},
+            "barrido_k_rrf": barrido,
+            "frente_al_denso": {
+                "consultas_que_mejoran": sum(d > 1e-9 for d in dif),
+                "consultas_que_empeoran": sum(d < -1e-9 for d in dif),
+                "consultas_iguales": sum(abs(d) <= 1e-9 for d in dif),
+            },
+            "por_consulta": por_consulta,
+            "latencia_ms": {
+                **{f"{s}_p50": metricas.percentil(t, 50) for s, t in tiempos.items()},
+                "total_p50": metricas.percentil([a + b + c for a, b, c in zip(*tiempos.values())], 50),
+                "total_p95": metricas.percentil([a + b + c for a, b, c in zip(*tiempos.values())], 95),
+                "mediciones": len(tiempos["rrf"]),
+                "que_mide": "BM25 en Python sobre el catálogo + búsqueda del vector en el motor + fusión; el vector de la consulta ya está calculado",
+            },
+            "entorno": _entorno(motor),
+        }
+        _guardar_json(EXPERIMENTOS / f"hibrido__{_etiqueta(motor.nombre, nombre)}.json", salida)
+        for s in ["bm25", "denso", "hibrido"]:
+            filas.append({"motor": motor.nombre, "proveedor": args.proveedor, "representacion": rep, "sistema": s, **res[s]["media"]})
+
+    sufijo = "__muestra" if args.muestra else ""
+    _guardar_json(EXPERIMENTOS / f"comparativa_hibrida__{_prefijo_motor(motor.nombre)}{args.proveedor}{sufijo}.json", filas)
+    tabla = pd.DataFrame(filas)[["representacion", "sistema", "ndcg_at_10", "recall_at_10", "mrr_at_10"]]
     print("\n" + tabla.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
     return 0
 

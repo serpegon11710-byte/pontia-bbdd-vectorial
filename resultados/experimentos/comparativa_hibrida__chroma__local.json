@@ -1,0 +1,62 @@
+[
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "titulo",
+    "sistema": "bm25",
+    "ndcg_at_10": 0.529946438075087,
+    "recall_at_10": 0.19613636811217455,
+    "mrr_at_10": 0.828125,
+    "juzgados_en_top10": 0.525
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "titulo",
+    "sistema": "denso",
+    "ndcg_at_10": 0.5395278962492243,
+    "recall_at_10": 0.19867757690338333,
+    "mrr_at_10": 0.6458333333333333,
+    "juzgados_en_top10": 0.5875
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "titulo",
+    "sistema": "hibrido",
+    "ndcg_at_10": 0.6446591269803488,
+    "recall_at_10": 0.2514201524282169,
+    "mrr_at_10": 0.8928571428571428,
+    "juzgados_en_top10": 0.6499999999999999
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "sistema": "bm25",
+    "ndcg_at_10": 0.5516511553222051,
+    "recall_at_10": 0.18726416952223401,
+    "mrr_at_10": 0.75,
+    "juzgados_en_top10": 0.6125
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "sistema": "denso",
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "juzgados_en_top10": 0.5375000000000001
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "sistema": "hibrido",
+    "ndcg_at_10": 0.5885387355302086,
+    "recall_at_10": 0.23167808893615344,
+    "mrr_at_10": 0.78125,
+    "juzgados_en_top10": 0.6000000000000001
+  }
+]

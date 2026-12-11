@@ -1,0 +1,143 @@
+{
+  "configuracion": {
+    "motor": "qdrant",
+    "proveedor": "openai",
+    "modelo": "text-embedding-3-small",
+    "representacion": "titulo",
+    "coleccion": "aurum__openai__titulo",
+    "k_rrf": 60,
+    "candidatos_por_ranking": 50,
+    "orden_en_empate": "denso, después BM25"
+  },
+  "media": {
+    "bm25": {
+      "ndcg_at_10": 0.529946438075087,
+      "recall_at_10": 0.19613636811217455,
+      "mrr_at_10": 0.828125,
+      "juzgados_en_top10": 0.525
+    },
+    "denso": {
+      "ndcg_at_10": 0.5797224778226375,
+      "recall_at_10": 0.19927576903383354,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.575
+    },
+    "hibrido": {
+      "ndcg_at_10": 0.6191890818535204,
+      "recall_at_10": 0.23789756390562838,
+      "mrr_at_10": 0.8888888888888888,
+      "juzgados_en_top10": 0.6125
+    }
+  },
+  "barrido_k_rrf": [
+    {
+      "k_rrf": 10,
+      "ndcg_at_10": 0.6553436699190712,
+      "recall_at_10": 0.2478792488873134,
+      "mrr_at_10": 0.8875,
+      "juzgados_en_top10": 0.65
+    },
+    {
+      "k_rrf": 30,
+      "ndcg_at_10": 0.6336613609743821,
+      "recall_at_10": 0.24110269211075658,
+      "mrr_at_10": 0.8875,
+      "juzgados_en_top10": 0.625
+    },
+    {
+      "k_rrf": 60,
+      "ndcg_at_10": 0.6191890818535204,
+      "recall_at_10": 0.23789756390562838,
+      "mrr_at_10": 0.8888888888888888,
+      "juzgados_en_top10": 0.6125
+    },
+    {
+      "k_rrf": 100,
+      "ndcg_at_10": 0.6228964833869206,
+      "recall_at_10": 0.24192982197014454,
+      "mrr_at_10": 0.890625,
+      "juzgados_en_top10": 0.625
+    }
+  ],
+  "frente_al_denso": {
+    "consultas_que_mejoran": 5,
+    "consultas_que_empeoran": 3,
+    "consultas_iguales": 0
+  },
+  "por_consulta": {
+    "13357": {
+      "consulta": "base tapizada 160x200 sin patas",
+      "ndcg_bm25": 0.6905193023380746,
+      "ndcg_denso": 0.640086269561733,
+      "ndcg_hibrido": 0.7141818508021706,
+      "solape_denso_bm25_top10": 3
+    },
+    "18868": {
+      "consulta": "botines marrones mujer tacon medio",
+      "ndcg_bm25": 0.3106700532294767,
+      "ndcg_denso": 0.40279853686483136,
+      "ndcg_hibrido": 0.3425176837798624,
+      "solape_denso_bm25_top10": 4
+    },
+    "28703": {
+      "consulta": "convertibles 2 en 1 portátil tactil",
+      "ndcg_bm25": 0.6332196796270029,
+      "ndcg_denso": 0.6177639991612475,
+      "ndcg_hibrido": 0.7125523635307982,
+      "solape_denso_bm25_top10": 2
+    },
+    "31224": {
+      "consulta": "cámaras bridge baratas",
+      "ndcg_bm25": 0.15726617308658694,
+      "ndcg_denso": 0.4614559662972304,
+      "ndcg_hibrido": 0.4381763554912495,
+      "solape_denso_bm25_top10": 2
+    },
+    "33633": {
+      "consulta": "disfraz halloween talla grande hombre",
+      "ndcg_bm25": 0.18377649379992855,
+      "ndcg_denso": 0.0,
+      "ndcg_hibrido": 0.13623014650761897,
+      "solape_denso_bm25_top10": 1
+    },
+    "38249": {
+      "consulta": "estantes sin taladro habitacion",
+      "ndcg_bm25": 0.5677211578528084,
+      "ndcg_denso": 0.766579266635294,
+      "ndcg_hibrido": 0.8389574121760601,
+      "solape_denso_bm25_top10": 2
+    },
+    "43240": {
+      "consulta": "funda ipad air 4 sin tapa",
+      "ndcg_bm25": 0.696398644666818,
+      "ndcg_denso": 0.8436666355597751,
+      "ndcg_hibrido": 0.7708968425404034,
+      "solape_denso_bm25_top10": 2
+    },
+    "61533": {
+      "consulta": "lentejas sin gluten",
+      "ndcg_bm25": 1.0,
+      "ndcg_denso": 0.9054291485009893,
+      "ndcg_hibrido": 1.0,
+      "solape_denso_bm25_top10": 7
+    }
+  },
+  "latencia_ms": {
+    "bm25_p50": 37.02599999996892,
+    "motor_p50": 45.91210000035062,
+    "rrf_p50": 0.30640000022685854,
+    "total_p50": 84.02865000061865,
+    "total_p95": 126.36894000052051,
+    "mediciones": 40,
+    "que_mide": "BM25 en Python sobre el catálogo + búsqueda del vector en el motor + fusión; el vector de la consulta ya está calculado"
+  },
+  "entorno": {
+    "fecha": "2026-12-11T01:01:03",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "qdrant",
+    "qdrant_client": null,
+    "qdrant_url": "http://localhost:6333"
+  }
+}

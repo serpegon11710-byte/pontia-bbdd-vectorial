@@ -140,12 +140,15 @@ Los umbrales no son trasladables: e5-small concentra los scores en valores altos
 El detalle de cada una está en los anexos.
 
 - **Chroma en lugar de Qdrant** (anexo B). Con los mismos vectores y parámetros, la calidad es idéntica; Chroma es unas 7 veces más lento y su imagen, casi 3 veces mayor.
+- **Búsqueda híbrida BM25 + vectores** (anexo C). La fusión de los dos rankings mejora a la densa y a BM25 en las cuatro configuraciones. Todavía no es la búsqueda del sistema.
 
 ## 11. Decisión recomendada para Aurum Market
 
 **Configuración final: OpenAI `text-embedding-3-small` con la representación `completo`, Qdrant con HNSW coseno (`m = 16`, `hnsw_ef = 128`) y la regla de duplicados `score_lexico` con umbral 0,7352.** Es la mejor en las tres métricas de ranking, la única que supera a BM25 de forma consistente y la que mejor resuelve los duplicados en desarrollo. El coste de la API es pequeño y la caché evita repetirlo. Es la configuración de `config.toml` que genera los ficheros oficiales de `resultados/`.
 
 **Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable; asumiendo que su calidad apenas supera a BM25. Antes de adoptarla convendría probar un modelo local mayor de la misma familia.
+
+**Siguiente paso: la búsqueda híbrida** (anexo C). Mejora en todas las configuraciones, pero hoy su BM25 se calcula en Python sobre el CSV, así que no aplica los filtros de marca y de productos activos ni ve los eventos. Para adoptarla, el índice léxico tendría que vivir en el motor, por ejemplo con vectores dispersos y la fusión RRF de la Query API de Qdrant, y habría que confirmar la mejora con más consultas juzgadas.
 
 ## 12. Qué cambiaría al crecer el catálogo
 
@@ -164,7 +167,7 @@ El detalle de cada una está en los anexos.
 
 ## Anexo A. Reproducibilidad
 
-El README describe la instalación (Python 3.13 con uv, Qdrant y Chroma con `docker compose`), las variables (`.env` a partir de `.env_template`), las órdenes en orden, los tiempos aproximados y los fallos previsibles. Las pruebas automáticas (40, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza en los dos motores, y las variables de configuración; se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado. El repositorio no contiene claves, datos del docente ni volúmenes de los motores.
+El README describe la instalación (Python 3.13 con uv, Qdrant y Chroma con `docker compose`), las variables (`.env` a partir de `.env_template`), las órdenes en orden, los tiempos aproximados y los fallos previsibles. Las pruebas automáticas (45, con `pytest`) cubren identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza en los dos motores, las variables de configuración y la fusión RRF; se ejecutan en GitHub Actions en cada push, una vez con cada motor seleccionado. El repositorio no contiene claves, datos del docente ni volúmenes de los motores.
 
 ## Anexo B. Comparación de motores: Qdrant y Chroma
 
@@ -181,3 +184,20 @@ El protocolo completo se repitió en Chroma 1.5.9 con los mismos vectores (desde
 ![Latencia de la búsqueda por configuración y motor](../docs/img/comparativa_latencia.png)
 
 Con los mismos vectores, la calidad no depende del motor: las diferencias de calidad vienen del modelo y de la representación (sección 9). Chroma es unas 7 veces más lento y su imagen, casi 3 veces mayor. Detalle en [Chroma como segundo motor](../docs/08-chroma.md).
+
+## Anexo C. Búsqueda híbrida: BM25 + vectores
+
+El BM25 y el denso fallan en consultas distintas. En «estantes sin taladro habitacion», con el modelo local y `completo`, no comparten ningún producto del top-10: el denso da nDCG 0,095 y el BM25 0,697. Se fusionaron los dos rankings con Reciprocal Rank Fusion (RRF): cada producto suma `1 / (60 + posición)` en cada ranking, con los 50 primeros de cada uno. RRF solo usa posiciones, así que no hace falta normalizar ni ponderar puntuaciones de escalas distintas, algo que con 8 consultas no se podría ajustar.
+
+| Configuración | BM25 | Denso | Híbrido |
+|---|---|---|---|
+| OpenAI · `titulo` | 0,530 | 0,580 | **0,619** |
+| OpenAI · `completo` | 0,552 | 0,625 | **0,662** |
+| local · `titulo` | 0,530 | 0,540 | **0,644** |
+| local · `completo` | 0,552 | 0,526 | **0,585** |
+
+![nDCG@10 de BM25, denso e híbrido por configuración](../docs/img/comparativa_hibrida.png)
+
+La fusión mejora a los dos sistemas en las 4 combinaciones, en nDCG y en Recall, y con cualquier `k` del barrido (10, 30, 60 y 100). La mayor ganancia es la del modelo local con `titulo`: con la fusión supera al denso de OpenAI. El coste extra es el del BM25 en Python, de unos 20 a 50 ms por consulta; la fusión no cuesta nada medible.
+
+Al evaluarla apareció un hallazgo de método: las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5. Detalle en [Búsqueda híbrida](../docs/09-busqueda-hibrida.md).

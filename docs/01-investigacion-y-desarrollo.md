@@ -58,12 +58,14 @@ Otros ficheros:
 | [`aurum/almacen.py`](../aurum/almacen.py) | Conexión con Qdrant, creación de colecciones (HNSW, índices de payload), ingesta por lotes con *upsert*, espera de indexación y limpieza (solo colecciones `aurum__*` y solo con confirmación) |
 | [`aurum/busqueda.py`](../aurum/busqueda.py) | Búsqueda por vector o por texto, con filtro de marca y de productos activos; búsqueda exacta para medir la fidelidad del ANN |
 | [`aurum/lexico.py`](../aurum/lexico.py) | Baseline BM25 propio (tokenizador sin acentos, `k1=1,5`, `b=0,75`) |
+| [`aurum/hibrido.py`](../aurum/hibrido.py) | Fusión RRF de rankings para la búsqueda híbrida BM25 + vectores (entrega 6, [Búsqueda híbrida](09-busqueda-hibrida.md)) |
 | [`aurum/metricas.py`](../aurum/metricas.py) | nDCG@10, Recall@10, MRR@10, fracción del top-10 con juicio y percentiles de latencia |
-| [`aurum/ordenes.py`](../aurum/ordenes.py) | Las órdenes de la línea de comandos: `ingestar`, `evaluar`, `buscar`, `eventos`, `duplicados`, `resultados` y `limpiar`; escriben `resultados/` |
+| [`aurum/ordenes.py`](../aurum/ordenes.py) | Las órdenes de la línea de comandos: `ingestar`, `evaluar`, `buscar`, `eventos`, `duplicados`, `resultados`, `limpiar` y, desde la entrega 6, `hibrido`; escriben `resultados/` |
 | [`aurum/__main__.py`](../aurum/__main__.py) | Punto de entrada `python -m aurum` y traducción de los errores previstos a mensajes y código de salida 2 |
 | [`scripts/explorar_datos.py`](../scripts/explorar_datos.py) | Exploración inicial de los datos (sección 1) |
 | [`scripts/analizar_errores.py`](../scripts/analizar_errores.py) | nDCG por consulta y top-10 con etiquetas ESCI, para atribuir errores (prueba 6 de [Pruebas con OpenAI](03-pruebas-openai.md)) |
-| [`tests/`](../tests/) | 20 pruebas automáticas (`pytest`): datos, embeddings y métricas, y Qdrant (idempotencia, lotes, filtros, mutaciones, formato, colección vacía y limpieza). Las de Qdrant usan una colección temporal propia. Desde la entrega 4, si Qdrant no está levantado terminan en error en vez de saltarse, y se ejecutan en GitHub Actions en cada push ([Integración continua](07-integracion-continua.md)); la entrega 5 añade las de Chroma y la regla del motor seleccionado |
+| [`tests/`](../tests/) | 20 pruebas automáticas (`pytest`): datos, embeddings y métricas, y Qdrant (idempotencia, lotes, filtros, mutaciones, formato, colección vacía y limpieza). Las de Qdrant usan una colección temporal propia. Desde la entrega 4, si Qdrant no está levantado terminan en error en vez de saltarse, y se ejecutan en GitHub Actions en cada push ([Integración continua](07-integracion-continua.md)); la entrega 5 añade las de Chroma y la regla del motor seleccionado, y la entrega 6 las de la fusión RRF (`tests/test_hibrido.py`) |
+| [`scripts/grafica_hibrida.py`](../scripts/grafica_hibrida.py) | Gráfica de nDCG@10 de BM25, denso e híbrido por configuración (entrega 6) |
 
 ## 4. Incidencias del entorno
 

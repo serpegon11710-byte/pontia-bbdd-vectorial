@@ -34,6 +34,9 @@ def _parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("evaluar", help="métricas de desarrollo, baseline BM25, fidelidad ANN y latencia")
     comunes(sp, varias_repr=True)
 
+    sp = sub.add_parser("hibrido", help="búsqueda híbrida BM25 + vectores (RRF) frente a cada uno por separado")
+    comunes(sp, varias_repr=True)
+
     sp = sub.add_parser("buscar", help="búsqueda interactiva de una consulta")
     comunes(sp)
     sp.add_argument("consulta")
