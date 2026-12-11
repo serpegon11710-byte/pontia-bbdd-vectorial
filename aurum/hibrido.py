@@ -4,9 +4,21 @@ RRF (Cormack, Clarke y Büttcher, 2009) suma, para cada producto, 1 / (k + posic
 ranking en el que aparece. Solo usa posiciones, no puntuaciones: no hace falta normalizar el
 score de BM25 (sin límite superior) con el coseno del vector (entre -1 y 1). La constante k
 atenúa el peso de las primeras posiciones; 60 es el valor del artículo original.
+
+Desde la entrega 8 hay dos formas de hacerla (`[hibrido] bm25` en config.toml):
+
+- "aplicacion": el BM25 y la fusión los calcula la aplicación (`IndiceLexico` y `rrf`) sobre el
+  estado actual de la colección, con los mismos filtros que la búsqueda densa. Sirve para Qdrant
+  y para Chroma, que en local no tiene índice disperso ni búsqueda híbrida.
+- "motor": Qdrant hace el BM25 (índice de texto de la payload) y la fusión en una sola consulta
+  (ver MotorQdrant.buscar_hibrido_motor). Solo Qdrant.
 """
 
 from __future__ import annotations
+
+from aurum import lexico
+
+BM25_MODOS = ("aplicacion", "motor")
 
 
 def rrf(rankings: list[list[str]], k: int = 60, top_k: int = 10) -> list[tuple[str, float]]:
@@ -30,3 +42,26 @@ def rrf(rankings: list[list[str]], k: int = 60, top_k: int = 10) -> list[tuple[s
             mejor[ident] = min(mejor.get(ident, (pos, r)), (pos, r))
     orden = sorted(puntos, key=lambda i: (-puntos[i], mejor[i]))
     return [(i, puntos[i]) for i in orden[:top_k]]
+
+
+class IndiceLexico:
+    """BM25 de la aplicación sobre los documentos que hay ahora en la colección.
+
+    Se construye con lo que devuelve `Motor.documentos()` (record_id, texto, marca, activo y el
+    resto de la payload), así que ve los eventos ya aplicados: las bajas no están y las altas sí.
+    El filtro de marca y el de productos activos se aplican antes de elegir los candidatos, como
+    el filtro dentro de la búsqueda del motor.
+    """
+
+    def __init__(self, documentos: list[dict]):
+        self.docs = {d["record_id"]: d for d in documentos}
+        ids = list(self.docs)
+        self.bm25 = lexico.BM25(ids, [self.docs[i].get("texto") or "" for i in ids])
+        self.sin_texto = sum(1 for d in documentos if not d.get("texto"))
+
+    def __len__(self) -> int:
+        return len(self.docs)
+
+    def buscar(self, consulta: str, n: int, marca: str | None = None) -> list[tuple[str, float]]:
+        permitidos = {i for i, d in self.docs.items() if d.get("active") is True and (marca is None or d.get("brand") == marca)}
+        return self.bm25.buscar(consulta, n, permitidos)

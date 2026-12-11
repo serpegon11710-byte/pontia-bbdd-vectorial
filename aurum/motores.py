@@ -7,6 +7,9 @@ vectores en las dos bases de datos, y las diferencias medidas son del motor.
 - Qdrant: delega en aurum/almacen.py y aurum/busqueda.py (el código de las entregas 1 a 3).
 - Chroma: servidor en Docker al que se accede por HTTP con `chromadb-client`, igual que a
   Qdrant, para que la latencia de los dos incluya la misma llamada de red local.
+
+Búsqueda híbrida (entrega 8, ver aurum/hibrido.py): `buscar_hibrido` con el BM25 en la
+aplicación funciona en los dos motores; con el BM25 en el motor, solo en Qdrant.
 """
 
 from __future__ import annotations
@@ -21,10 +24,16 @@ import pandas as pd
 
 from aurum import almacen, busqueda, config, datos
 from aurum.busqueda import ColeccionVacia, Resultado
+from aurum.hibrido import BM25_MODOS, IndiceLexico, rrf
 
 log = logging.getLogger(__name__)
 
 MOTORES = ("qdrant", "chroma")
+CAMPOS = ["product_id", "title", "brand", "color", "catalog_version"]
+
+
+class NoDisponibleEnMotor(RuntimeError):
+    """La operación no existe en este motor (por ejemplo, la búsqueda híbrida integrada en Chroma local)."""
 
 
 class Motor:
@@ -33,11 +42,12 @@ class Motor:
     nombre: str
 
     def crear_coleccion(self, coleccion: str, dimension: int, recrear: bool = False) -> None: ...
-    def ingestar(self, coleccion: str, productos: pd.DataFrame, vectores: np.ndarray) -> None: ...
+    def ingestar(self, coleccion: str, productos: pd.DataFrame, vectores: np.ndarray, textos: list[str] | None = None) -> None: ...
     def esperar_indexacion(self, coleccion: str, esperados: int) -> dict: ...
     def existe(self, coleccion: str) -> bool: ...
     def contar(self, coleccion: str) -> int: ...
     def leer(self, coleccion: str, ids: list[str]) -> dict[str, dict]: ...
+    def documentos(self, coleccion: str) -> list[dict]: ...
     def upsert(self, coleccion: str, record_id: str, vector: np.ndarray, payload: dict) -> None: ...
     def borrar(self, coleccion: str, record_id: str) -> None: ...
     def buscar_vector(self, coleccion: str, vector: np.ndarray, top_k: int, marca: str | None = None, exacto: bool = False) -> list[Resultado]: ...
@@ -48,12 +58,115 @@ class Motor:
     # Texto para los informes: qué mide la latencia y cómo se confirman las escrituras.
     que_mide_latencia: str = ""
     nota_escrituras: str = ""
+    # ¿Tiene el motor BM25 y fusión integrados (búsqueda híbrida con [hibrido] bm25 = "motor")?
+    bm25_integrado: bool = False
 
-    def buscar(self, coleccion: str, embedder, consulta: str, top_k: int | None = None, marca: str | None = None) -> list[Resultado]:
+    def variantes_busqueda(self) -> list[tuple[str, str, str | None]]:
+        """(etiqueta, modo, bm25) de las búsquedas que admite este motor."""
+        v = [("densa", "densa", None), ("hibrida-aplicacion", "hibrida", "aplicacion")]
+        if self.bm25_integrado:
+            v.append(("hibrida-motor", "hibrida", "motor"))
+        return v
+
+    # ------------------------------------------------------------------ búsqueda
+
+    def buscar(
+        self,
+        coleccion: str,
+        embedder,
+        consulta: str,
+        top_k: int | None = None,
+        marca: str | None = None,
+        modo: str | None = None,
+        bm25: str | None = None,
+    ) -> list[Resultado]:
+        """Búsqueda de una consulta en texto. Sin `modo` ni `bm25`, los de config.toml
+        ([busqueda] modo y [hibrido] bm25)."""
         if not consulta or not consulta.strip():
             raise ValueError("La consulta está vacía")
+        cfg = config.cargar()
+        top_k = top_k or cfg["busqueda"]["top_k"]
+        modo = modo or cfg["busqueda"]["modo"]
         vector = embedder.codificar([consulta.strip()], tipo="consulta")[0]
-        return self.buscar_vector(coleccion, vector, top_k or config.cargar()["busqueda"]["top_k"], marca=marca)
+        if modo == "densa":
+            return self.buscar_vector(coleccion, vector, top_k, marca=marca)
+        if modo == "hibrida":
+            return self.buscar_hibrido(coleccion, vector, consulta.strip(), top_k, marca=marca, bm25=bm25)
+        raise ValueError(f"[busqueda] modo desconocido: {modo!r} (opciones: densa, hibrida)")
+
+    # ------------------------------------------------------------------ híbrida
+
+    def _indices(self) -> dict[str, IndiceLexico]:
+        if not hasattr(self, "_indices_lexicos"):
+            self._indices_lexicos: dict[str, IndiceLexico] = {}
+        return self._indices_lexicos
+
+    def _invalidar(self, coleccion: str) -> None:
+        """Toda escritura de la aplicación invalida su índice BM25: se reconstruye en la siguiente búsqueda."""
+        self._indices().pop(coleccion, None)
+
+    def indice_lexico(self, coleccion: str) -> IndiceLexico:
+        """BM25 de la aplicación sobre el estado actual de la colección (se lee una vez y se guarda)."""
+        indices = self._indices()
+        if coleccion not in indices:
+            t0 = time.perf_counter()
+            indices[coleccion] = IndiceLexico(self.documentos(coleccion))
+            ind = indices[coleccion]
+            log.info("Índice BM25 de la aplicación para %s: %d documentos en %.1f s", coleccion, len(ind), time.perf_counter() - t0)
+            if ind.sin_texto:
+                log.warning("%d documentos de %s no tienen texto en la payload: vuelve a ejecutar la ingesta", ind.sin_texto, coleccion)
+        return indices[coleccion]
+
+    def buscar_hibrido(
+        self,
+        coleccion: str,
+        vector: np.ndarray,
+        consulta: str,
+        top_k: int,
+        marca: str | None = None,
+        bm25: str | None = None,
+        k_rrf: int | None = None,
+        candidatos: int | None = None,
+    ) -> list[Resultado]:
+        """Búsqueda híbrida. El score es la puntuación RRF (más alto = mejor), no un coseno."""
+        h = config.cargar()["hibrido"]
+        bm25 = bm25 or h["bm25"]
+        k_rrf = k_rrf or h["k_rrf"]
+        candidatos = candidatos or h["candidatos"]
+        if bm25 not in BM25_MODOS:
+            raise ValueError(f"[hibrido] bm25 desconocido: {bm25!r} (opciones: {', '.join(BM25_MODOS)})")
+        if bm25 == "motor":
+            return self.buscar_hibrido_motor(coleccion, vector, consulta, top_k, marca, k_rrf, candidatos)
+        densos = self.buscar_vector(coleccion, vector, candidatos, marca=marca)
+        indice = self.indice_lexico(coleccion)
+        lexicos = indice.buscar(consulta, candidatos, marca)
+        # El denso va primero: en un empate de RRF decide su orden.
+        fusion = rrf([[r.record_id for r in densos], [i for i, _ in lexicos]], k_rrf, top_k)
+        por_id = {r.record_id: r for r in densos}
+        salida = []
+        for pos, (rid, score) in enumerate(fusion, start=1):
+            if rid in por_id:
+                campos = {c: getattr(por_id[rid], c) for c in CAMPOS}
+            else:
+                campos = {c: indice.docs[rid].get(c) for c in CAMPOS}
+            salida.append(Resultado(posicion=pos, record_id=rid, score=float(score), **campos))
+        return salida
+
+    def buscar_bm25(self, coleccion: str, consulta: str, top_k: int, marca: str | None = None, bm25: str = "aplicacion") -> list[str]:
+        """Solo el ranking BM25 (product_id), para evaluarlo por separado."""
+        if bm25 == "motor":
+            return self.buscar_bm25_motor(coleccion, consulta, top_k, marca)
+        indice = self.indice_lexico(coleccion)
+        return [indice.docs[i].get("product_id") for i, _ in indice.buscar(consulta, top_k, marca)]
+
+    def buscar_hibrido_motor(self, coleccion, vector, consulta, top_k, marca, k_rrf, candidatos) -> list[Resultado]:
+        raise NoDisponibleEnMotor(
+            f"{self.nombre} no tiene búsqueda híbrida integrada en local: usa [hibrido] bm25 = \"aplicacion\" "
+            "(ver docs/analisis/por-motor.md)"
+        )
+
+    def buscar_bm25_motor(self, coleccion, consulta, top_k, marca) -> list[str]:
+        raise NoDisponibleEnMotor(f"{self.nombre} no tiene BM25 integrado en local")
 
 
 # --------------------------------------------------------------------------- Qdrant
@@ -63,6 +176,7 @@ class MotorQdrant(Motor):
     nombre = "qdrant"
     que_mide_latencia = "query_points en Qdrant con el vector ya calculado (sin el embedding de la consulta)"
     nota_escrituras = "upsert y delete se envían con wait=True: Qdrant confirma tras aplicar la operación; las lecturas se repiten hasta 10 s antes de declarar un fallo"
+    bm25_integrado = True
 
     def __init__(self):
         from qdrant_client import models
@@ -71,10 +185,12 @@ class MotorQdrant(Motor):
         self.cliente = almacen.conectar()
 
     def crear_coleccion(self, coleccion, dimension, recrear=False):
+        self._invalidar(coleccion)
         almacen.crear_coleccion(self.cliente, coleccion, dimension, recrear=recrear)
 
-    def ingestar(self, coleccion, productos, vectores):
-        almacen.ingestar(self.cliente, coleccion, productos, vectores)
+    def ingestar(self, coleccion, productos, vectores, textos=None):
+        self._invalidar(coleccion)
+        almacen.ingestar(self.cliente, coleccion, productos, vectores, textos)
 
     def esperar_indexacion(self, coleccion, esperados):
         return almacen.esperar_indexacion(self.cliente, coleccion, esperados)
@@ -90,16 +206,62 @@ class MotorQdrant(Motor):
         pedidos = {str(uuid.UUID(i)): i for i in ids}
         return {pedidos.get(str(p.id), str(p.id)): p.payload for p in self.cliente.retrieve(coleccion, ids=ids, with_payload=True)}
 
+    def documentos(self, coleccion):
+        docs, desde = [], None
+        while True:
+            puntos, desde = self.cliente.scroll(coleccion, limit=1000, offset=desde, with_payload=True, with_vectors=False)
+            docs += [{"record_id": str(p.id), **(p.payload or {})} for p in puntos]
+            if desde is None:
+                return docs
+
     def upsert(self, coleccion, record_id, vector, payload):
+        self._invalidar(coleccion)
         m = self._models
         self.cliente.upsert(coleccion, points=[m.PointStruct(id=record_id, vector=vector.tolist(), payload=payload)], wait=True)
 
     def borrar(self, coleccion, record_id):
+        self._invalidar(coleccion)
         m = self._models
         self.cliente.delete(coleccion, points_selector=m.PointIdsList(points=[record_id]), wait=True)
 
     def buscar_vector(self, coleccion, vector, top_k, marca=None, exacto=False):
         return busqueda.buscar_vector(self.cliente, coleccion, vector, top_k, marca=marca, exacto=exacto)
+
+    def _comprobar(self, coleccion):
+        if not self.existe(coleccion) or self.contar(coleccion) == 0:
+            raise ColeccionVacia(f"La colección {coleccion} no existe o está vacía: ejecuta antes la ingesta.")
+
+    def buscar_bm25_motor(self, coleccion, consulta, top_k, marca):
+        """Ranking BM25 de Qdrant: índice de texto de la payload (TextQuery), con los filtros."""
+        self._comprobar(coleccion)
+        m = self._models
+        r = self.cliente.query_points(
+            coleccion, query=m.TextQuery(text=consulta), using=almacen.CAMPO_TEXTO,
+            query_filter=busqueda.filtro(marca), limit=top_k, with_payload=["product_id"],
+        )
+        return [p.payload.get("product_id") for p in r.points]
+
+    def buscar_hibrido_motor(self, coleccion, vector, consulta, top_k, marca, k_rrf, candidatos):
+        """BM25 y fusión dentro de Qdrant, en una sola consulta: dos prefetch (texto y vector), cada
+        uno con el filtro de marca y de activos, fusionados con RRF y la misma k que la aplicación."""
+        self._comprobar(coleccion)
+        m = self._models
+        cfg = config.cargar()["qdrant"]
+        f = busqueda.filtro(marca)
+        r = self.cliente.query_points(
+            coleccion,
+            prefetch=[
+                m.Prefetch(query=vector.tolist(), filter=f, limit=candidatos, params=m.SearchParams(hnsw_ef=cfg["hnsw_ef_busqueda"])),
+                m.Prefetch(query=m.TextQuery(text=consulta), using=almacen.CAMPO_TEXTO, filter=f, limit=candidatos),
+            ],
+            query=m.RrfQuery(rrf=m.Rrf(k=k_rrf)),
+            limit=top_k,
+            with_payload=True,
+        )
+        return [
+            Resultado(posicion=i + 1, record_id=str(p.id), score=float(p.score), **{c: p.payload.get(c) for c in CAMPOS})
+            for i, p in enumerate(r.points)
+        ]
 
     def limpiar(self, confirmar=False):
         return almacen.limpiar(self.cliente, confirmar=confirmar)
@@ -107,7 +269,16 @@ class MotorQdrant(Motor):
     def entorno(self):
         import qdrant_client
 
-        return {"motor": "qdrant", "qdrant_client": getattr(qdrant_client, "__version__", None), "qdrant_url": config.cargar()["qdrant"]["url"]}
+        try:
+            version_servidor = self.cliente.info().version
+        except Exception:
+            version_servidor = None
+        return {
+            "motor": "qdrant",
+            "qdrant_client": getattr(qdrant_client, "__version__", None),
+            "qdrant_servidor": version_servidor,
+            "qdrant_url": config.cargar()["qdrant"]["url"],
+        }
 
     def parametros_indice(self):
         cfg = config.cargar()["qdrant"]
@@ -159,6 +330,10 @@ class MotorChroma(Motor):
         # Matrices para la búsqueda exacta (oráculo), por colección; se invalidan al escribir.
         self._matrices: dict[str, tuple[np.ndarray, list[dict]]] = {}
 
+    def _invalidar(self, coleccion):
+        super()._invalidar(coleccion)
+        self._matrices.pop(coleccion, None)
+
     def _col(self, coleccion):
         return self.cliente.get_collection(coleccion)
 
@@ -167,7 +342,7 @@ class MotorChroma(Motor):
         prefijo = cfg["qdrant"]["prefijo_coleccion"] + "__"
         if not coleccion.startswith(prefijo):
             raise ValueError(f"Solo se gestionan colecciones de la actividad ({prefijo}*)")
-        self._matrices.pop(coleccion, None)
+        self._invalidar(coleccion)
         if self.existe(coleccion):
             if not recrear:
                 dim_actual = self._dimension(coleccion)
@@ -187,8 +362,8 @@ class MotorChroma(Motor):
         meta = self._col(coleccion).metadata or {}
         return meta.get("dimension")
 
-    def ingestar(self, coleccion, productos, vectores):
-        self._matrices.pop(coleccion, None)
+    def ingestar(self, coleccion, productos, vectores, textos=None):
+        self._invalidar(coleccion)
         lote = config.cargar()["chroma"]["lote_ingesta"]
         col = self._col(coleccion)
         filas = productos.to_dict("records")
@@ -197,7 +372,7 @@ class MotorChroma(Motor):
             col.upsert(
                 ids=[f["record_id"] for f in trozo],
                 embeddings=[vectores[i + j].tolist() for j in range(len(trozo))],
-                metadatas=[_metadatos(datos.payload_producto(f)) for f in trozo],
+                metadatas=[_metadatos(datos.payload_producto(f, textos[i + j] if textos is not None else None)) for j, f in enumerate(trozo)],
             )
         log.info("Ingestados %d productos en %s (Chroma)", len(filas), coleccion)
 
@@ -227,12 +402,20 @@ class MotorChroma(Motor):
         r = self._col(coleccion).get(ids=ids, include=["metadatas"])
         return {i: _payload(m) for i, m in zip(r["ids"], r["metadatas"])}
 
+    def documentos(self, coleccion):
+        col = self._col(coleccion)
+        docs, pagina = [], 1000
+        for desde in range(0, col.count(), pagina):
+            r = col.get(include=["metadatas"], limit=pagina, offset=desde)
+            docs += [{"record_id": i, **_payload(m), "texto": (m or {}).get("texto")} for i, m in zip(r["ids"], r["metadatas"])]
+        return docs
+
     def upsert(self, coleccion, record_id, vector, payload):
-        self._matrices.pop(coleccion, None)
+        self._invalidar(coleccion)
         self._col(coleccion).upsert(ids=[record_id], embeddings=[vector.tolist()], metadatas=[_metadatos(payload)])
 
     def borrar(self, coleccion, record_id):
-        self._matrices.pop(coleccion, None)
+        self._invalidar(coleccion)
         self._col(coleccion).delete(ids=[record_id])
 
     def _matriz(self, coleccion) -> tuple[np.ndarray, list[dict]]:
@@ -260,7 +443,7 @@ class MotorChroma(Motor):
         ids, metas, dist = r["ids"][0], r["metadatas"][0], r["distances"][0]
         return [
             # Chroma devuelve la distancia coseno (1 - similitud); se pasa a similitud, como el score de Qdrant.
-            Resultado(posicion=k + 1, record_id=i, score=float(1 - d), **{c: _payload(m)[c] for c in ["product_id", "title", "brand", "color", "catalog_version"]})
+            Resultado(posicion=k + 1, record_id=i, score=float(1 - d), **{c: _payload(m)[c] for c in CAMPOS})
             for k, (i, m, d) in enumerate(zip(ids, metas, dist))
         ]
 
@@ -274,7 +457,7 @@ class MotorChroma(Motor):
         sim = np.where(validos, sim, -np.inf)
         orden = [i for i in np.argsort(-sim)[:top_k] if np.isfinite(sim[i])]
         return [
-            Resultado(posicion=k + 1, record_id=metas[i]["record_id"], score=float(sim[i]), **{c: metas[i][c] for c in ["product_id", "title", "brand", "color", "catalog_version"]})
+            Resultado(posicion=k + 1, record_id=metas[i]["record_id"], score=float(sim[i]), **{c: metas[i][c] for c in CAMPOS})
             for k, i in enumerate(orden)
         ]
 

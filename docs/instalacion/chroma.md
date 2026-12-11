@@ -30,6 +30,8 @@ Se ejecuta como servidor, igual que Qdrant, para que los dos motores se midan en
 
 Para usar Chroma en lugar de Qdrant: `--motor chroma` en cada orden, o `AURUM_MOTOR=chroma` (ver [prioridad](README.md#prioridad)).
 
+Chroma no tiene BM25 integrado. Con la configuración recomendada (`[hibrido] bm25 = "motor"`), las órdenes que usan la búsqueda de `config.toml` (`buscar` y `resultados`) se detienen con un mensaje que lo indica. Para usar Chroma, cambia en `config.toml` `[hibrido] bm25 = "aplicacion"` (híbrida con el BM25 en la aplicación) o `[busqueda] modo = "densa"`. En la orden `buscar` basta con `--bm25 aplicacion` o `--modo densa`.
+
 ## Cliente
 
 `chromadb-client`, en la misma versión que el servidor (1.5.9), es una dependencia del proyecto. Es el cliente HTTP ligero: no instala el motor embebido ni sus dependencias.

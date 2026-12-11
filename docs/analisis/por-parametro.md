@@ -62,42 +62,75 @@ El BM25 y el denso fallan en consultas distintas: el BM25 acierta cuando la cons
 | `k` | 60, el del artículo original, fijado de antemano | El barrido (10, 30, 60, 100) solo se registra como sensibilidad |
 | Candidatos | 50 de cada ranking | Un producto que un sistema deja en la posición 15 puede subir si el otro también lo encuentra |
 | Empates | Mejor posición alcanzada y, si persiste, el ranking denso | Resultado determinista |
+| Dónde se calcula el BM25 | **En Qdrant** (`[hibrido] bm25 = "motor"`) | Ver «Dónde se calcula el BM25», más abajo |
 
-**Resultados** ([tabla](README.md#calidad-de-la-búsqueda)): la fusión mejora a los dos sistemas en las 4 configuraciones en nDCG y en Recall, y en MRR mejora o empata. La mayor ganancia es la del modelo local con `titulo` (de 0,540 a 0,644), que con la fusión supera al denso de OpenAI · `completo` (0,625). El mejor valor es OpenAI · `completo` híbrido, con 0,662.
+El texto de cada producto se guarda en la colección, junto a su vector. Así, los dos rankings ven el mismo estado del catálogo, incluidos los eventos, y aplican los mismos filtros de marca y de productos activos. `buscar` y `resultados` usan la búsqueda elegida en `[busqueda] modo`.
 
-Consulta a consulta, frente al denso (Qdrant):
+### Dónde se calcula el BM25
+
+Hay tres formas de hacerlo:
+
+| Entorno | BM25 | Fusión y filtros |
+|---|---|---|
+| Qdrant · aplicación | Okapi BM25 en Python (k1 = 1,5, b = 0,75), sin raíz de palabras, sobre el texto guardado en la colección | Aplicación |
+| Chroma · aplicación | Igual | Aplicación |
+| Qdrant · integrado | Índice de texto de Qdrant con puntuación BM25 (k = 1,2, b = 0,75) y raíz de palabras en español (`idioma_motor`) | Qdrant, en una sola consulta |
+
+Chroma no tiene la tercera opción en local ([Por motor](por-motor.md#búsqueda-híbrida-integrada-solo-en-qdrant)).
+
+Los tres entornos cumplen el contrato: ven las altas, los cambios y las bajas, y respetan el filtro de marca en todas las configuraciones ([Pruebas funcionales](README.md#pruebas-funcionales)).
+
+nDCG@10, con `k = 60`:
+
+| Configuración | Densa | Qdrant · aplicación | Chroma · aplicación | **Qdrant · integrado** |
+|---|---|---|---|---|
+| OpenAI · `completo` | 0,625 | 0,662 | 0,662 | **0,650** |
+| OpenAI · `titulo` | 0,580 | 0,625 | 0,619 | **0,648** |
+| local · `completo` | 0,526 | 0,585 | 0,589 | **0,645** |
+| local · `titulo` | 0,540 | 0,633 | 0,645 | **0,654** |
+
+Latencia p50, con el vector de la consulta ya calculado:
+
+| Configuración | Densa (Qdrant) | Qdrant · aplicación | Chroma · aplicación | **Qdrant · integrado** |
+|---|---|---|---|---|
+| OpenAI · `completo` | 36 ms | 61 ms | 340 ms | **35 ms** |
+| OpenAI · `titulo` | 48 ms | 46 ms | 325 ms | **34 ms** |
+| local · `completo` | 33 ms | 104 ms | 329 ms | **40 ms** |
+| local · `titulo` | 32 ms | 45 ms | 291 ms | **33 ms** |
+
+- **Las dos variantes en la aplicación dan la misma calidad.** Es el mismo código, así que Qdrant y Chroma solo difieren en latencia. Las pequeñas diferencias de calidad vienen de que la búsqueda de vecinos es aproximada en los dos motores.
+- **La integrada iguala o supera a la de la aplicación.** Con OpenAI · `completo` empatan dentro del ruido de 8 consultas (0,650 frente a 0,662), y en las otras tres configuraciones gana la integrada. Su BM25 reduce las palabras a su raíz en español, y por sí solo supera al de la aplicación: entre 0,636 y 0,656, frente a entre 0,530 y 0,552.
+- **La integrada tarda lo mismo que la densa.** Qdrant resuelve el texto, el vector y la fusión en una sola consulta. La de la aplicación hace dos búsquedas, añade el BM25 en Python y la fusión, y además construye su índice BM25 cada vez que arranca un proceso: de 2,2 a 3,5 s con `titulo` y de 9,9 a 13,4 s con `completo`, con 15.000 productos.
+- **Con la integrada, el modelo y la representación apenas importan**: todas las configuraciones quedan entre 0,645 y 0,654. La densa va de 0,526 a 0,625.
+
+**Se elige el BM25 integrado en Qdrant**: mejor o igual calidad, la latencia de la densa y un único índice que Qdrant mantiene al día para todos los procesos.
+
+### Frente a la búsqueda densa
+
+Consulta a consulta, con la híbrida integrada:
 
 | Proveedor | Representación | Mejoran | Empeoran | Iguales |
 |---|---|---|---|---|
-| OpenAI | `titulo` | 5 | 3 | 0 |
+| OpenAI | `titulo` | 6 | 2 | 0 |
 | OpenAI | `completo` | 5 | 2 | 1 |
 | local | `titulo` | 6 | 1 | 1 |
 | local | `completo` | 5 | 1 | 2 |
 
-- «estantes sin taladro habitacion» (local · `completo`): denso 0,095 y BM25 0,697, sin ningún producto en común en el top-10; la fusión sube a 0,394.
-- «funda ipad air 4 sin tapa» empeora en las 4 configuraciones (con OpenAI · `completo`, de 0,939 a 0,874): el denso ya acertaba y la fusión mete productos que repiten palabras pero no son relevantes.
-- «disfraz halloween talla grande hombre» sigue por debajo de 0,2: el problema es el juicio de relevancia, no el sistema.
+- **«estantes sin taladro habitacion»** (local · `completo`). La densa da 0,095 y el BM25 de Qdrant 0,725, sin ningún producto en común en el top-10. La integrada sube a 0,696; la de la aplicación se quedaba en 0,394.
+- **«funda ipad air 4 sin tapa» empeora** en todas las configuraciones (con OpenAI · `completo`, de 0,939 a 0,872). La densa ya acertaba, y la fusión mete productos que repiten palabras pero no son relevantes.
+- **«disfraz halloween talla grande hombre» sigue en 0**: el problema es el juicio de relevancia, no el sistema.
 
-Sensibilidad a `k` (nDCG@10, Qdrant):
+La integrada pierde algo de MRR con OpenAI · `completo` (0,813 frente a 0,875), aunque gana en nDCG y en Recall. En las otras tres configuraciones, el MRR mejora o se mantiene.
+
+### Sensibilidad a `k`
+
+nDCG@10 de la híbrida integrada:
 
 | Proveedor | Representación | k = 10 | k = 30 | **k = 60** | k = 100 |
 |---|---|---|---|---|---|
-| OpenAI | `titulo` | 0,655 | 0,634 | 0,619 | 0,623 |
-| OpenAI | `completo` | 0,645 | 0,663 | 0,662 | 0,662 |
-| local | `titulo` | 0,634 | 0,644 | 0,644 | 0,659 |
-| local | `completo` | 0,606 | 0,599 | 0,585 | 0,585 |
+| OpenAI | `titulo` | 0,661 | 0,649 | 0,648 | 0,645 |
+| OpenAI | `completo` | 0,673 | 0,650 | 0,650 | 0,650 |
+| local | `titulo` | 0,647 | 0,654 | 0,654 | 0,655 |
+| local | `completo` | 0,616 | 0,645 | 0,645 | 0,636 |
 
-Ningún `k` es el mejor en todas las configuraciones; elegir uno por configuración con 8 consultas sería sobreajustar. Con cualquier `k` del barrido, el híbrido supera al denso y al BM25 en las 4.
-
-**Coste:** la fusión no cuesta nada medible (0,2–0,3 ms). El BM25 en Python sobre 15.000 productos añade unos 20–50 ms por consulta.
-
-### Por qué no se recomienda todavía
-
-Aunque mide mejor, la configuración recomendada usa la búsqueda densa ([Conclusiones](../conclusiones.md)). La búsqueda híbrida, tal como está hoy, no cumple el contrato del sistema:
-
-1. **El BM25 no está en la base de datos.** Se calcula en Python sobre el CSV del catálogo inicial. No ve los eventos: podría devolver productos dados de baja y no encontraría las altas. El enunciado exige que una baja deje de ser visible.
-2. **No aplica los filtros.** El filtro de marca y el de productos activos los aplica el motor a su ranking, pero no al de BM25: una consulta filtrada podría devolver productos de otra marca.
-3. **Solo existe como evaluación.** La orden `hibrido` mide sobre el catálogo inicial; `buscar` y `resultados`, que generan los ficheros de la entrega, usan la búsqueda densa.
-4. **La mejora se mide con 8 consultas**, cada una el 12,5 % de la media. Es consistente (4 configuraciones y cualquier `k`), pero pequeña en valor absoluto con OpenAI · `completo` (+0,037).
-
-Para recomendarla, los dos rankings tienen que ver el mismo estado del catálogo y aplicar los mismos filtros, y la aplicación tiene que poder usarla al buscar y al generar los resultados. Esa adaptación está prevista en la [entrega 8](../desarrollo/README.md#entregas), que pasará a recomendarla.
+Ningún `k` es el mejor en todas las configuraciones, y elegir uno por configuración con 8 consultas sería sobreajustar. Por eso se mantiene `k = 60`, fijado de antemano. Con cualquier `k` del barrido, la integrada supera a la densa en las cuatro configuraciones.

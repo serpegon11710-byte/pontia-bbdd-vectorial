@@ -41,8 +41,11 @@ espera_indexacion_s = 300
 
 [busqueda]
 top_k = 10
+modo = "hibrida"
 
 [hibrido]
+bm25 = "motor"
+idioma_motor = "spanish"
 k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50

@@ -64,4 +64,11 @@ Los dos modelos separan bien duplicados y no duplicados en desarrollo, pero **lo
 
 ## Resultado
 
-OpenAI · `completo` es la mejor opción densa, y su coste queda acotado por la caché. Para quien no pueda depender de un proveedor externo, la alternativa es el modelo local con `titulo`: calidad comparable a `completo` (diferencias no concluyentes), embeddings unas 5 veces más rápidos y sin textos cortados, aunque apenas supera a BM25. Un modelo local mayor de la misma familia sería el siguiente experimento razonable.
+OpenAI · `completo` es la mejor opción densa, y su coste queda acotado por la caché. Para quien no pueda depender de un proveedor externo, la alternativa es el modelo local con `titulo`. Frente a `completo`:
+- su calidad es comparable (diferencias no concluyentes);
+- sus embeddings son unas 5 veces más rápidos;
+- no corta textos.
+
+Con la búsqueda densa sola apenas supera a BM25.
+
+**Con la búsqueda híbrida integrada, la diferencia entre los dos modelos casi desaparece.** El modelo local con `titulo` sube de 0,540 a 0,654 de nDCG, y OpenAI · `completo`, de 0,625 a 0,650 ([Por parámetro](por-parametro.md#búsqueda-híbrida)). El BM25 de Qdrant compensa lo que el modelo pequeño no capta. Un modelo local mayor de la misma familia sería el siguiente experimento razonable.

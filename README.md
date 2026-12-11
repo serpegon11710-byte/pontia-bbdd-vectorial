@@ -43,7 +43,12 @@ El README es un índice: cada requisito del enunciado está desarrollado por com
 
 ## Conclusiones
 
-La configuración recomendada es **Qdrant con embeddings de OpenAI `text-embedding-3-small` sobre el texto completo del producto, búsqueda densa y la regla de duplicados `score_lexico`**. La búsqueda híbrida mide mejor, pero todavía no cumple el contrato con los eventos y los filtros; adaptarla y recomendarla está previsto en la entrega 8.
+La configuración recomendada es **Qdrant con embeddings de OpenAI `text-embedding-3-small` sobre el texto completo del producto, búsqueda híbrida con el BM25 integrado en Qdrant y la regla de duplicados `score_lexico`**.
+
+La búsqueda híbrida integrada:
+- mejora a la densa (nDCG 0,650 frente a 0,625);
+- tarda lo mismo que ella;
+- ve los cambios del catálogo y aplica los filtros en la misma consulta.
 
 Resultados, motivos y transcripción de su `config.toml` en [Conclusiones](docs/conclusiones.md). El informe de la práctica está en [informe/informe.pdf](informe/informe.pdf), con su fuente en [informe/informe.md](informe/informe.md).
 

@@ -42,6 +42,8 @@ def _parser() -> argparse.ArgumentParser:
     sp.add_argument("consulta")
     sp.add_argument("--marca")
     sp.add_argument("--top-k", type=int, default=cfg["busqueda"]["top_k"])
+    sp.add_argument("--modo", choices=["densa", "hibrida"], help="búsqueda; por defecto, [busqueda] modo de config.toml")
+    sp.add_argument("--bm25", choices=["aplicacion", "motor"], help="dónde se calcula el BM25 de la híbrida; por defecto, [hibrido] bm25")
 
     sp = sub.add_parser("eventos", help="aplicar eventos_catalogo.csv y verificar visibilidad")
     comunes(sp)
@@ -76,8 +78,9 @@ def main(argv: list[str] | None = None) -> int:
         from aurum.almacen import MotorNoDisponible
         from aurum.busqueda import ColeccionVacia
         from aurum.embeddings import ProveedorNoDisponible
+        from aurum.motores import NoDisponibleEnMotor
 
-        if isinstance(e, (MotorNoDisponible, ProveedorNoDisponible, ColeccionVacia, FileNotFoundError)):
+        if isinstance(e, (MotorNoDisponible, ProveedorNoDisponible, ColeccionVacia, NoDisponibleEnMotor, FileNotFoundError)):
             logging.error("%s", e)
             return 2
         raise

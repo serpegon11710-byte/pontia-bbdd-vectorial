@@ -3,6 +3,7 @@
     "workload_id": "FILTER-001",
     "consulta": "herramienta inalámbrica para perforar",
     "marca": "Einhell",
+    "busqueda": "hibrida-motor",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
@@ -14,7 +15,7 @@
         "brand": "Einhell",
         "color": "Rojo",
         "catalog_version": 1,
-        "score": 0.8736075
+        "score": 0.033333335
       },
       {
         "posicion": 2,
@@ -24,7 +25,7 @@
         "brand": "Einhell",
         "color": "Negro/Rojo",
         "catalog_version": 1,
-        "score": 0.8715339
+        "score": 0.032786883
       },
       {
         "posicion": 3,
@@ -34,7 +35,7 @@
         "brand": "Einhell",
         "color": "Rojo/Negro",
         "catalog_version": 1,
-        "score": 0.8644025
+        "score": 0.032002047
       },
       {
         "posicion": 4,
@@ -44,7 +45,7 @@
         "brand": "Einhell",
         "color": null,
         "catalog_version": 1,
-        "score": 0.8557677
+        "score": 0.031257633
       },
       {
         "posicion": 5,
@@ -54,57 +55,57 @@
         "brand": "Einhell",
         "color": "Negro, Rojo",
         "catalog_version": 1,
-        "score": 0.8489183
+        "score": 0.03125
       },
       {
         "posicion": 6,
-        "product_id": "B00G66VIOY",
-        "record_id": "17961e06-2b25-5b3a-9add-8051f28a15aa",
-        "title": "Einhell Lijadora Delta TC-DS 19 (190W, 20000 rpm, empuñadura suave ergonómica, Extreme Fix, adaptador de extracción de polvo, incluye 3 piezas de papel de lija)",
-        "brand": "Einhell",
-        "color": null,
-        "catalog_version": 1,
-        "score": 0.8406245
-      },
-      {
-        "posicion": 7,
         "product_id": "B01BMABAXM",
         "record_id": "274ef4d6-f47d-5d17-bd98-3a1b4e55c13b",
         "title": "Einhell 4259950 CC-IW 950 Llave de impacto (950W, 2,300 rpm, 450 Nm, agarre suave, interruptor basculante para rotación derecha / izquierda, incl. 4 enchufes y estuche de transporte)",
         "brand": "Einhell",
         "color": "Negro/ Rojo",
         "catalog_version": 1,
-        "score": 0.83987474
+        "score": 0.030076887
+      },
+      {
+        "posicion": 7,
+        "product_id": "B01AB2KSYE",
+        "record_id": "c8226c45-42d0-549b-ae5d-4f84427b0837",
+        "title": "Einhell Original Batería del sistema Power X-Change (batería de iones de litio, 18 V, 4,0 Ah, adecuada para todas las herramientas Power X-Change)",
+        "brand": "Einhell",
+        "color": "Negro, Rojo",
+        "catalog_version": 1,
+        "score": 0.029642545
       },
       {
         "posicion": 8,
-        "product_id": "B00T6JXOOU",
-        "record_id": "b9e6bb30-bf54-5e3f-aa8e-a1a80ae33015",
-        "title": "Einhell Lijadora de disco de pie TC-US 400 (375 W, 1.450 1/min de velocidad, mesa de apoyo de aluminio, tope en cruz, incl. cinta de lijado y papel de lija)",
-        "brand": "Einhell",
-        "color": null,
-        "catalog_version": 1,
-        "score": 0.8395088
-      },
-      {
-        "posicion": 9,
         "product_id": "B01N1Q5GCJ",
         "record_id": "9713ca2b-3856-5f1e-ad06-1b822215a6f7",
         "title": "Einhell Cortasetos eléctrico GC-EH 5747 (570 W, interruptor de seguridad a dos manos con parada de la cuchilla, cuchillas de seguridad de corte a contracorriente y de doble cara)",
         "brand": "Einhell",
         "color": "Negro, Rojo",
         "catalog_version": 1,
-        "score": 0.8384398
+        "score": 0.029198635
       },
       {
-        "posicion": 10,
-        "product_id": "B07N483ZNR",
-        "record_id": "54341d0b-9e36-51b2-9786-f53c849c588b",
-        "title": "Einhell Aspirador de cenizas TC-AV 1618 D (1200 W, recogedor de 18 l con cierres de apertura rápida, filtro pliegues y prefiltro, función de soplado)",
+        "posicion": 9,
+        "product_id": "B07GSD93Q8",
+        "record_id": "e29550b9-3563-5c5f-9835-9d808c885a0d",
+        "title": "Einhell Taladro de impacto sin cable TE-CD 12/1 Li-i (2x 2,0Ah Li-Ion, 12 V, 22 ajustes de par, caja cambios 2 veloc., incl. función taladro impacto, LED, incl. 2x 2,0 Ah batería + 45 min. cargador)",
         "brand": "Einhell",
         "color": null,
         "catalog_version": 1,
-        "score": 0.8379475
+        "score": 0.028174603
+      },
+      {
+        "posicion": 10,
+        "product_id": "B079TGH7R7",
+        "record_id": "772e34bc-228e-57e8-afd1-18bd7b007d08",
+        "title": "Einhell GE-PP 1100 N-A - Bomba de agua de profundidad para pozos (1100W, capacidad de 6.000l/h, profundidad max. de 12m, conexión de manguera 33.3mm, sistema de impulsor de 4 etapas) (ref. 4171430)",
+        "brand": "Einhell",
+        "color": "Color Negro.",
+        "catalog_version": 1,
+        "score": 0.027783137
       }
     ]
   },
@@ -112,6 +113,7 @@
     "workload_id": "FILTER-002",
     "consulta": "tableta ligera para estudiar y tomar apuntes",
     "marca": "Apple",
+    "busqueda": "hibrida-motor",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
@@ -123,7 +125,7 @@
         "brand": "Apple",
         "color": "Negro",
         "catalog_version": 1,
-        "score": 0.8228438
+        "score": 0.033333335
       },
       {
         "posicion": 2,
@@ -133,87 +135,87 @@
         "brand": "Apple",
         "color": "Plata",
         "catalog_version": 1,
-        "score": 0.8166021
+        "score": 0.032786883
       },
       {
         "posicion": 3,
+        "product_id": "B09338W3Q2",
+        "record_id": "24c4d338-3d03-5c63-8ab7-203c7adb8053",
+        "title": "2021 Apple iMac (de 24 Pulgadas, Chip M1 de Apple con CPU de Ocho núcleos y GPU de Ocho núcleos, Cuatro Puertos, 8 GB RAM, 256 GB) - Plata",
+        "brand": "Apple",
+        "color": "Plata",
+        "catalog_version": 1,
+        "score": 0.016129032
+      },
+      {
+        "posicion": 4,
         "product_id": "B09335VHTN",
         "record_id": "65912aaf-2eaa-5850-b01a-d932856dec95",
         "title": "2021 Apple iPad Pro (de 12,9 Pulgadas, con Wi-Fi, 256 GB) - Plata (5.ª generación)",
         "brand": "Apple",
         "color": "Plata",
         "catalog_version": 1,
-        "score": 0.8159509
+        "score": 0.016129032
       },
       {
-        "posicion": 4,
+        "posicion": 5,
         "product_id": "B07NYSGTLP",
         "record_id": "a1a386e1-6706-53a4-9002-33a971f4a340",
         "title": "Apple iPad Pro 12.9 (2.ª Generación) 64GB Wi-Fi - Plata (Reacondicionado)",
         "brand": "Apple",
         "color": "Plata",
         "catalog_version": 1,
-        "score": 0.80873466
+        "score": 0.015873017
       },
       {
-        "posicion": 5,
+        "posicion": 6,
+        "product_id": "B09336XRPF",
+        "record_id": "899f7005-c7e4-5cf4-824b-7b769dd29303",
+        "title": "2021 Apple iMac (de 24 Pulgadas, Chip M1 de Apple con CPU de Ocho núcleos y GPU de Ocho núcleos, Cuatro Puertos, 8 GB RAM, 256 GB) - Azul",
+        "brand": "Apple",
+        "color": "Azul",
+        "catalog_version": 1,
+        "score": 0.015873017
+      },
+      {
+        "posicion": 7,
+        "product_id": "B07H9V1LS5",
+        "record_id": "568fec56-4de3-52b2-8efb-1604f72cd700",
+        "title": "Apple Funda Silicone Case (para el iPhone XS) - Negro",
+        "brand": "Apple",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.015625
+      },
+      {
+        "posicion": 8,
         "product_id": "B01EY3YAOA",
         "record_id": "5e51686e-5bf9-5c29-b545-b6fc2188a94e",
         "title": "Altavoz portátil Beats Pill+ - Negro",
         "brand": "Apple",
         "color": "Negro",
         "catalog_version": 1,
-        "score": 0.8071958
+        "score": 0.015625
       },
       {
-        "posicion": 6,
+        "posicion": 9,
+        "product_id": "B07H9PDLRF",
+        "record_id": "a571a1f9-228f-5633-9beb-49a85cde73b7",
+        "title": "Apple Funda Silicone Case (para el iPhone XS Max) - Blanco",
+        "brand": "Apple",
+        "color": "Blanco",
+        "catalog_version": 1,
+        "score": 0.015384615
+      },
+      {
+        "posicion": 10,
         "product_id": "B07G37L13D",
         "record_id": "a4e0b899-ead9-516b-b76c-56e621d0cf59",
         "title": "Apple iPad 2 16GB Wi-Fi - Negro (Reacondicionado)",
         "brand": "Apple",
         "color": "Negro",
         "catalog_version": 1,
-        "score": 0.80711067
-      },
-      {
-        "posicion": 7,
-        "product_id": "B01LW9J8ER",
-        "record_id": "f64dc5fc-e47b-5068-9dea-3d9630c8392a",
-        "title": "Apple iPhone 7 Plus - Smartphone de 5.5\" (32 GB) plata",
-        "brand": "Apple",
-        "color": "Plata (silver).",
-        "catalog_version": 1,
-        "score": 0.80681086
-      },
-      {
-        "posicion": 8,
-        "product_id": "B08XYHFHRL",
-        "record_id": "fb9ea722-64b5-5104-903d-307072f8bd1e",
-        "title": "Apple MacBook Air 13.3\" (i5-5350u 8gb 256gb SSD) QWERTY U.S Teclado MQD32LL/A Mitad 2017 Plata (Reacondicionado)",
-        "brand": "Apple",
-        "color": null,
-        "catalog_version": 1,
-        "score": 0.80675983
-      },
-      {
-        "posicion": 9,
-        "product_id": "B06XDLJL26",
-        "record_id": "e34d9959-f103-5331-8460-001489287f04",
-        "title": "Apple EarPods con Clavija de 3,5 mm",
-        "brand": "Apple",
-        "color": "Blanco",
-        "catalog_version": 1,
-        "score": 0.80593824
-      },
-      {
-        "posicion": 10,
-        "product_id": "B07YM1BLQ3",
-        "record_id": "fb89a137-f491-55d0-9954-61a9b7b5eb0a",
-        "title": "Apple iPad Pro 12.9 (2.ª Generación) 64GB 4G - Plata - Desbloqueado (Reacondicionado)",
-        "brand": "Apple",
-        "color": null,
-        "catalog_version": 1,
-        "score": 0.805627
+        "score": 0.015384615
       }
     ]
   },
@@ -221,88 +223,89 @@
     "workload_id": "FILTER-003",
     "consulta": "zapatillas cómodas para salir a correr",
     "marca": "NIKE",
+    "busqueda": "hibrida-motor",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
       {
         "posicion": 1,
-        "product_id": "B01MZ412XL",
-        "record_id": "67d19d89-f0e2-5e68-9159-f29bd0c4a8a5",
-        "title": "Nike Wmns Air Zoom Pegasus 34, Zapatillas de Running Mujer, Multicolor (Light Bone/Chrome/Pale Grey/Sail 004), 38 EU",
-        "brand": "NIKE",
-        "color": "Multicolor Light Bone Chrome Pale Grey Sail 004",
-        "catalog_version": 1,
-        "score": 0.88588315
-      },
-      {
-        "posicion": 2,
-        "product_id": "B014ZV6S1Y",
-        "record_id": "7fd1ffae-e3a7-5d70-98c5-258839d4c0f3",
-        "title": "Nike MD Runner 2 GS, Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 37.5 EU",
-        "brand": "NIKE",
-        "color": "Negro Black Wolf Grey White",
-        "catalog_version": 1,
-        "score": 0.88245666
-      },
-      {
-        "posicion": 3,
-        "product_id": "B014ZV7548",
-        "record_id": "ba776f97-8a55-502a-99d6-7237a9d1df89",
-        "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 36 EU",
-        "brand": "NIKE",
-        "color": "Negro Black Wolf Grey White",
-        "catalog_version": 1,
-        "score": 0.8821853
-      },
-      {
-        "posicion": 4,
         "product_id": "B084GDT32J",
         "record_id": "c3556d54-afe1-5c30-8174-6fe824b53147",
         "title": "Nike ACG React Terra Gobe Trail Zapatillas de correr para hombre, Apenas Volt 701, 45 EU",
         "brand": "NIKE",
         "color": "Apenas Volt 701",
         "catalog_version": 1,
-        "score": 0.8816688
+        "score": 0.031257633
       },
       {
-        "posicion": 5,
-        "product_id": "B071J2PQNF",
-        "record_id": "17737884-8e06-52ec-ac07-2be3118a28db",
-        "title": "Nike Air Zoom Pegasus 36, Zapatillas de Running para Asfalto Hombre, Multicolor (White/Wolf Grey/Black 101), 45 EU",
-        "brand": "NIKE",
-        "color": "Multicolor White Wolf Grey Black 101",
-        "catalog_version": 1,
-        "score": 0.8795804
-      },
-      {
-        "posicion": 6,
-        "product_id": "B07ZTW38C9",
-        "record_id": "b7c0e12a-7f81-5973-a4ba-745860cbe1b8",
-        "title": "Nike Air MAX 270 React (GS), Zapatillas para Correr, Negro (Black Cerulean Thunder Grey Barely Volt), 38 EU",
-        "brand": "NIKE",
-        "color": "Negro Black Cerulean Thunder Grey Barely Volt",
-        "catalog_version": 1,
-        "score": 0.8792503
-      },
-      {
-        "posicion": 7,
-        "product_id": "B002JF2296",
-        "record_id": "7c16a3fe-b987-54ae-97ad-0787de19aafc",
-        "title": "Nike Air Huarache Run, Zapatillas Mujer, Gris (Wolf Grey/Cool Grey-Black), 39 EU",
-        "brand": "NIKE",
-        "color": "Gris Wolf Grey Cool Grey Black",
-        "catalog_version": 1,
-        "score": 0.87894905
-      },
-      {
-        "posicion": 8,
+        "posicion": 2,
         "product_id": "B08Q8RF8LN",
         "record_id": "23426dd5-1833-570b-bdef-5a45c52fd1c5",
         "title": "Nike Run Swift 2, Zapatillas para Correr Hombre, Midnight Navy White Obsidian, 39 EU",
         "brand": "NIKE",
         "color": "Midnight Navy White Obsidian",
         "catalog_version": 1,
-        "score": 0.87743866
+        "score": 0.03079839
+      },
+      {
+        "posicion": 3,
+        "product_id": "B07ZTW38C9",
+        "record_id": "b7c0e12a-7f81-5973-a4ba-745860cbe1b8",
+        "title": "Nike Air MAX 270 React (GS), Zapatillas para Correr, Negro (Black Cerulean Thunder Grey Barely Volt), 38 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Cerulean Thunder Grey Barely Volt",
+        "catalog_version": 1,
+        "score": 0.030090498
+      },
+      {
+        "posicion": 4,
+        "product_id": "B014ZV7548",
+        "record_id": "ba776f97-8a55-502a-99d6-7237a9d1df89",
+        "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 36 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Wolf Grey White",
+        "catalog_version": 1,
+        "score": 0.029827662
+      },
+      {
+        "posicion": 5,
+        "product_id": "B014ZV6S1Y",
+        "record_id": "7fd1ffae-e3a7-5d70-98c5-258839d4c0f3",
+        "title": "Nike MD Runner 2 GS, Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 37.5 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Wolf Grey White",
+        "catalog_version": 1,
+        "score": 0.029551337
+      },
+      {
+        "posicion": 6,
+        "product_id": "B083LX4Y6M",
+        "record_id": "83b69ed9-76d2-5c6b-972c-a6b15af9beb3",
+        "title": "Nike CN9146-001-6Y, Zapatillas para Correr, Negro, 38.5 EU",
+        "brand": "NIKE",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.02816092
+      },
+      {
+        "posicion": 7,
+        "product_id": "B098PCQVVJ",
+        "record_id": "d80a409d-5d96-513b-90ab-1d1a7a76477a",
+        "title": "Nike Quest 4, Zapatillas para Correr Hombre, Thunder Blue Lt Photo Blue Black, 45 EU",
+        "brand": "NIKE",
+        "color": "Thunder Blue Lt Photo Blue Black",
+        "catalog_version": 1,
+        "score": 0.028125
+      },
+      {
+        "posicion": 8,
+        "product_id": "B014ZV76UG",
+        "record_id": "cf661480-de13-515e-bd5c-d53433e84a72",
+        "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Unisex Adulto, Negro (Black/Wolf Grey/White), 39 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Wolf Grey White",
+        "catalog_version": 1,
+        "score": 0.027313266
       },
       {
         "posicion": 9,
@@ -312,17 +315,17 @@
         "brand": "NIKE",
         "color": "Blanco White White White 100",
         "catalog_version": 1,
-        "score": 0.877246
+        "score": 0.026901003
       },
       {
         "posicion": 10,
-        "product_id": "B014ZV76UG",
-        "record_id": "cf661480-de13-515e-bd5c-d53433e84a72",
-        "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Unisex Adulto, Negro (Black/Wolf Grey/White), 39 EU",
+        "product_id": "B08Q8QS2K4",
+        "record_id": "3b305d31-968b-549f-97d1-21fb3191079d",
+        "title": "Nike Air Presto, Zapatillas para Correr Hombre, Negro Black Black Black Black, 45 EU",
         "brand": "NIKE",
-        "color": "Negro Black Wolf Grey White",
+        "color": "Negro Black Black Black Black",
         "catalog_version": 1,
-        "score": 0.8772284
+        "score": 0.02688172
       }
     ]
   },
@@ -330,68 +333,69 @@
     "workload_id": "FILTER-004",
     "consulta": "monitor para trabajar con varias ventanas",
     "marca": "SAMSUNG",
+    "busqueda": "hibrida-motor",
     "resultados": 10,
     "todos_de_la_marca": true,
     "top": [
       {
         "posicion": 1,
-        "product_id": "B083QTRM4P",
-        "record_id": "254df1b2-104a-5105-9a50-4c82ec875d6f",
-        "title": "Samsung S24R352 - Monitor de 24'' sin marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 cd/m², 178°, HDMI, InfinityEdge, Base en V) Plata / Negro",
-        "brand": "SAMSUNG",
-        "color": "2020 Model",
-        "catalog_version": 1,
-        "score": 0.85176563
-      },
-      {
-        "posicion": 2,
-        "product_id": "B07Y8WBSP8",
-        "record_id": "0b780b52-4304-5de7-ba8b-66692e4db4b1",
-        "title": "Samsung S24F354 - Monitor de 24\" Full HD (1920x1080, 4 ms, 60 Hz, LED, 16:9, 1000:1, 250 cd/m², 178°, HDMI, VGA, Base Redonda) Negro",
-        "brand": "SAMSUNG",
-        "color": "Negro",
-        "catalog_version": 1,
-        "score": 0.85129094
-      },
-      {
-        "posicion": 3,
-        "product_id": "B083VGYB3T",
-        "record_id": "cab0fb73-e716-5f2c-9c8b-c62fc2d93b91",
-        "title": "Samsung S27R350 - Monitor de 27'' sin Marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 CD/m², 178°, HDMI, InfinityEdge, Base en V) Plata/Negro/Gris Oscuro",
-        "brand": "SAMSUNG",
-        "color": "Gris Oscuro",
-        "catalog_version": 1,
-        "score": 0.85011494
-      },
-      {
-        "posicion": 4,
-        "product_id": "B082WSF76L",
-        "record_id": "04574021-30bb-5097-8a41-2092cce650f8",
-        "title": "Samsung U28R552 - Monitor de 28\" sin marcos 4K (3840x2160, 4 ms, 60 Hz, HDR10, FreeSync, LED, IPS, 16:9, 1000:1, 300 cd/m², 178°, HDMI 2.0, Base en V) Gris Oscuro",
-        "brand": "SAMSUNG",
-        "color": "Negro",
-        "catalog_version": 1,
-        "score": 0.84614843
-      },
-      {
-        "posicion": 5,
         "product_id": "B0913JG3QF",
         "record_id": "4d559c5d-0cbc-555b-acef-8e6bc349d3fa",
         "title": "Samsung LS32A704NWUXEN - Monitor de 32\" 4K UHD (3,840 x 2,160, panel IPS), HDR10, 5ms, Flicker free, HDMI, Display Port, inclinable",
         "brand": "SAMSUNG",
         "color": "Único",
         "catalog_version": 1,
-        "score": 0.8452347
+        "score": 0.032291666
+      },
+      {
+        "posicion": 2,
+        "product_id": "B083QTRM4P",
+        "record_id": "254df1b2-104a-5105-9a50-4c82ec875d6f",
+        "title": "Samsung S24R352 - Monitor de 24'' sin marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 cd/m², 178°, HDMI, InfinityEdge, Base en V) Plata / Negro",
+        "brand": "SAMSUNG",
+        "color": "2020 Model",
+        "catalog_version": 1,
+        "score": 0.03181818
+      },
+      {
+        "posicion": 3,
+        "product_id": "B07Y8WBSP8",
+        "record_id": "0b780b52-4304-5de7-ba8b-66692e4db4b1",
+        "title": "Samsung S24F354 - Monitor de 24\" Full HD (1920x1080, 4 ms, 60 Hz, LED, 16:9, 1000:1, 250 cd/m², 178°, HDMI, VGA, Base Redonda) Negro",
+        "brand": "SAMSUNG",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.031778056
+      },
+      {
+        "posicion": 4,
+        "product_id": "B07JCF1TQ4",
+        "record_id": "f9db96a2-93ea-53d2-99aa-13cc5d390c4c",
+        "title": "Samsung U32R592 - Monitor Curvo sin marcos de 32'' 4K (3840x2160, LED, UHD, 60Hz, 4ms, 1500R, 2500:1, ajuste de inclinación), Gris Oscuro",
+        "brand": "SAMSUNG",
+        "color": "Gris Oscuro",
+        "catalog_version": 1,
+        "score": 0.031099323
+      },
+      {
+        "posicion": 5,
+        "product_id": "B08MDCQY9H",
+        "record_id": "8deb8f00-ca38-55ee-bcde-3a623f1bd481",
+        "title": "Smart Monitor M7 32\", Panel VA 32\", resolución UHD 4K (3,840 x 2,160), HDR10, Tizen, Smart Hub, USB Tipo-C, Negro",
+        "brand": "SAMSUNG",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.031054404
       },
       {
         "posicion": 6,
-        "product_id": "B08KNX9YYH",
-        "record_id": "f8a8fe1a-e263-57fa-8fc9-6a95f5ff450b",
-        "title": "Samsung G33T Monitor Gaming Odyssey de 27\", VA, Full HD 1920 x 1080, 16:09, 144 Hz, 1 ms, Freesync Premium, 1 Display Port, 1 HDMI, Eye Saver Mode, Flicker Free Technology, negro",
+        "product_id": "B082WSF76L",
+        "record_id": "04574021-30bb-5097-8a41-2092cce650f8",
+        "title": "Samsung U28R552 - Monitor de 28\" sin marcos 4K (3840x2160, 4 ms, 60 Hz, HDR10, FreeSync, LED, IPS, 16:9, 1000:1, 300 cd/m², 178°, HDMI 2.0, Base en V) Gris Oscuro",
         "brand": "SAMSUNG",
-        "color": "2021 Model",
+        "color": "Negro",
         "catalog_version": 1,
-        "score": 0.8445282
+        "score": 0.03079839
       },
       {
         "posicion": 7,
@@ -401,37 +405,37 @@
         "brand": "SAMSUNG",
         "color": "Gris oscuro",
         "catalog_version": 1,
-        "score": 0.8422237
+        "score": 0.030776516
       },
       {
         "posicion": 8,
-        "product_id": "B08MDCQY9H",
-        "record_id": "8deb8f00-ca38-55ee-bcde-3a623f1bd481",
-        "title": "Smart Monitor M7 32\", Panel VA 32\", resolución UHD 4K (3,840 x 2,160), HDR10, Tizen, Smart Hub, USB Tipo-C, Negro",
-        "brand": "SAMSUNG",
-        "color": "Negro",
-        "catalog_version": 1,
-        "score": 0.83965385
-      },
-      {
-        "posicion": 9,
-        "product_id": "B07JCF1TQ4",
-        "record_id": "f9db96a2-93ea-53d2-99aa-13cc5d390c4c",
-        "title": "Samsung U32R592 - Monitor Curvo sin marcos de 32'' 4K (3840x2160, LED, UHD, 60Hz, 4ms, 1500R, 2500:1, ajuste de inclinación), Gris Oscuro",
+        "product_id": "B083VGYB3T",
+        "record_id": "cab0fb73-e716-5f2c-9c8b-c62fc2d93b91",
+        "title": "Samsung S27R350 - Monitor de 27'' sin Marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 CD/m², 178°, HDMI, InfinityEdge, Base en V) Plata/Negro/Gris Oscuro",
         "brand": "SAMSUNG",
         "color": "Gris Oscuro",
         "catalog_version": 1,
-        "score": 0.83719003
+        "score": 0.030621786
       },
       {
-        "posicion": 10,
+        "posicion": 9,
         "product_id": "B07PQ4MPT6",
         "record_id": "8632ee3e-d89d-5f89-b979-f6f5e0293132",
         "title": "Samsung C49RG94SSU Pantalla para PC 124,5 cm (49\") UltraWide Dual Quad HD LCD Curva Negro - Monitor (124,5 cm (49\"), 5120 x 1440 Pixeles, UltraWide Dual Quad HD, LCD, 4 ms, Negro)",
         "brand": "SAMSUNG",
         "color": "Negro",
         "catalog_version": 1,
-        "score": 0.83303076
+        "score": 0.03036577
+      },
+      {
+        "posicion": 10,
+        "product_id": "B08KNX9YYH",
+        "record_id": "f8a8fe1a-e263-57fa-8fc9-6a95f5ff450b",
+        "title": "Samsung G33T Monitor Gaming Odyssey de 27\", VA, Full HD 1920 x 1080, 16:09, 144 Hz, 1 ms, Freesync Premium, 1 Display Port, 1 HDMI, Eye Saver Mode, Flicker Free Technology, negro",
+        "brand": "SAMSUNG",
+        "color": "2021 Model",
+        "catalog_version": 1,
+        "score": 0.030090498
       }
     ]
   }

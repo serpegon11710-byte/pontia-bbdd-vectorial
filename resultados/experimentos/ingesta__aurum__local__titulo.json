@@ -1,5 +1,6 @@
 {
   "coleccion": "aurum__local__titulo",
+  "motor": "qdrant",
   "proveedor": "local",
   "modelo": "intfloat/multilingual-e5-small",
   "dimension": 384,
@@ -7,22 +8,24 @@
   "productos": 15000,
   "textos_calculados_en_esta_ejecucion": 0,
   "llamadas_api": 0,
-  "segundos_embeddings": 17.7,
-  "segundos_ingesta": 11.0,
+  "segundos_embeddings": 3.2,
+  "segundos_ingesta": 12.5,
   "estado_final": {
     "coleccion": "aurum__local__titulo",
     "estado": "green",
     "puntos": 15000,
     "esperados": 15000,
-    "vectores_indexados": 15768,
+    "vectores_indexados": 15000,
     "segmentos": 4
   },
   "entorno": {
-    "fecha": "2026-12-10T13:34:28",
+    "fecha": "2026-12-11T14:02:09",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "qdrant",
     "qdrant_client": null,
+    "qdrant_servidor": "1.20.3",
     "qdrant_url": "http://localhost:6333"
   }
 }

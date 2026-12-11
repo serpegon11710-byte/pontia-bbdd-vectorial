@@ -13,6 +13,9 @@ from aurum import config, datos
 
 log = logging.getLogger(__name__)
 
+# Campo de la payload con el texto de la representación: lo puntúa el BM25 de la búsqueda híbrida.
+CAMPO_TEXTO = "texto"
+
 
 class MotorNoDisponible(RuntimeError):
     """Qdrant no responde en la URL configurada."""
@@ -28,6 +31,28 @@ def conectar() -> QdrantClient:
     return cliente
 
 
+def indice_texto() -> models.TextIndexParams:
+    """Índice de texto completo con puntuación BM25 (búsqueda híbrida con el BM25 en Qdrant).
+
+    Qdrant calcula la longitud media de los documentos a partir de los datos. El idioma decide
+    la raíz de las palabras (stemmer); minúsculas y sin tildes, como el BM25 de la aplicación.
+    """
+    idioma = config.cargar()["hibrido"]["idioma_motor"]
+    stemmer = None
+    if idioma != "ninguno":
+        stemmer = models.SnowballParams(type=models.Snowball.SNOWBALL, language=models.SnowballLanguage(idioma))
+    return models.TextIndexParams(type=models.TextIndexType.TEXT, scoring=True, stemmer=stemmer, lowercase=True, ascii_folding=True)
+
+
+def _indices_payload(cliente: QdrantClient, nombre: str) -> None:
+    """Índices de payload: el filtro de marca y el de activos se resuelven dentro de la búsqueda,
+    y el de texto da el BM25 de Qdrant. Crearlos de nuevo con el mismo esquema no cambia nada."""
+    cliente.create_payload_index(nombre, "brand", models.PayloadSchemaType.KEYWORD)
+    cliente.create_payload_index(nombre, "product_id", models.PayloadSchemaType.KEYWORD)
+    cliente.create_payload_index(nombre, "active", models.PayloadSchemaType.BOOL)
+    cliente.create_payload_index(nombre, CAMPO_TEXTO, field_schema=indice_texto(), wait=True)
+
+
 def crear_coleccion(cliente: QdrantClient, nombre: str, dimension: int, recrear: bool = False) -> None:
     """Crea la colección si no existe. Con `recrear`, la borra antes (reconstrucción desde cero)."""
     cfg = config.cargar()["qdrant"]
@@ -38,6 +63,7 @@ def crear_coleccion(cliente: QdrantClient, nombre: str, dimension: int, recrear:
             dim_actual = cliente.get_collection(nombre).config.params.vectors.size
             if dim_actual != dimension:
                 raise ValueError(f"{nombre} tiene dimensión {dim_actual} y el modelo produce {dimension}: hay que recrearla")
+            _indices_payload(cliente, nombre)  # una colección de una entrega anterior gana el índice de texto
             return
         cliente.delete_collection(nombre)
     cliente.create_collection(
@@ -46,20 +72,24 @@ def crear_coleccion(cliente: QdrantClient, nombre: str, dimension: int, recrear:
         hnsw_config=models.HnswConfigDiff(m=cfg["hnsw_m"], ef_construct=cfg["hnsw_ef_construct"]),
         optimizers_config=models.OptimizersConfigDiff(indexing_threshold=cfg["indexing_threshold_kb"]),
     )
-    # Índices de payload: el filtro de marca y el de activos se resuelven dentro de la búsqueda.
-    cliente.create_payload_index(nombre, "brand", models.PayloadSchemaType.KEYWORD)
-    cliente.create_payload_index(nombre, "product_id", models.PayloadSchemaType.KEYWORD)
-    cliente.create_payload_index(nombre, "active", models.PayloadSchemaType.BOOL)
+    _indices_payload(cliente, nombre)
     log.info("Colección %s creada (dim=%d)", nombre, dimension)
 
 
-def ingestar(cliente: QdrantClient, nombre: str, productos: pd.DataFrame, vectores: np.ndarray) -> None:
-    """Upsert por lotes con record_id como ID: repetirla no aumenta el número de puntos."""
+def ingestar(cliente: QdrantClient, nombre: str, productos: pd.DataFrame, vectores: np.ndarray, textos: list[str] | None = None) -> None:
+    """Upsert por lotes con record_id como ID: repetirla no aumenta el número de puntos.
+
+    `textos` (el de la representación de cada producto) se guarda en la payload para el BM25.
+    """
     lote = config.cargar()["qdrant"]["lote_ingesta"]
     filas = productos.to_dict("records")
     for i in range(0, len(filas), lote):
         puntos = [
-            models.PointStruct(id=f["record_id"], vector=vectores[i + j].tolist(), payload=datos.payload_producto(f))
+            models.PointStruct(
+                id=f["record_id"],
+                vector=vectores[i + j].tolist(),
+                payload=datos.payload_producto(f, textos[i + j] if textos is not None else None),
+            )
             for j, f in enumerate(filas[i : i + lote])
         ]
         cliente.upsert(nombre, points=puntos, wait=True)

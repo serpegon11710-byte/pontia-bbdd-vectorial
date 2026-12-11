@@ -1,9 +1,24 @@
 {
+  "busqueda": "densa",
   "ndcg_at_10": 0.5255618151127597,
   "recall_at_10": 0.2066140848398913,
   "mrr_at_10": 0.71875,
-  "latency_p50_ms": 235.08944999957748,
-  "latency_p95_ms": 351.97645499997634,
+  "latency_p50_ms": 317.7318500020192,
+  "latency_p95_ms": 845.7888149958308,
+  "denso": {
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "juzgados_en_top10": 0.5375000000000001,
+    "latencia": {
+      "p50_ms": 317.7318500020192,
+      "p95_ms": 845.7888149958308,
+      "mediciones": 480,
+      "calentamiento": 5,
+      "repeticiones_por_consulta": 20,
+      "que_mide": "query en Chroma (servidor en Docker, por HTTP) con el vector ya calculado (sin el embedding de la consulta)"
+    }
+  },
   "relevantes_para_recall_y_mrr": "E y S (relevancia >= 2)",
   "mapeo_ndcg": {
     "E": 3,
@@ -24,8 +39,8 @@
     }
   },
   "latencia": {
-    "p50_ms": 235.08944999957748,
-    "p95_ms": 351.97645499997634,
+    "p50_ms": 317.7318500020192,
+    "p95_ms": 845.7888149958308,
     "mediciones": 480,
     "calentamiento": 5,
     "repeticiones_por_consulta": 20,
@@ -48,7 +63,7 @@
     "juzgados_en_top10": 0.6125
   },
   "entorno": {
-    "fecha": "2026-12-10T23:19:04",
+    "fecha": "2026-12-11T13:41:01",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
@@ -66,8 +81,8 @@
       "mrr_at_10": 0.6458333333333333,
       "juzgados_en_top10": 0.5875,
       "fidelidad_ann": 1.0,
-      "p50_ms": 231.23220000024958,
-      "p95_ms": 351.48715000023003
+      "p50_ms": 333.0935500016494,
+      "p95_ms": 625.1160899948445
     },
     {
       "sistema": "Chroma · local · completo",
@@ -77,8 +92,8 @@
       "mrr_at_10": 0.71875,
       "juzgados_en_top10": 0.5375000000000001,
       "fidelidad_ann": 0.9958333333333332,
-      "p50_ms": 235.08944999957748,
-      "p95_ms": 351.97645499997634
+      "p50_ms": 317.7318500020192,
+      "p95_ms": 845.7888149958308
     },
     {
       "sistema": "Chroma · openai · titulo",
@@ -88,8 +103,8 @@
       "mrr_at_10": 0.875,
       "juzgados_en_top10": 0.575,
       "fidelidad_ann": 1.0,
-      "p50_ms": 224.81085000026724,
-      "p95_ms": 342.1750350001276
+      "p50_ms": 291.613450001023,
+      "p95_ms": 567.3196049971011
     },
     {
       "sistema": "Chroma · openai · completo",
@@ -99,8 +114,8 @@
       "mrr_at_10": 0.875,
       "juzgados_en_top10": 0.6125,
       "fidelidad_ann": 1.0,
-      "p50_ms": 199.97809999995297,
-      "p95_ms": 271.2818150002477
+      "p50_ms": 295.511100001022,
+      "p95_ms": 405.1274349956657
     },
     {
       "sistema": "BM25 · titulo",
@@ -111,13 +126,14 @@
     },
     {
       "sistema": "local · titulo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.5395278962492243,
       "recall_at_10": 0.19867757690338333,
       "mrr_at_10": 0.6458333333333333,
       "juzgados_en_top10": 0.5875,
       "fidelidad_ann": 1.0,
-      "p50_ms": 29.93509998486843,
-      "p95_ms": 46.37241999298567
+      "p50_ms": 31.803200003196253,
+      "p95_ms": 50.30481999601761
     },
     {
       "sistema": "BM25 · completo",
@@ -128,13 +144,14 @@
     },
     {
       "sistema": "local · completo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.5255618151127597,
       "recall_at_10": 0.2066140848398913,
       "mrr_at_10": 0.71875,
       "juzgados_en_top10": 0.5375000000000001,
       "fidelidad_ann": 1.0,
-      "p50_ms": 29.92324999650009,
-      "p95_ms": 48.42378000175813
+      "p50_ms": 32.76889999688137,
+      "p95_ms": 60.42869999801044
     },
     {
       "sistema": "BM25 · titulo",
@@ -145,13 +162,14 @@
     },
     {
       "sistema": "openai · titulo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.5797224778226375,
       "recall_at_10": 0.19927576903383354,
       "mrr_at_10": 0.875,
       "juzgados_en_top10": 0.575,
       "fidelidad_ann": 1.0,
-      "p50_ms": 30.58995000901632,
-      "p95_ms": 48.26491000858369
+      "p50_ms": 47.762299996975344,
+      "p95_ms": 139.18800000246847
     },
     {
       "sistema": "BM25 · completo",
@@ -162,13 +180,14 @@
     },
     {
       "sistema": "openai · completo",
+      "motor": "qdrant",
       "ndcg_at_10": 0.6249976832286196,
       "recall_at_10": 0.2324412146992792,
       "mrr_at_10": 0.875,
       "juzgados_en_top10": 0.6125,
       "fidelidad_ann": 1.0,
-      "p50_ms": 33.697799997753464,
-      "p95_ms": 55.577719984285075
+      "p50_ms": 35.50140000152169,
+      "p95_ms": 61.76718000024267
     }
   ]
 }

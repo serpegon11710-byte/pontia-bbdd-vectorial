@@ -31,17 +31,25 @@ class BM25:
         df = Counter(tok for d in self.docs for tok in d)
         n = len(self.docs)
         self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
-
-    def buscar(self, consulta: str, top_k: int = 10) -> list[tuple[str, float]]:
-        terminos = [t for t in tokenizar(consulta) if t in self.idf]
-        puntuaciones = []
+        # Índice invertido: para cada palabra, los documentos que la contienen y su frecuencia.
+        # Una consulta solo recorre los documentos de sus palabras, no todo el catálogo.
+        self.postings: dict[str, list[tuple[int, int]]] = {}
         for i, d in enumerate(self.docs):
-            s = 0.0
-            for t in terminos:
-                tf = d.get(t, 0)
-                if tf:
-                    s += self.idf[t] * tf * (self.k1 + 1) / (tf + self.k1 * (1 - self.b + self.b * self.largos[i] / self.largo_medio))
-            if s > 0:
-                puntuaciones.append((self.ids[i], s))
-        puntuaciones.sort(key=lambda x: -x[1])
-        return puntuaciones[:top_k]
+            for t, tf in d.items():
+                self.postings.setdefault(t, []).append((i, tf))
+
+    def buscar(self, consulta: str, top_k: int = 10, permitidos: set[str] | None = None) -> list[tuple[str, float]]:
+        """Los top_k documentos con puntuación positiva. Con `permitidos`, solo esos identificadores
+        (el filtro se aplica antes de elegir los top_k, como el filtro dentro de la búsqueda del motor).
+        Un término repetido en la consulta cuenta tantas veces como aparece."""
+        puntos: dict[int, float] = {}
+        for t in tokenizar(consulta):
+            if t not in self.idf:
+                continue
+            for i, tf in self.postings[t]:
+                norm = tf + self.k1 * (1 - self.b + self.b * self.largos[i] / self.largo_medio)
+                puntos[i] = puntos.get(i, 0.0) + self.idf[t] * tf * (self.k1 + 1) / norm
+        res = [(i, s) for i, s in puntos.items() if s > 0 and (permitidos is None or self.ids[i] in permitidos)]
+        # Por puntuación y, en empate, por posición en el índice: el mismo orden que el recorrido completo.
+        res.sort(key=lambda x: (-x[1], x[0]))
+        return [(self.ids[i], s) for i, s in res[:top_k]]

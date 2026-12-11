@@ -11,6 +11,13 @@ from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parent.parent
 
+# Valores de las claves añadidas en la entrega 8, para un config.toml anterior que no las tenga:
+# el comportamiento es el de entonces (búsqueda densa).
+_POR_DEFECTO = {
+    "busqueda": {"modo": "densa"},
+    "hibrido": {"bm25": "aplicacion", "idioma_motor": "spanish"},
+}
+
 
 @lru_cache(maxsize=1)
 def cargar() -> dict:
@@ -26,6 +33,9 @@ def cargar() -> dict:
     ruta = Path(os.environ.get("AURUM_CONFIG", RAIZ / "config.toml"))
     with open(ruta, "rb") as f:
         cfg = tomllib.load(f)
+    for seccion, valores in _POR_DEFECTO.items():
+        for clave, valor in valores.items():
+            cfg.setdefault(seccion, {}).setdefault(clave, valor)
     if os.environ.get("QDRANT_URL"):
         cfg["qdrant"]["url"] = os.environ["QDRANT_URL"]
     if os.environ.get("CHROMA_URL"):

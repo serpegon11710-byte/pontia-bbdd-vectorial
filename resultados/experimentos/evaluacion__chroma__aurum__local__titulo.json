@@ -172,8 +172,8 @@
     }
   },
   "latencia": {
-    "p50_ms": 231.23220000024958,
-    "p95_ms": 351.48715000023003,
+    "p50_ms": 333.0935500016494,
+    "p95_ms": 625.1160899948445,
     "mediciones": 480,
     "calentamiento": 5,
     "repeticiones_por_consulta": 20,
@@ -190,7 +190,7 @@
     "distancia": "cosine"
   },
   "entorno": {
-    "fecha": "2026-12-10T23:16:43",
+    "fecha": "2026-12-11T13:37:17",
     "python": "3.13.13",
     "sistema": "Windows-10-10.0.19045-SP0",
     "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",

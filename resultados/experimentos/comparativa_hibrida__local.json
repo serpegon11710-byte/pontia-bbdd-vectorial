@@ -3,16 +3,6 @@
     "motor": "qdrant",
     "proveedor": "local",
     "representacion": "titulo",
-    "sistema": "bm25",
-    "ndcg_at_10": 0.529946438075087,
-    "recall_at_10": 0.19613636811217455,
-    "mrr_at_10": 0.828125,
-    "juzgados_en_top10": 0.525
-  },
-  {
-    "motor": "qdrant",
-    "proveedor": "local",
-    "representacion": "titulo",
     "sistema": "denso",
     "ndcg_at_10": 0.5395278962492243,
     "recall_at_10": 0.19867757690338333,
@@ -23,21 +13,41 @@
     "motor": "qdrant",
     "proveedor": "local",
     "representacion": "titulo",
+    "sistema": "bm25",
+    "ndcg_at_10": 0.5302032294698233,
+    "recall_at_10": 0.19613636811217455,
+    "mrr_at_10": 0.828125,
+    "juzgados_en_top10": 0.525
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "titulo",
     "sistema": "hibrido",
-    "ndcg_at_10": 0.6441675394600259,
+    "ndcg_at_10": 0.6327736585359535,
     "recall_at_10": 0.2514201524282169,
-    "mrr_at_10": 0.8928571428571428,
+    "mrr_at_10": 0.8303571428571428,
     "juzgados_en_top10": 0.6499999999999999
   },
   {
     "motor": "qdrant",
     "proveedor": "local",
-    "representacion": "completo",
-    "sistema": "bm25",
-    "ndcg_at_10": 0.5516511553222051,
-    "recall_at_10": 0.18726416952223401,
-    "mrr_at_10": 0.75,
-    "juzgados_en_top10": 0.6125
+    "representacion": "titulo",
+    "sistema": "bm25_motor",
+    "ndcg_at_10": 0.6561024283786794,
+    "recall_at_10": 0.2546252806333451,
+    "mrr_at_10": 0.9375,
+    "juzgados_en_top10": 0.6625000000000001
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "titulo",
+    "sistema": "hibrido_motor",
+    "ndcg_at_10": 0.6540768747380175,
+    "recall_at_10": 0.2549915809996455,
+    "mrr_at_10": 0.9,
+    "juzgados_en_top10": 0.65
   },
   {
     "motor": "qdrant",
@@ -53,10 +63,40 @@
     "motor": "qdrant",
     "proveedor": "local",
     "representacion": "completo",
+    "sistema": "bm25",
+    "ndcg_at_10": 0.5516511553222051,
+    "recall_at_10": 0.18726416952223401,
+    "mrr_at_10": 0.75,
+    "juzgados_en_top10": 0.6125
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
     "sistema": "hibrido",
     "ndcg_at_10": 0.5849366654396443,
     "recall_at_10": 0.23167808893615344,
     "mrr_at_10": 0.78125,
     "juzgados_en_top10": 0.6000000000000001
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "sistema": "bm25_motor",
+    "ndcg_at_10": 0.6360269721692103,
+    "recall_at_10": 0.24559750285556736,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.65
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "sistema": "hibrido_motor",
+    "ndcg_at_10": 0.6445348644578475,
+    "recall_at_10": 0.24962976092008352,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.65
   }
 ]

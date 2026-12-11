@@ -34,7 +34,16 @@ Idéntica: nDCG@10, Recall@10 y MRR@10 coinciden en los dos motores en las 4 com
 
 La fidelidad es el solape medio del top-10 del HNSW con el de la búsqueda exacta, en las 24 consultas. La única diferencia, en Chroma con local · `completo`, no cambia las métricas de calidad.
 
-En la búsqueda híbrida, Chroma da 0,645 y 0,589 de nDCG con el modelo local (`titulo` y `completo`), frente a 0,644 y 0,585 en Qdrant. Como el top-10 denso coincide, la diferencia solo puede venir de los candidatos entre las posiciones 11 y 50.
+En la búsqueda híbrida con el BM25 en la aplicación, que es el mismo código en los dos motores, la calidad es casi la misma:
+
+| Configuración | Qdrant | Chroma |
+|---|---|---|
+| OpenAI · `titulo` | 0,625 | 0,619 |
+| OpenAI · `completo` | 0,662 | 0,662 |
+| local · `titulo` | 0,633 | 0,645 |
+| local · `completo` | 0,585 | 0,589 |
+
+Como el top-10 denso coincide, las diferencias solo pueden venir de los candidatos densos entre las posiciones 11 y 50, que también entran en la fusión.
 
 ## Latencia
 
@@ -51,11 +60,18 @@ En la búsqueda híbrida, Chroma da 0,645 y 0,589 de nDCG con el modelo local (`
 
 Chroma tarda unas 7 veces más que Qdrant en todas las configuraciones. La latencia apenas depende de la dimensión del vector (1.536 con OpenAI, 384 con el modelo local).
 
-En la búsqueda híbrida (50 candidatos, BM25 en Python y fusión RRF), el total por consulta es de 57–89 ms (p50) en Qdrant y de 318–412 ms en Chroma; la diferencia es la de la búsqueda en el motor.
+En la búsqueda híbrida (50 candidatos de cada ranking y fusión RRF), la mediana por consulta es:
+- **BM25 en la aplicación:** de 45 a 104 ms en Qdrant y de 291 a 340 ms en Chroma. La diferencia es la de la búsqueda en el motor.
+- **BM25 integrado en Qdrant:** de 33 a 40 ms, lo mismo que la búsqueda densa.
+
+Detalle en [Por parámetro](por-parametro.md#dónde-se-calcula-el-bm25).
 
 ## Eventos, filtros y duplicados
 
-Sin diferencias: en los dos motores, los 24 eventos aplicados dos veces dejan el recuento en 15.000 sin fallos de visibilidad; las 4 consultas filtradas devuelven 10 resultados de la marca pedida; y la calibración de duplicados lleva a los mismos umbrales (iguales hasta la sexta cifra decimal) y a las mismas decisiones.
+No hay diferencias entre los dos motores:
+- Los 24 eventos aplicados dos veces dejan el recuento en 15.000, sin fallos de visibilidad, tanto en la búsqueda densa como en las híbridas.
+- Las 4 consultas filtradas devuelven 10 resultados de la marca pedida con todas las búsquedas.
+- La calibración de duplicados lleva a los mismos umbrales (iguales hasta la sexta cifra decimal) y a las mismas decisiones.
 
 ## Operación
 
@@ -64,7 +80,23 @@ Sin diferencias: en los dos motores, los 24 eventos aplicados dos veces dejan el
 | Imagen del servidor | 286 MB | 826 MB |
 | Estado de indexación | Expuesto (`green`, vectores indexados) | No expuesto |
 | Búsqueda exacta integrada | Sí | No |
+| BM25 y búsqueda híbrida integrados | Sí: índice de texto con puntuación BM25 y fusión RRF en una sola consulta | No en local ([ver abajo](#búsqueda-híbrida-integrada-solo-en-qdrant)) |
+
+### Búsqueda híbrida integrada: solo en Qdrant
+
+Comprobado en los dos servidores del proyecto:
+
+- **Qdrant v1.20.3** puntúa con BM25 un campo de texto de la payload (índice de texto con `scoring`, [documentación](https://qdrant.tech/documentation/search/text-search/full-text-search/)) y lo combina con el vector en una sola consulta: dos `prefetch`, cada uno con el filtro de marca y de activos, fusionados con RRF. Calcula la longitud media de los documentos a partir de los datos, admite raíz de palabras en español y ve las actualizaciones y los borrados en cuanto se confirman.
+- **Chroma 1.5.9 en local** rechaza el índice disperso («Sparse vector indexing is not enabled in local») y la API `Search` que hace la fusión («Search operation is not implemented for local executor»). Las dos funciones solo existen en Chroma Cloud ([documentación](https://docs.trychroma.com/cloud/schema/sparse-vector-search)). Que la API `Search` funcione en el Chroma de un solo nodo es una petición abierta desde marzo de 2026 ([#6716](https://github.com/chroma-core/chroma/issues/6716)), sin respuesta del equipo de Chroma a fecha de esta entrega. Una propuesta externa para cubrir una parte, solo la búsqueda dispersa exacta, sin BM25 ni fusión ([#7949](https://github.com/chroma-core/chroma/pull/7949)), se cerró sin aceptarse.
+
+Por eso, en Chroma la búsqueda híbrida solo puede hacerse con el BM25 y la fusión en la aplicación.
 
 ## Resultado
 
-Con los mismos vectores y el mismo índice, los dos motores dan la misma calidad, aplican igual los filtros y los eventos, y llevan a las mismas decisiones de duplicados. **Qdrant es unas 7 veces más rápido**, su imagen es casi 3 veces menor y expone el estado del índice, lo que permite verificar la ingesta antes de aceptar consultas. Es el motor de la configuración recomendada.
+Con los mismos vectores y el mismo índice, los dos motores dan la misma calidad, aplican igual los filtros y los eventos, y llevan a las mismas decisiones de duplicados. Qdrant tiene cuatro ventajas:
+- **Es unas 7 veces más rápido.**
+- Su imagen es casi 3 veces menor.
+- Expone el estado del índice, lo que permite verificar la ingesta antes de aceptar consultas.
+- Es el único que integra la búsqueda híbrida, con la latencia de la densa.
+
+Es el motor de la configuración recomendada.
