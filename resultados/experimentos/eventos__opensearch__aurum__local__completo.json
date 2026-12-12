@@ -1,0 +1,258 @@
+{
+  "coleccion": "aurum__local__completo",
+  "motor": "opensearch",
+  "recuento_inicial": 15000,
+  "recuento_tras_1a_ejecucion": 15000,
+  "recuento_tras_2a_ejecucion": 15000,
+  "recuento_esperado": 15000,
+  "idempotente": true,
+  "operaciones": {
+    "actualizacion": 8,
+    "eliminacion": 8,
+    "alta": 8
+  },
+  "verificacion": [
+    {
+      "sequence": 1,
+      "tipo": "actualizacion",
+      "product_id": "B000G3T55M",
+      "visible_por_id_ms": 5.478500002936926,
+      "visible_por_busqueda_ms": 94.39449999626959,
+      "visible_hibrida_aplicacion_ms": 8316.497500003607,
+      "visible_hibrida_motor_ms": 450.396100000944,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 9065.655099999276
+    },
+    {
+      "sequence": 2,
+      "tipo": "actualizacion",
+      "product_id": "B07NV4L2W5",
+      "visible_por_id_ms": 6.343299995933194,
+      "visible_por_busqueda_ms": 20.81950000138022,
+      "visible_hibrida_aplicacion_ms": 720.7706999979564,
+      "visible_hibrida_motor_ms": 69.08570000086911,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 737.1859999984736
+    },
+    {
+      "sequence": 3,
+      "tipo": "actualizacion",
+      "product_id": "B00BEFAR80",
+      "visible_por_id_ms": 6.2580000012530945,
+      "visible_por_busqueda_ms": 17.87730000069132,
+      "visible_hibrida_aplicacion_ms": 1213.0252999995719,
+      "visible_hibrida_motor_ms": 66.95000000036089,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 1403.3736999990651
+    },
+    {
+      "sequence": 4,
+      "tipo": "actualizacion",
+      "product_id": "B076HKFZ8N",
+      "visible_por_id_ms": 5.425099996500649,
+      "visible_por_busqueda_ms": 17.122199998993892,
+      "visible_hibrida_aplicacion_ms": 304.33249999623513,
+      "visible_hibrida_motor_ms": 33.74220000114292,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 167.7516999989166
+    },
+    {
+      "sequence": 5,
+      "tipo": "actualizacion",
+      "product_id": "B07JYHSK27",
+      "visible_por_id_ms": 5.5155000009108335,
+      "visible_por_busqueda_ms": 18.057500004942995,
+      "visible_hibrida_aplicacion_ms": 141.87070000480162,
+      "visible_hibrida_motor_ms": 33.87510000175098,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 135.26609999826178
+    },
+    {
+      "sequence": 6,
+      "tipo": "actualizacion",
+      "product_id": "B07N379P73",
+      "visible_por_id_ms": 10.242899996228516,
+      "visible_por_busqueda_ms": 18.040800001472235,
+      "visible_hibrida_aplicacion_ms": 401.994800005923,
+      "visible_hibrida_motor_ms": 46.646499999042135,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 464.0556000013021
+    },
+    {
+      "sequence": 7,
+      "tipo": "actualizacion",
+      "product_id": "B08JCQP3JW",
+      "visible_por_id_ms": 7.550500005891081,
+      "visible_por_busqueda_ms": 17.534500002511777,
+      "visible_hibrida_aplicacion_ms": 1673.6266000007163,
+      "visible_hibrida_motor_ms": 71.43509999878006,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 1389.1761999984737
+    },
+    {
+      "sequence": 8,
+      "tipo": "actualizacion",
+      "product_id": "B077FZDNJ2",
+      "visible_por_id_ms": 4.9732999978004955,
+      "visible_por_busqueda_ms": 16.126499998790678,
+      "visible_hibrida_aplicacion_ms": 949.8176999986754,
+      "visible_hibrida_motor_ms": 69.85510000231443,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 774.083199998131
+    },
+    {
+      "sequence": 9,
+      "tipo": "eliminacion",
+      "product_id": "B081JP8CC6",
+      "visible_por_id_ms": 5.248600005870685,
+      "visible_por_busqueda_ms": 18.536900002800394,
+      "visible_hibrida_aplicacion_ms": 505.9742999947048,
+      "visible_hibrida_motor_ms": 49.48069999954896,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 614.3976999956067
+    },
+    {
+      "sequence": 10,
+      "tipo": "eliminacion",
+      "product_id": "B07GWRF23V",
+      "visible_por_id_ms": 5.134600003657397,
+      "visible_por_busqueda_ms": 16.640499998175073,
+      "visible_hibrida_aplicacion_ms": 93.33970000443514,
+      "visible_hibrida_motor_ms": 31.433399999514222,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 108.85989999951562
+    },
+    {
+      "sequence": 11,
+      "tipo": "eliminacion",
+      "product_id": "B07XZBXCNB",
+      "visible_por_id_ms": 4.503599993768148,
+      "visible_por_busqueda_ms": 18.677699998079333,
+      "visible_hibrida_aplicacion_ms": 107.39330000069458,
+      "visible_hibrida_motor_ms": 50.502999998570886,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 103.05589999916265
+    },
+    {
+      "sequence": 12,
+      "tipo": "eliminacion",
+      "product_id": "B07S7B3SN2",
+      "visible_por_id_ms": 4.286200004571583,
+      "visible_por_busqueda_ms": 18.486300003132783,
+      "visible_hibrida_aplicacion_ms": 580.980400001863,
+      "visible_hibrida_motor_ms": 47.07280000002356,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 633.342499997525
+    },
+    {
+      "sequence": 13,
+      "tipo": "eliminacion",
+      "product_id": "8417441271",
+      "visible_por_id_ms": 5.075100001704413,
+      "visible_por_busqueda_ms": 16.82749999599764,
+      "visible_hibrida_aplicacion_ms": 99.87550000369083,
+      "visible_hibrida_motor_ms": 39.954499996383674,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 97.03289999742992
+    },
+    {
+      "sequence": 14,
+      "tipo": "eliminacion",
+      "product_id": "B00JOH9FRO",
+      "visible_por_id_ms": 4.740299998957198,
+      "visible_por_busqueda_ms": 16.420399995695334,
+      "visible_hibrida_aplicacion_ms": 512.6662000038777,
+      "visible_hibrida_motor_ms": 41.27330000483198,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 481.00730000442127
+    },
+    {
+      "sequence": 15,
+      "tipo": "eliminacion",
+      "product_id": "B07RL2XB4V",
+      "visible_por_id_ms": 4.518400004599243,
+      "visible_por_busqueda_ms": 15.778500004671514,
+      "visible_hibrida_aplicacion_ms": 412.41489999811165,
+      "visible_hibrida_motor_ms": 83.67600000201492,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 656.6667999941274
+    },
+    {
+      "sequence": 16,
+      "tipo": "eliminacion",
+      "product_id": "B01JADTEKE",
+      "visible_por_id_ms": 5.634699999063741,
+      "visible_por_busqueda_ms": 20.72230000339914,
+      "visible_hibrida_aplicacion_ms": 413.6527999944519,
+      "visible_hibrida_motor_ms": 68.3569999964675,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 508.25820000318345
+    },
+    {
+      "sequence": 17,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-001",
+      "visible_por_id_ms": 6.462600002123509,
+      "visible_por_busqueda_ms": 22.734700003638864,
+      "visible_hibrida_aplicacion_ms": 103.35759999725269,
+      "visible_hibrida_motor_ms": 33.614500003750436,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 92.3590999955195
+    },
+    {
+      "sequence": 18,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-002",
+      "visible_por_id_ms": 6.045599999197293,
+      "visible_por_busqueda_ms": 17.23169999604579,
+      "visible_hibrida_aplicacion_ms": 80.99629999924218,
+      "visible_hibrida_motor_ms": 29.6124999949825,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 83.3582999985083
+    },
+    {
+      "sequence": 19,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-003",
+      "visible_por_id_ms": 5.626799997116905,
+      "visible_por_busqueda_ms": 20.55860000109533,
+      "visible_hibrida_aplicacion_ms": 78.96549999713898,
+      "visible_hibrida_motor_ms": 39.05289999966044,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 96.05330000340473
+    },
+    {
+      "sequence": 20,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-004",
+      "visible_por_id_ms": 5.7438000003458,
+      "visible_por_busqueda_ms": 18.790499998431187,
+      "visible_hibrida_aplicacion_ms": 112.24440000660252,
+      "visible_hibrida_motor_ms": 37.670699995942414,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 162.57049999694573
+    },
+    {
+      "sequence": 21,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-005",
+      "visible_por_id_ms": 8.744700004172046,
+      "visible_por_busqueda_ms": 27.90419999655569,
+      "visible_hibrida_aplicacion_ms": 136.70099999580998,
+      "visible_hibrida_motor_ms": 45.16719999810448,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 88.02460000151768
+    },
+    {
+      "sequence": 22,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-006",
+      "visible_por_id_ms": 5.47050000022864,
+      "visible_por_busqueda_ms": 16.51259999925969,
+      "visible_hibrida_aplicacion_ms": 78.63159999396885,
+      "visible_hibrida_motor_ms": 31.691200005298015,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 94.01839999918593
+    },
+    {
+      "sequence": 23,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-007",
+      "visible_por_id_ms": 7.849399997212458,
+      "visible_por_busqueda_ms": 18.943600000056904,
+      "visible_hibrida_aplicacion_ms": 102.55680000409484,
+      "visible_hibrida_motor_ms": 29.75890000379877,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 79.35859999997774
+    },
+    {
+      "sequence": 24,
+      "tipo": "alta",
+      "product_id": "AURUM-NEW-008",
+      "visible_por_id_ms": 6.177299997943919,
+      "visible_por_busqueda_ms": 17.440899995563086,
+      "visible_hibrida_aplicacion_ms": 70.1270999998087,
+      "visible_hibrida_motor_ms": 32.79320000001462,
+      "visible_hibrida_aplicacion_otro_proceso_ms": 93.34639999724459
+    }
+  ],
+  "fallos_de_visibilidad": [],
+  "nota": "upsert y delete se envían con refresh=true: la operación vuelve cuando ya es visible en las búsquedas; las lecturas se repiten hasta 10 s antes de declarar un fallo"
+}

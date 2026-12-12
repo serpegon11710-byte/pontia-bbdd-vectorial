@@ -143,6 +143,7 @@ El detalle de cada una está en los anexos.
 - **Búsqueda híbrida BM25 + vectores** (anexo D). Integrada en Qdrant, supera a la densa en las cuatro configuraciones y tarda lo mismo que ella. Es la búsqueda recomendada.
 - **Reordenación con cross-encoder** (anexo E). Mejora poco la búsqueda recomendada (+0,010 a +0,026 de nDCG@10) y, en CPU, le añade entre 14 y 145 s por consulta. No se usa.
 - **PostgreSQL con pgvector** (anexo F). Misma calidad densa y menos latencia en local; el filtro de marca exige activar un ajuste. Alternativa viable si pesa usar un servicio gestionado.
+- **OpenSearch** (anexo G). Misma calidad densa, latencia menor que la de Qdrant en local y filtro sin ajustes; es el que más memoria y disco ocupa. Alternativa viable si ya se usa para la búsqueda de texto.
 
 ## 11. Decisión recomendada para Aurum Market
 
@@ -193,7 +194,7 @@ cp .env_template .env                 # y escribir OPENAI_API_KEY
 
 docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu
 docker tag ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu aurum:cpu
-docker compose up -d                  # Qdrant, Chroma y PostgreSQL
+docker compose up -d                  # Qdrant, Chroma, PostgreSQL y OpenSearch
 
 docker compose run --rm app ingestar      # catálogo inicial
 docker compose run --rm app evaluar       # métricas de desarrollo
@@ -217,7 +218,7 @@ docker compose down
 
 La aplicación también puede construirse a partir del `Dockerfile` o ejecutarse en el equipo con Python 3.13 y uv.
 
-**Pruebas automáticas** (`pytest`). Cubren, en los tres motores:
+**Pruebas automáticas** (`pytest`). Cubren, en los cuatro motores:
 
 - identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza;
 - cada variante de la búsqueda híbrida (palabra, marca, inactivos, altas, cambios y bajas).
@@ -282,6 +283,15 @@ hnsw_ef_busqueda = 128
 iterative_scan = "strict_order"
 lote_ingesta = 256
 
+[opensearch]
+# Servidor local de docker-compose.yml, sin seguridad y solo en 127.0.0.1. Con Docker, OPENSEARCH_URL.
+url = "http://localhost:9200"
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+lote_ingesta = 256
+espera_indexacion_s = 600
+
 [busqueda]
 top_k = 10
 modo = "hibrida"
@@ -317,9 +327,9 @@ delta_lexico = 0.03
 - **`[representacion] comparadas`** son las representaciones que se ingieren y evalúan para la comparación; los ficheros de resultados se generan con la `final`.
 - **El umbral de duplicados no está en el fichero:** se calibra con las altas de desarrollo en cada ejecución (0,7352 con los datos de la actividad).
 - **`indexing_threshold_kb`** es el tamaño a partir del cual Qdrant construye el HNSW, y se aplica a cada segmento (sección 3).
-- **`[chroma]` y `[postgres]`** repiten los parámetros de HNSW de Qdrant para que la comparación sea del motor. `[postgres] iterative_scan` evita los resultados incompletos con filtros (anexo F), y `pg_search = false` prescinde de esa extensión. La contraseña es la del servidor local de Docker, que solo escucha en `127.0.0.1`.
+- **`[chroma]`, `[postgres]` y `[opensearch]`** repiten los parámetros de HNSW de Qdrant para que la comparación sea del motor. `[postgres] iterative_scan` evita los resultados incompletos con filtros (anexo F), y `pg_search = false` prescinde de esa extensión. La contraseña es la del servidor local de Docker, que solo escucha en `127.0.0.1`.
 - **`[hibrido]`:**
-    - `bm25` elige dónde se calcula el BM25: `aplicacion` (en Python, en cualquier motor) o `motor` (integrado, en Qdrant y en PostgreSQL con pg_search); en PostgreSQL, además, `tsvector`.
+    - `bm25` elige dónde se calcula el BM25: `aplicacion` (en Python, en cualquier motor) o `motor` (integrado, en Qdrant, en OpenSearch y en PostgreSQL con pg_search); en PostgreSQL, además, `tsvector`.
     - `idioma_motor` es el idioma de la raíz de palabras del índice de texto de Qdrant.
     - `barrido_k` y `candidatos` solo los usa la comparación del anexo D.
 - **Con Chroma**, `bm25 = "motor"` no existe: hay que elegir `aplicacion` o la búsqueda `densa`.
@@ -432,3 +442,26 @@ Con un índice sobre la marca, PostgreSQL no usa el HNSW para estas consultas y 
 - **Dos ajustes imprescindibles** que no se notan en la calidad: guardar los vectores dentro de la fila (si no, con 1.536 dimensiones no se usa el HNSW y la búsqueda pasa de 18 a 208 ms) y dar al contenedor memoria compartida para construir el índice.
 
 **Decisión.** La configuración recomendada no cambia: es la de una base de datos vectorial. PostgreSQL es una alternativa viable si pesa más aprovechar un servicio gestionado. Amazon RDS y Aurora ofrecen pgvector, pero pg_search no está en sus listas de extensiones (comprobado el 11 de diciembre de 2026); la híbrida tendría que hacerse con `tsvector` o en la aplicación. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
+
+## Anexo G. Un cuarto motor: OpenSearch
+
+La otra opción gestionada habitual en AWS para vectores es Amazon OpenSearch Service. El protocolo se repitió en OpenSearch 3.9.0 (HNSW de faiss, mismos parámetros y vectores), en Docker en el mismo equipo. La híbrida integrada se hace en una sola petición: una consulta BM25 y k-NN con una tubería de búsqueda que fusiona con RRF.
+
+| Configuración (nDCG@10) | Densa | Aplicación | Integrada en OpenSearch | Integrada en Qdrant |
+|---|---|---|---|---|
+| OpenAI · `titulo` | 0,580 | 0,619 | 0,637 | 0,648 |
+| OpenAI · `completo` | 0,625 | 0,662 | 0,651 | 0,650 |
+| local · `titulo` | 0,540 | 0,633 | 0,666 | 0,654 |
+| local · `completo` | 0,526 | 0,581 | 0,619 | 0,645 |
+
+| Aspecto (misma sesión) | Qdrant | Chroma | PostgreSQL | OpenSearch |
+|---|---|---|---|---|
+| Búsqueda densa, p50 | 31–37 ms | 271–294 ms | 16–18 ms | 18–21 ms |
+| Imagen del servidor | 286 MB | 826 MB | 1,59 GB | 2,88 GB |
+
+- **Calidad.** La densa es idéntica a la de los otros tres, y la integrada queda cerca de la de Qdrant. Los eventos se ven sin fallos.
+- **Latencia.** Cerca de PostgreSQL y por debajo de Qdrant, con menos dispersión (p95 de 25 a 30 ms).
+- **Filtro de marca.** Va dentro de la consulta k-NN: en los 16 casos probados devuelve los mismos 10 resultados que la búsqueda exacta, sin ningún ajuste.
+- **Coste de operación.** Es el más pesado: unos 3,2 GiB de memoria y la imagen mayor.
+
+**Decisión.** No cambia la recomendación. OpenSearch es una alternativa viable, sobre todo si ya se usa para la búsqueda de texto. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.

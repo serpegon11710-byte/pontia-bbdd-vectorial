@@ -1,9 +1,9 @@
 """Pruebas de la búsqueda híbrida en todos los motores (entregas 8 y 11): el texto ve el estado
 actual de la colección (altas, cambios y bajas) y respeta los filtros de marca y de productos activos.
 
-- BM25 en la aplicación: Qdrant, Chroma y PostgreSQL.
-- Integrada en el motor: Qdrant ("motor") y PostgreSQL ("motor" con pg_search y "tsvector");
-  Chroma da un error claro.
+- BM25 en la aplicación: Qdrant, Chroma, PostgreSQL y OpenSearch.
+- Integrada en el motor: Qdrant y OpenSearch ("motor") y PostgreSQL ("motor" con pg_search y
+  "tsvector"); Chroma da un error claro.
 Usan una colección temporal (aurum__test__*) y un embedder falso.
 """
 
@@ -18,6 +18,7 @@ from conftest import motor_no_disponible, productos_falsos
 CASOS = [
     ("qdrant", "aplicacion"), ("qdrant", "motor"), ("chroma", "aplicacion"),
     ("postgres", "aplicacion"), ("postgres", "motor"), ("postgres", "tsvector"),
+    ("opensearch", "aplicacion"), ("opensearch", "motor"),
 ]
 
 

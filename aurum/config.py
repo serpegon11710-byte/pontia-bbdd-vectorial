@@ -34,6 +34,15 @@ _POR_DEFECTO = {
         "iterative_scan": "strict_order",
         "lote_ingesta": 256,
     },
+    # Entrega 12: un config.toml anterior funciona con OpenSearch con estos valores.
+    "opensearch": {
+        "url": "http://localhost:9200",
+        "hnsw_m": 16,
+        "hnsw_ef_construct": 128,
+        "hnsw_ef_busqueda": 128,
+        "lote_ingesta": 256,
+        "espera_indexacion_s": 600,
+    },
 }
 
 
@@ -41,10 +50,10 @@ _POR_DEFECTO = {
 def cargar() -> dict:
     """Devuelve la configuración.
 
-    Variables de entorno que sustituyen a valores del fichero: QDRANT_URL, CHROMA_URL y
-    POSTGRES_URL (direcciones de los motores; en Docker, el nombre del servicio), AURUM_PROVEEDOR
-    (proveedor de embeddings por defecto, "openai" o "local") y AURUM_MOTOR (base de datos
-    por defecto, "qdrant", "chroma" o "postgres"). Las opciones --proveedor y --motor de cada
+    Variables de entorno que sustituyen a valores del fichero: QDRANT_URL, CHROMA_URL,
+    POSTGRES_URL y OPENSEARCH_URL (direcciones de los motores; en Docker, el nombre del servicio),
+    AURUM_PROVEEDOR (proveedor de embeddings por defecto, "openai" o "local") y AURUM_MOTOR (base
+    de datos por defecto, "qdrant", "chroma", "postgres" u "opensearch"). Las opciones --proveedor y --motor de cada
     orden prevalecen sobre las variables.
     """
     load_dotenv(RAIZ / ".env")
@@ -60,10 +69,12 @@ def cargar() -> dict:
         cfg["chroma"]["url"] = os.environ["CHROMA_URL"]
     if os.environ.get("POSTGRES_URL"):
         cfg["postgres"]["url"] = os.environ["POSTGRES_URL"]
+    if os.environ.get("OPENSEARCH_URL"):
+        cfg["opensearch"]["url"] = os.environ["OPENSEARCH_URL"]
     motor = os.environ.get("AURUM_MOTOR", "").strip().lower()
     if motor:
-        if motor not in ("qdrant", "chroma", "postgres"):
-            raise SystemExit(f"AURUM_MOTOR debe ser 'qdrant', 'chroma' o 'postgres', no {motor!r}")
+        if motor not in ("qdrant", "chroma", "postgres", "opensearch"):
+            raise SystemExit(f"AURUM_MOTOR debe ser 'qdrant', 'chroma', 'postgres' u 'opensearch', no {motor!r}")
         cfg["motor"]["por_defecto"] = motor
     proveedor = os.environ.get("AURUM_PROVEEDOR", "").strip().lower()
     if proveedor:

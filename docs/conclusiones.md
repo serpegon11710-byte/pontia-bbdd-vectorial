@@ -45,6 +45,14 @@ La recomendación de la actividad sigue siendo una base de datos vectorial. Post
 - Con filtros que caigan sobre el índice HNSW hay que activar `hnsw.iterative_scan`: con su valor por defecto, una consulta filtrada puede volver vacía sin dar error ([detalle](analisis/por-motor.md#el-filtro-de-marca-en-postgresql)).
 - Amazon RDS y Aurora ofrecen pgvector, pero pg_search no está en sus listas de extensiones. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
 
+## Si hay que usar OpenSearch
+
+También es una alternativa viable, sobre todo si ya se usa Amazon OpenSearch Service para la búsqueda de texto ([Por motor](analisis/por-motor.md#opensearch)):
+
+- Misma calidad densa, menos latencia que Qdrant en local, híbrida integrada en una sola petición y filtro de marca sin ajustes.
+- Es el que más pesa: imagen de 2,88 GB y unos 3,2 GiB de memoria para 15.000 productos.
+- Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
+
 ## Alternativa sin clave ni coste
 
 El modelo local `multilingual-e5-small` con la representación `titulo`, para quien no pueda depender de un proveedor externo. Con la búsqueda híbrida integrada alcanza nDCG 0,654, al nivel de OpenAI; con la densa sola se queda en 0,540. Su primera ingesta tarda unos 13 minutos en CPU. Se activa sin tocar `config.toml`, con `AURUM_PROVEEDOR=local` y `--representacion titulo` ([Instalación](instalacion/README.md#prioridad)).
@@ -104,6 +112,15 @@ hnsw_ef_construct = 128
 hnsw_ef_busqueda = 128
 iterative_scan = "strict_order"
 lote_ingesta = 256
+
+[opensearch]
+# Servidor local de docker-compose.yml, sin seguridad y solo en 127.0.0.1. Con Docker, OPENSEARCH_URL.
+url = "http://localhost:9200"
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+lote_ingesta = 256
+espera_indexacion_s = 600
 
 [busqueda]
 top_k = 10

@@ -5,7 +5,7 @@ Qué se comparó, con qué método y qué salió. Los números de calidad están
 | Documento | Contenido |
 |---|---|
 | [Metodología](metodologia.md) | Configuraciones comparadas, pruebas, métricas, calibración de duplicados y orden de ejecución |
-| [Por motor](por-motor.md) | Qdrant, Chroma y PostgreSQL: calidad, fidelidad del índice, latencia, eventos y filtros |
+| [Por motor](por-motor.md) | Qdrant, Chroma, PostgreSQL y OpenSearch: calidad, fidelidad del índice, latencia, eventos y filtros |
 | [Por parámetro](por-parametro.md) | Representación textual, regla de duplicados y búsqueda híbrida (dónde calcular el BM25) |
 | [Modelo local frente a cloud](local-vs-cloud.md) | `multilingual-e5-small` en CPU frente a OpenAI `text-embedding-3-small` |
 | [Conclusiones](../conclusiones.md) | La configuración recomendada y su `config.toml` |
@@ -39,7 +39,7 @@ Qué se comparó, con qué método y qué salió. Los números de calidad están
   - **Denso:** el vecino más próximo en la base de datos vectorial.
   - **BM25** (el de la aplicación) y **BM25 de Qdrant:** solo texto. El de Qdrant reduce las palabras a su raíz en español.
   - **Híbrido:** fusiona con RRF el ranking denso y el de BM25 (`k = 60`, 50 candidatos de cada uno). En el **híbrido · aplicación**, el BM25 y la fusión se calculan en Python; en el **híbrido · integrado**, los hace Qdrant en una sola consulta. Comparación completa: [Por parámetro](por-parametro.md#búsqueda-híbrida).
-- **Los dos motores dan la misma calidad.** Denso y BM25 son idénticos en Qdrant y en Chroma, en las 4 combinaciones. El híbrido de la aplicación difiere como mucho en 0,012 ([Por motor](por-motor.md#calidad)). Chroma no tiene híbrido integrado. PostgreSQL, añadido después, da la misma calidad densa; sus tablas están en [Por motor](por-motor.md#postgresql).
+- **Los dos motores dan la misma calidad.** Denso y BM25 son idénticos en Qdrant y en Chroma, en las 4 combinaciones. El híbrido de la aplicación difiere como mucho en 0,012 ([Por motor](por-motor.md#calidad)). Chroma no tiene híbrido integrado. PostgreSQL, añadido después, da la misma calidad densa; sus tablas están en [Por motor](por-motor.md#postgresql). Lo mismo con [OpenSearch](por-motor.md#opensearch).
 - **En negrita, la configuración recomendada** ([Conclusiones](../conclusiones.md)). Con 8 consultas empata con el híbrido de la aplicación y tarda lo mismo que el denso.
 - **«Top-10 con juicio»** es la fracción de los resultados que tiene juicio de relevancia. El resto cuenta como irrelevante, así que las métricas son una cota inferior.
 - **Con 8 consultas, una sola mueve la media unas 0,04:** las diferencias pequeñas no son concluyentes.
@@ -52,7 +52,7 @@ Qué se comparó, con qué método y qué salió. Los números de calidad están
 
 ### Detección de duplicados
 
-Regla `score_lexico`, umbral calibrado solo con las 14 altas de desarrollo. Idéntico en Qdrant y en Chroma.
+Regla `score_lexico`, umbral calibrado solo con las 14 altas de desarrollo. Idéntico en los cuatro motores con `completo`, con las órdenes en el mismo orden (`eventos` antes que `duplicados`).
 
 | Proveedor | Representación | Umbral | F1 (desarrollo) | Evaluación: marcadas como duplicado |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ Con la búsqueda exacta como oráculo, el índice queda descartado en todas las 
 Todas las configuraciones, en el orden de la [metodología](metodologia.md#5-orden-de-ejecución). Las órdenes se lanzan como explica [Instalación](../instalacion/README.md#cómo-se-ejecutan-las-órdenes); aquí, en el equipo:
 
 ```bash
-# Para cada motor (qdrant, chroma, postgres) y proveedor (openai, local):
+# Para cada motor (qdrant, chroma, postgres, opensearch) y proveedor (openai, local):
 python -m aurum ingestar --recrear --motor qdrant --proveedor openai   # catálogo inicial (embeddings de la caché)
 python -m aurum evaluar            --motor qdrant --proveedor openai   # calidad, fidelidad y latencia
 python -m aurum hibrido            --motor qdrant --proveedor openai   # BM25, denso e híbridos (aplicación y los integrados del motor)
@@ -104,6 +104,8 @@ python -m aurum resultados         --motor qdrant --proveedor openai --represent
 python scripts/medir_latencia.py --motores qdrant chroma              # latencia en la misma sesión (latencia_motores.json)
 python scripts/medir_latencia.py --motores qdrant chroma postgres     # ídem, con PostgreSQL (latencia_motores__postgres.json)
 python scripts/medir_filtro_postgres.py                               # filtro de marca en PostgreSQL (con la ingesta hecha)
+python scripts/medir_latencia.py --motores qdrant chroma postgres opensearch --salida latencia_motores__opensearch.json
+python scripts/medir_filtro_opensearch.py                             # filtro de marca en OpenSearch (con la ingesta hecha)
 python scripts/analizar_errores.py --proveedor openai --representacion completo   # nDCG por consulta y top-10 con etiquetas
 uv run --with matplotlib python scripts/graficas_comparativa.py       # docs/img/comparativa_ndcg.png y comparativa_latencia.png
 uv run --with matplotlib python scripts/grafica_hibrida.py            # docs/img/comparativa_hibrida.png y latencia_hibrida.png
@@ -111,6 +113,7 @@ uv run --with matplotlib python scripts/grafica_hibrida.py            # docs/img
 # Tiempos de ingesta repetidos (unos 75 min: reingesta desde cero 5 veces cada configuración):
 python scripts/medir_tiempos.py --repeticiones 5                      # resultados/experimentos/tiempos_ingesta.json
 python scripts/medir_tiempos.py --repeticiones 5 --motores postgres --salida tiempos_ingesta__postgres.json
+python scripts/medir_tiempos.py --repeticiones 5 --motores opensearch --salida tiempos_ingesta__opensearch.json
 uv run --with matplotlib python scripts/grafica_tiempos.py            # docs/img/tiempos_ingesta.png
 
 # Reordenación con cross-encoder, representación completo (horas en CPU con el modelo fuerte;
@@ -141,6 +144,7 @@ resultados/
 │                                     por búsqueda (densa, hibrida-aplicacion, hibrida-motor)
 ├── chroma__<proveedor>__<repr>/   ← lo mismo en Chroma
 ├── postgres__<proveedor>__<repr>/ ← lo mismo en PostgreSQL
+├── opensearch__<proveedor>__<repr>/ ← lo mismo en OpenSearch
 └── experimentos/                  ← detalle de cada ejecución (JSON)
 ```
 
@@ -159,11 +163,13 @@ Formato de los JSON de `experimentos/`. Ojo: `por_consulta` es un **diccionario*
 | `comparativa__[chroma__]<proveedor>.json` | **Lista** de sistemas: `{sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, más `fidelidad_ann`, `p50_ms` y `p95_ms` en los densos |
 | `comparativa_8_configuraciones.json`, `latencia_motores.json` | Resumen de las 8 configuraciones y latencia de los dos motores en la misma sesión |
 | `latencia_motores__postgres.json`, `tiempos_ingesta__postgres.json` | Mismo formato que los anteriores, con PostgreSQL |
+| `latencia_motores__opensearch.json`, `tiempos_ingesta__opensearch.json` | Mismo formato, con OpenSearch |
+| `filtro_opensearch__<coleccion>.json` | Por tipo de marca (propia o ajena): resultados devueltos, listas cortas, coincidencia con la exacta y latencia |
 | `filtro_postgres__<coleccion>.json` | Por escenario (`planificador`, `hnsw_forzado`), modo de `iterative_scan` y tipo de marca (propia o ajena): resultados devueltos, listas vacías, coincidencia con la exacta, latencia y plan de la consulta |
 | `eventos__<coleccion>.json` | Recuentos, `idempotente`, `operaciones` por tipo, `verificacion` (lista: `sequence`, `tipo`, `product_id`, `visible_por_id_ms`, `visible_por_busqueda_ms`, `visible_hibrida_aplicacion_ms`, `visible_hibrida_aplicacion_otro_proceso_ms` y, en Qdrant, `visible_hibrida_motor_ms`) y `fallos_de_visibilidad` |
 | `duplicados__<coleccion>.json` | `regla_elegida`, `delta_lexico`, `reglas_calibradas_en_desarrollo` (por regla: `umbral`, TP/FP/FN/TN, `precision`, `recall`, `f1`, `errores`, `barrido`), `casos_desarrollo` y `casos_evaluacion` |
 
-`<coleccion>` es `aurum__<proveedor>__<representacion>` en Qdrant `chroma__aurum__<proveedor>__<representacion>` en Chroma y `postgres__aurum__<proveedor>__<representacion>` en PostgreSQL.
+`<coleccion>` es `aurum__<proveedor>__<representacion>` en Qdrant `chroma__aurum__<proveedor>__<representacion>` en Chroma `postgres__aurum__<proveedor>__<representacion>` en PostgreSQL y `opensearch__aurum__<proveedor>__<representacion>` en OpenSearch.
 
 ```python
 import json

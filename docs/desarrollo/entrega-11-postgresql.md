@@ -70,4 +70,4 @@ Una primera versión de la medición daba los tres modos iguales porque el plan 
 
 Calidad, latencia, ingesta y tamaños, frente a Qdrant y Chroma: [comparación por motor](../analisis/por-motor.md).
 
-En los eventos del catálogo, las cuatro configuraciones de PostgreSQL ven las altas, los cambios y las bajas, y repetirlos no cambia nada. Los duplicados de desarrollo dan F1 1,000 con los dos modelos, con los mismos umbrales que Qdrant y Chroma.
+En los eventos del catálogo, las cuatro configuraciones de PostgreSQL ven las altas, los cambios y las bajas, y repetirlos no cambia nada. Los duplicados de desarrollo dan F1 1,000 con los dos modelos, con los mismos umbrales que Qdrant y Chroma. (Cuando se publicó esta entrega no era así: `duplicados` se había ejecutado antes que `eventos`. Se repitió en la [entrega 12](entrega-12-opensearch.md#el-orden-de-duplicados-y-eventos), y con ese orden coinciden.)

@@ -5,9 +5,10 @@ se hacen en momentos distintos, la carga del equipo puede pesar más que el moto
 mide los motores seguidos, consulta a consulta y rotando el orden en cada repetición, con los
 mismos vectores de consulta (de la caché) y sobre colecciones con el mismo contenido.
 
-Escribe resultados/experimentos/latencia_motores.json. Uso:
+Escribe resultados/experimentos/latencia_motores.json (o el fichero de `--salida`). Uso:
 
-    python scripts/medir_latencia.py [--repeticiones 20] [--motores qdrant chroma postgres]
+    python scripts/medir_latencia.py [--repeticiones 20] [--motores qdrant chroma postgres opensearch]
+        [--salida latencia_motores__opensearch.json]
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--repeticiones", type=int, default=20)
     p.add_argument("--motores", nargs="+", default=list(motores.MOTORES), choices=motores.MOTORES)
+    p.add_argument("--salida", default="latencia_motores.json")
     args = p.parse_args()
     top_k = config.cargar()["busqueda"]["top_k"]
     textos = []
@@ -63,14 +65,14 @@ def main() -> int:
         print(f"{prov:7} {rep:9} recuentos={recuentos}  " + "  ".join(f"{k} p50={fila[k]['p50_ms']:.2f} p95={fila[k]['p95_ms']:.2f}" for k in m))
     resultado["que_mide"] = (
         "búsqueda top-10 sin filtro con el vector ya calculado; los servidores en Docker, en el mismo equipo "
-        "(Qdrant y Chroma por HTTP, PostgreSQL por su protocolo); motores alternados consulta a consulta"
+        "(Qdrant, Chroma y OpenSearch por HTTP, PostgreSQL por su protocolo); motores alternados consulta a consulta"
     )
     resultado["motores"] = list(m)
     entorno = {}
     for x in m.values():
         entorno.update(x.entorno())
     resultado["entorno"] = {**entorno, "motor": " y ".join(m)}
-    destino = RAIZ / "resultados" / "experimentos" / "latencia_motores.json"
+    destino = RAIZ / "resultados" / "experimentos" / args.salida
     destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print("Escrito", destino.relative_to(RAIZ))
     return 0

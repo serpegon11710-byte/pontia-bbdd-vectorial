@@ -1,0 +1,32 @@
+{
+  "coleccion": "aurum__local__titulo",
+  "motor": "opensearch",
+  "proveedor": "local",
+  "modelo": "intfloat/multilingual-e5-small",
+  "dimension": 384,
+  "representacion": "titulo",
+  "productos": 15000,
+  "textos_calculados_en_esta_ejecucion": 0,
+  "llamadas_api": 0,
+  "segundos_embeddings": 35.6,
+  "segundos_crear_coleccion": 0.5,
+  "segundos_ingesta": 21.2,
+  "segundos_indexacion": 10.2,
+  "estado_final": {
+    "coleccion": "aurum__local__titulo",
+    "puntos": 15000,
+    "esperados": 15000,
+    "estado": "green",
+    "segundos_union_segmentos": 10.19
+  },
+  "entorno": {
+    "fecha": "2026-12-12T16:38:34",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "opensearch",
+    "opensearch_py": "3.2.0",
+    "opensearch_servidor": "3.9.0",
+    "opensearch_url": "http://localhost:9200"
+  }
+}

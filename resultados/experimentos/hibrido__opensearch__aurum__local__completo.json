@@ -1,0 +1,242 @@
+{
+  "configuracion": {
+    "motor": "opensearch",
+    "proveedor": "local",
+    "modelo": "intfloat/multilingual-e5-small",
+    "representacion": "completo",
+    "coleccion": "aurum__local__completo",
+    "k_rrf": 60,
+    "candidatos_por_ranking": 50,
+    "bm25_evaluados": [
+      "aplicacion",
+      "motor"
+    ],
+    "bm25_aplicacion": "Okapi BM25 (k1=1,5, b=0,75) sin raíz de palabras, sobre la payload de la colección",
+    "bm25_motor": "BM25 de OpenSearch (k1=1,2, b=0,75 por defecto), raíz en español y sin tildes",
+    "orden_en_empate": "aplicación y PostgreSQL: mejor posición y, a igualdad, el denso; Qdrant: el suyo"
+  },
+  "media": {
+    "denso": {
+      "ndcg_at_10": 0.5255618151127597,
+      "recall_at_10": 0.2066140848398913,
+      "mrr_at_10": 0.71875,
+      "juzgados_en_top10": 0.5375000000000001
+    },
+    "bm25": {
+      "ndcg_at_10": 0.5516511553222051,
+      "recall_at_10": 0.18726416952223401,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6125
+    },
+    "hibrido": {
+      "ndcg_at_10": 0.5809807136683487,
+      "recall_at_10": 0.23167808893615344,
+      "mrr_at_10": 0.78125,
+      "juzgados_en_top10": 0.6000000000000001
+    },
+    "bm25_motor": {
+      "ndcg_at_10": 0.6242485289200062,
+      "recall_at_10": 0.23845464571271022,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6125
+    },
+    "hibrido_motor": {
+      "ndcg_at_10": 0.6188693992893808,
+      "recall_at_10": 0.2455975028555674,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6375
+    }
+  },
+  "barrido_k_rrf": [
+    {
+      "k_rrf": 10,
+      "ndcg_at_10": 0.6009079415326982,
+      "recall_at_10": 0.23524951750758202,
+      "mrr_at_10": 0.8125,
+      "juzgados_en_top10": 0.6125
+    },
+    {
+      "k_rrf": 30,
+      "ndcg_at_10": 0.5908880739380689,
+      "recall_at_10": 0.23524951750758202,
+      "mrr_at_10": 0.78125,
+      "juzgados_en_top10": 0.6125
+    },
+    {
+      "k_rrf": 60,
+      "ndcg_at_10": 0.5809807136683487,
+      "recall_at_10": 0.23167808893615344,
+      "mrr_at_10": 0.78125,
+      "juzgados_en_top10": 0.6000000000000001
+    },
+    {
+      "k_rrf": 100,
+      "ndcg_at_10": 0.5809807136683487,
+      "recall_at_10": 0.23167808893615344,
+      "mrr_at_10": 0.78125,
+      "juzgados_en_top10": 0.6000000000000001
+    }
+  ],
+  "barrido_k_rrf_motor": [
+    {
+      "k_rrf": 10,
+      "ndcg_at_10": 0.6172266686050794,
+      "recall_at_10": 0.2420260742841388,
+      "mrr_at_10": 0.8125,
+      "juzgados_en_top10": 0.625
+    },
+    {
+      "k_rrf": 30,
+      "ndcg_at_10": 0.6191403140554148,
+      "recall_at_10": 0.2455975028555674,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6375
+    },
+    {
+      "k_rrf": 60,
+      "ndcg_at_10": 0.6188693992893808,
+      "recall_at_10": 0.2455975028555674,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6375
+    },
+    {
+      "k_rrf": 100,
+      "ndcg_at_10": 0.6182956160659987,
+      "recall_at_10": 0.2455975028555674,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6375
+    }
+  ],
+  "frente_al_denso": {
+    "bm25": {
+      "consultas_que_mejoran": 4,
+      "consultas_que_empeoran": 3,
+      "consultas_iguales": 1
+    },
+    "hibrido": {
+      "consultas_que_mejoran": 5,
+      "consultas_que_empeoran": 1,
+      "consultas_iguales": 2
+    },
+    "bm25_motor": {
+      "consultas_que_mejoran": 5,
+      "consultas_que_empeoran": 1,
+      "consultas_iguales": 2
+    },
+    "hibrido_motor": {
+      "consultas_que_mejoran": 5,
+      "consultas_que_empeoran": 1,
+      "consultas_iguales": 2
+    }
+  },
+  "por_consulta": {
+    "13357": {
+      "consulta": "base tapizada 160x200 sin patas",
+      "ndcg_denso": 0.6278294894379945,
+      "ndcg_bm25": 0.729642167154697,
+      "ndcg_hibrido": 0.7003850216136719,
+      "ndcg_bm25_motor": 0.7530991005285359,
+      "ndcg_hibrido_motor": 0.730465268296475,
+      "solape_denso_bm25_top10": 2,
+      "solape_denso_bm25_motor_top10": 6
+    },
+    "18868": {
+      "consulta": "botines marrones mujer tacon medio",
+      "ndcg_denso": 0.3147087763301357,
+      "ndcg_bm25": 0.155823744736126,
+      "ndcg_hibrido": 0.3394478881158722,
+      "ndcg_bm25_motor": 0.532717951168787,
+      "ndcg_hibrido_motor": 0.4138594552325346,
+      "solape_denso_bm25_top10": 3,
+      "solape_denso_bm25_motor_top10": 5
+    },
+    "28703": {
+      "consulta": "convertibles 2 en 1 portátil tactil",
+      "ndcg_denso": 0.7655934900767001,
+      "ndcg_bm25": 0.7901314056020938,
+      "ndcg_hibrido": 0.8006937664098819,
+      "ndcg_bm25_motor": 0.8424933491644844,
+      "ndcg_hibrido_motor": 0.8630152897016882,
+      "solape_denso_bm25_top10": 5,
+      "solape_denso_bm25_motor_top10": 5
+    },
+    "31224": {
+      "consulta": "cámaras bridge baratas",
+      "ndcg_denso": 0.49702306393851947,
+      "ndcg_bm25": 0.23230120691461892,
+      "ndcg_hibrido": 0.5430204708823075,
+      "ndcg_bm25_motor": 0.5430204708823075,
+      "ndcg_hibrido_motor": 0.5220996575315681,
+      "solape_denso_bm25_top10": 2,
+      "solape_denso_bm25_motor_top10": 5
+    },
+    "33633": {
+      "consulta": "disfraz halloween talla grande hombre",
+      "ndcg_denso": 0.0,
+      "ndcg_bm25": 0.04209923526420769,
+      "ndcg_hibrido": 0.0,
+      "ndcg_bm25_motor": 0.0,
+      "ndcg_hibrido_motor": 0.0,
+      "solape_denso_bm25_top10": 5,
+      "solape_denso_bm25_motor_top10": 4
+    },
+    "38249": {
+      "consulta": "estantes sin taladro habitacion",
+      "ndcg_denso": 0.09478836436955079,
+      "ndcg_bm25": 0.6970710715214056,
+      "ndcg_hibrido": 0.3621108234757072,
+      "ndcg_bm25_motor": 0.5957616317188125,
+      "ndcg_hibrido_motor": 0.5708588662113934,
+      "solape_denso_bm25_top10": 0,
+      "solape_denso_bm25_motor_top10": 1
+    },
+    "43240": {
+      "consulta": "funda ipad air 4 sin tapa",
+      "ndcg_denso": 0.9045513367491769,
+      "ndcg_bm25": 0.7661404113844916,
+      "ndcg_hibrido": 0.902187738849349,
+      "ndcg_bm25_motor": 0.7268957278971221,
+      "ndcg_hibrido_motor": 0.8506566573413871,
+      "solape_denso_bm25_top10": 4,
+      "solape_denso_bm25_motor_top10": 3
+    },
+    "61533": {
+      "consulta": "lentejas sin gluten",
+      "ndcg_denso": 1.0,
+      "ndcg_bm25": 1.0,
+      "ndcg_hibrido": 1.0,
+      "ndcg_bm25_motor": 1.0,
+      "ndcg_hibrido_motor": 1.0,
+      "solape_denso_bm25_top10": 8,
+      "solape_denso_bm25_motor_top10": 9
+    }
+  },
+  "latencia_ms": {
+    "hibrido": {
+      "p50": 38.389550001738826,
+      "p95": 70.31684999565184,
+      "mediciones": 80
+    },
+    "hibrido_motor": {
+      "p50": 28.467950000049314,
+      "p95": 53.81452499641454,
+      "mediciones": 80
+    },
+    "construccion_indice_bm25_aplicacion_s": 10.81,
+    "documentos_indice_bm25_aplicacion": 15000,
+    "que_mide": {
+      "hibrido": "BM25 de la aplicación (índice ya construido) + búsqueda del vector en el motor + fusión RRF en Python",
+      "hibrido_motor": "una sola consulta a opensearch: BM25 de OpenSearch (k1=1,2, b=0,75 por defecto), raíz en español y sin tildes + vector, fusionados por el motor"
+    }
+  },
+  "entorno": {
+    "fecha": "2026-12-12T15:27:36",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "opensearch",
+    "opensearch_py": "3.2.0",
+    "opensearch_servidor": "3.9.0",
+    "opensearch_url": "http://localhost:9200"
+  }
+}

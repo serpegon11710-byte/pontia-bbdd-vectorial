@@ -4,90 +4,101 @@
   "delta_lexico": 0.03,
   "reglas_calibradas_en_desarrollo": {
     "score": {
-      "umbral": 0.9122851329500786,
-      "tp": 7,
-      "fp": 0,
-      "fn": 0,
+      "umbral": 0.9110617893114834,
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
       "tn": 7,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "errores": [],
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1": 0.8571428571428571,
+      "errores": [
+        {
+          "tipo": "falso_positivo",
+          "incoming_id": "DEV-DUP-002",
+          "titulo_alta": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4. - distribuido por meross",
+          "score": 0.9582041526911185,
+          "margen": 0.0002109408252870537,
+          "referencia": "B07NV4L2W5",
+          "candidato": "B07PG68NDX",
+          "titulo_candidato": "Interruptor Universal Inteligente con Wi-Fi con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 2."
+        }
+      ],
       "barrido": [
         {
-          "umbral": 0.8765765093980763,
-          "precision": 0.5384615384615384,
-          "recall": 1.0,
-          "f1": 0.7000000000000001
+          "umbral": 0.8780791163036821,
+          "precision": 0.46153846153846156,
+          "recall": 0.8571428571428571,
+          "f1": 0.6
         },
         {
-          "umbral": 0.8791837095148207,
-          "precision": 0.5833333333333334,
-          "recall": 1.0,
-          "f1": 0.7368421052631579
+          "umbral": 0.8798677396853141,
+          "precision": 0.5,
+          "recall": 0.8571428571428571,
+          "f1": 0.631578947368421
         },
         {
           "umbral": 0.8834147556815577,
-          "precision": 0.6363636363636364,
-          "recall": 1.0,
-          "f1": 0.7777777777777778
+          "precision": 0.5454545454545454,
+          "recall": 0.8571428571428571,
+          "f1": 0.6666666666666665
         },
         {
           "umbral": 0.8861374327029511,
-          "precision": 0.7,
-          "recall": 1.0,
-          "f1": 0.8235294117647058
+          "precision": 0.6,
+          "recall": 0.8571428571428571,
+          "f1": 0.7058823529411764
         },
         {
           "umbral": 0.8888051211833954,
-          "precision": 0.7777777777777778,
-          "recall": 1.0,
-          "f1": 0.8750000000000001
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75
         },
         {
           "umbral": 0.8919338381878932,
-          "precision": 0.875,
-          "recall": 1.0,
-          "f1": 0.9333333333333333
-        },
-        {
-          "umbral": 0.9122851329500786,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        {
-          "umbral": 0.937072491465804,
-          "precision": 1.0,
+          "precision": 0.75,
           "recall": 0.8571428571428571,
-          "f1": 0.923076923076923
+          "f1": 0.7999999999999999
         },
         {
-          "umbral": 0.950693371850649,
-          "precision": 1.0,
+          "umbral": 0.9110617893114834,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        },
+        {
+          "umbral": 0.9358491478272087,
+          "precision": 0.8333333333333334,
           "recall": 0.7142857142857143,
-          "f1": 0.8333333333333333
+          "f1": 0.7692307692307692
         },
         {
-          "umbral": 0.967248113181088,
+          "umbral": 0.9502269953354021,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "f1": 0.6666666666666666
+        },
+        {
+          "umbral": 0.9665599194754546,
           "precision": 1.0,
           "recall": 0.5714285714285714,
           "f1": 0.7272727272727273
         },
         {
-          "umbral": 0.9799455697695041,
+          "umbral": 0.9793271735360879,
           "precision": 1.0,
           "recall": 0.42857142857142855,
           "f1": 0.6
         },
         {
-          "umbral": 0.9862995742697949,
+          "umbral": 0.9855787161761932,
           "precision": 1.0,
           "recall": 0.2857142857142857,
           "f1": 0.4444444444444445
         },
         {
-          "umbral": 0.9894441968533894,
+          "umbral": 0.988538414923049,
           "precision": 1.0,
           "recall": 0.14285714285714285,
           "f1": 0.25
@@ -95,7 +106,7 @@
       ]
     },
     "score_lexico": {
-      "umbral": 0.9122851329500786,
+      "umbral": 0.9110617893114834,
       "tp": 7,
       "fp": 0,
       "fn": 0,
@@ -106,13 +117,13 @@
       "errores": [],
       "barrido": [
         {
-          "umbral": 0.8765765093980763,
+          "umbral": 0.8780791163036821,
           "precision": 0.5384615384615384,
           "recall": 1.0,
           "f1": 0.7000000000000001
         },
         {
-          "umbral": 0.8791837095148207,
+          "umbral": 0.8798677396853141,
           "precision": 0.5833333333333334,
           "recall": 1.0,
           "f1": 0.7368421052631579
@@ -142,43 +153,43 @@
           "f1": 0.9333333333333333
         },
         {
-          "umbral": 0.9122851329500786,
+          "umbral": 0.9110617893114834,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0
         },
         {
-          "umbral": 0.937072491465804,
+          "umbral": 0.9358491478272087,
           "precision": 1.0,
           "recall": 0.8571428571428571,
           "f1": 0.923076923076923
         },
         {
-          "umbral": 0.950693371850649,
+          "umbral": 0.9502269953354021,
           "precision": 1.0,
           "recall": 0.7142857142857143,
           "f1": 0.8333333333333333
         },
         {
-          "umbral": 0.967248113181088,
+          "umbral": 0.9665599194754546,
           "precision": 1.0,
           "recall": 0.5714285714285714,
           "f1": 0.7272727272727273
         },
         {
-          "umbral": 0.9799455697695041,
+          "umbral": 0.9793271735360879,
           "precision": 1.0,
           "recall": 0.42857142857142855,
           "f1": 0.6
         },
         {
-          "umbral": 0.9862995742697949,
+          "umbral": 0.9855787161761932,
           "precision": 1.0,
           "recall": 0.2857142857142857,
           "f1": 0.4444444444444445
         },
         {
-          "umbral": 0.9894441968533894,
+          "umbral": 0.988538414923049,
           "precision": 1.0,
           "recall": 0.14285714285714285,
           "f1": 0.25
@@ -193,9 +204,9 @@
       "top": [
         {
           "product_id": "B000G3T55M",
-          "title": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), S",
-          "score": 0.9880673296411454,
-          "jaccard_titulo": 0.75
+          "title": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), S - ficha revisada",
+          "score": 0.9874187715400015,
+          "jaccard_titulo": 0.6428571428571429
         },
         {
           "product_id": "B00MG5Q8TE",
@@ -222,8 +233,8 @@
           "jaccard_titulo": 0.13636363636363635
         }
       ],
-      "score": 0.9880673296411454,
-      "margen": 0.0014821886132843076,
+      "score": 0.9874187715400015,
+      "margen": 0.0008336305121403598,
       "es_duplicado": true,
       "referencia": "B000G3T55M"
     },
@@ -232,16 +243,16 @@
       "titulo_alta": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4. - distribuido por meross",
       "top": [
         {
-          "product_id": "B07NV4L2W5",
-          "title": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4.",
-          "score": 0.9591369057216121,
-          "jaccard_titulo": 0.9130434782608695
-        },
-        {
           "product_id": "B07PG68NDX",
           "title": "Interruptor Universal Inteligente con Wi-Fi con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 2.",
           "score": 0.9582041526911185,
           "jaccard_titulo": 0.8333333333333334
+        },
+        {
+          "product_id": "B07NV4L2W5",
+          "title": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4. - ficha revisada",
+          "score": 0.9579932118658314,
+          "jaccard_titulo": 0.84
         },
         {
           "product_id": "B08NP5VCH9",
@@ -262,8 +273,8 @@
           "jaccard_titulo": 0.2647058823529412
         }
       ],
-      "score": 0.9591369057216121,
-      "margen": 0.0009327530304936715,
+      "score": 0.9582041526911185,
+      "margen": 0.0002109408252870537,
       "es_duplicado": true,
       "referencia": "B07NV4L2W5"
     },
@@ -273,9 +284,9 @@
       "top": [
         {
           "product_id": "B00BEFAR80",
-          "title": "Gel de contacto 250g. axion | Mejora la conductividad de los electrodos TENS y EMS bien usados o de caucho | Gel conductor para electrodos de caucho o parches",
+          "title": "Gel de contacto 250g. axion | Mejora la conductividad de los electrodos TENS y EMS bien usados o de caucho | Gel conductor para electrodos de caucho o parches - ficha revisada",
           "score": 0.9422498379796856,
-          "jaccard_titulo": 0.95
+          "jaccard_titulo": 0.8636363636363636
         },
         {
           "product_id": "B001NM0TQY",
@@ -313,9 +324,9 @@
       "top": [
         {
           "product_id": "B076HKFZ8N",
-          "title": "Teka - Campana Extractora, Touch Control y Motor ECOPOWER, Modelo DLH 986, Negro, 67 x 90 x 48 cm",
-          "score": 0.9908210640656332,
-          "jaccard_titulo": 1.0
+          "title": "Teka - Campana Extractora, Touch Control y Motor ECOPOWER, Modelo DLH 986, Negro, 67 x 90 x 48 cm - ficha revisada",
+          "score": 0.9896580583060963,
+          "jaccard_titulo": 0.8947368421052632
         },
         {
           "product_id": "B010A0T2WQ",
@@ -342,8 +353,8 @@
           "jaccard_titulo": 0.11428571428571428
         }
       ],
-      "score": 0.9908210640656332,
-      "margen": 0.08125478083962001,
+      "score": 0.9896580583060963,
+      "margen": 0.08009177508008314,
       "es_duplicado": true,
       "referencia": "B076HKFZ8N"
     },
@@ -353,9 +364,9 @@
       "top": [
         {
           "product_id": "B07JYHSK27",
-          "title": "G-Shock [Casio] de CASIO Frogman 35 Aniversario océano de Magma Solar de Radio GWF-1035F-1JR Hombres",
-          "score": 0.9845318188984443,
-          "jaccard_titulo": 0.8823529411764706
+          "title": "G-Shock [Casio] de CASIO Frogman 35 Aniversario océano de Magma Solar de Radio GWF-1035F-1JR Hombres - ficha revisada",
+          "score": 0.9837386608123849,
+          "jaccard_titulo": 0.7894736842105263
         },
         {
           "product_id": "B01BBWU834",
@@ -382,8 +393,8 @@
           "jaccard_titulo": 0.0
         }
       ],
-      "score": 0.9845318188984443,
-      "margen": 0.11627344614558388,
+      "score": 0.9837386608123849,
+      "margen": 0.11548028805952448,
       "es_duplicado": true,
       "referencia": "B07JYHSK27"
     },
@@ -393,9 +404,9 @@
       "top": [
         {
           "product_id": "B07N379P73",
-          "title": "MOMBEBE COSLAND Traje Cocinero Niño Halloween Conjunto de Camiseta Manga Larga 2 Años Blanco",
-          "score": 0.9318951449519223,
-          "jaccard_titulo": 0.8571428571428571
+          "title": "MOMBEBE COSLAND Traje Cocinero Niño Halloween Conjunto de Camiseta Manga Larga 2 Años Blanco - ficha revisada",
+          "score": 0.9294484576747318,
+          "jaccard_titulo": 0.75
         },
         {
           "product_id": "B0758Z62TM",
@@ -422,8 +433,8 @@
           "jaccard_titulo": 0.07142857142857142
         }
       ],
-      "score": 0.9318951449519223,
-      "margen": 0.05045878285660943,
+      "score": 0.9294484576747318,
+      "margen": 0.04801209557941899,
       "es_duplicado": true,
       "referencia": "B07N379P73"
     },
@@ -433,9 +444,9 @@
       "top": [
         {
           "product_id": "B077FZDNJ2",
-          "title": "Bedsure Manta Cama 90 Invierno - Manta Sofa Grande Polar Reversible de Franela y Sherpa, Manta Sofa Gruesa 150x200 cm de Microfibra Suave y Borreguito, Gris",
-          "score": 0.975359320640564,
-          "jaccard_titulo": 1.0
+          "title": "Bedsure Manta Cama 90 Invierno - Manta Sofa Grande Polar Reversible de Franela y Sherpa, Manta Sofa Gruesa 150x200 cm de Microfibra Suave y Borreguito, Gris - ficha revisada",
+          "score": 0.9749156862597909,
+          "jaccard_titulo": 0.9090909090909091
         },
         {
           "product_id": "B077D1V7SJ",
@@ -462,8 +473,8 @@
           "jaccard_titulo": 0.3225806451612903
         }
       ],
-      "score": 0.975359320640564,
-      "margen": 0.015943050384521484,
+      "score": 0.9749156862597909,
+      "margen": 0.015499416003748379,
       "es_duplicado": true,
       "referencia": "B077FZDNJ2"
     },
@@ -592,6 +603,12 @@
       "titulo_alta": "Temporizador visual silencioso para técnicas de estudio",
       "top": [
         {
+          "product_id": "AURUM-NEW-006",
+          "title": "Estantería adhesiva para dormitorio sin agujeros",
+          "score": 0.8787631464741754,
+          "jaccard_titulo": 0.08333333333333333
+        },
+        {
           "product_id": "1661380700",
           "title": "Consolación a Polibio",
           "score": 0.8757579326629639,
@@ -614,16 +631,10 @@
           "title": "Medicina sin engaños (Divulgación)",
           "score": 0.8729187510287393,
           "jaccard_titulo": 0.0
-        },
-        {
-          "product_id": "8441540993",
-          "title": "Office 2019",
-          "score": 0.8722758889198303,
-          "jaccard_titulo": 0.0
         }
       ],
-      "score": 0.8757579326629639,
-      "margen": 0.002446472644805908,
+      "score": 0.8787631464741754,
+      "margen": 0.003005213811211549,
       "es_duplicado": false,
       "referencia": null
     },
@@ -754,12 +765,6 @@
       "titulo_alta": "Bolsa para portátil de 15,6 pulgadas, impermeable, impermeable, para portátil, de negocios, multifuncional, color rosa - distribuido por Joyfeel buy",
       "top": [
         {
-          "product_id": "B081JP8CC6",
-          "title": "Joyfeel Buy Bolsa para portátil de 15,6 pulgadas, impermeable, impermeable, para portátil, de negocios, multifuncional, color rosa",
-          "score": 0.9717397706663763,
-          "jaccard_titulo": 0.875
-        },
-        {
           "product_id": "B01NA6JS6Q",
           "title": "Yimidear Al Aire Libre Respirable Plegable Bolsa para Mascotas para Perro Gato Cómodo Viaje Talla Mediana Portador de Mascotas (Rosa)",
           "score": 0.879307217639256,
@@ -782,10 +787,16 @@
           "title": "Copechilla bolsa portaherramientas pequeño negro 3PCS,21X17CM,17X15CM,14X12CM,Material 1680D densidad alta impermeable resistente al desgaste,con mosquetón, para Llave,destornillador,clavos,tornillo",
           "score": 0.8719543890980266,
           "jaccard_titulo": 0.08108108108108109
+        },
+        {
+          "product_id": "B07S6WQ1DD",
+          "title": "Amazon Basics Portapapeles de aluminio, 32 x 23 cm, carpeta para formularios",
+          "score": 0.8715948462486267,
+          "jaccard_titulo": 0.07692307692307693
         }
       ],
-      "score": 0.9717397706663763,
-      "margen": 0.09243255302712028,
+      "score": 0.879307217639256,
+      "margen": 0.0027375815667163295,
       "es_duplicado": null,
       "referencia": null
     },
@@ -793,12 +804,6 @@
       "incoming_id": "EVAL-DUP-002",
       "titulo_alta": "sudaderas capucha para mujer, bbestseller suéter de doble capa de lana polar top cardigan tejido sudaderas para mujer blusa camiseta tops otoño e invierno",
       "top": [
-        {
-          "product_id": "B07GWRF23V",
-          "title": "Sudaderas Capucha para Mujer, BBestseller Suéter de Doble Capa de Lana Polar Top Cardigan Tejido Sudaderas para Mujer Blusa Camiseta Tops Otoño e Invierno",
-          "score": 0.9772552861419167,
-          "jaccard_titulo": 1.0
-        },
         {
           "product_id": "B07H2Y8R6Y",
           "title": "Botas para Mujer,BBestseller Botas descubiertas Zapatos de Mujer de Espesor Grueso con Botas Cortas Botas Invierno Mujer Bota de tacón Alto Estudiante",
@@ -822,10 +827,16 @@
           "title": "Mxjeeio Conjuntos De Chándal de Fútbol Deportivos para Hombres, Moda Otoño Invierno 2 Piezas Chandal Manga Larga Patchwork Sudaderas con Capucha + Cintura Alta Elástica Pantalones Deportivos",
           "score": 0.8974982500076294,
           "jaccard_titulo": 0.16216216216216217
+        },
+        {
+          "product_id": "B07GSVQG2R",
+          "title": "Blusa Mujer Sexy,BBestseller Camiseta de Otoño e Invierno Manga Larga con Estampado de Fantasmas y Estampado Fantasma de Halloween para Mujer",
+          "score": 0.8970537185668945,
+          "jaccard_titulo": 0.3103448275862069
         }
       ],
-      "score": 0.9772552861419167,
-      "margen": 0.06971067325739522,
+      "score": 0.9075446128845215,
+      "margen": 0.001987614730861287,
       "es_duplicado": null,
       "referencia": null
     },
@@ -833,12 +844,6 @@
       "incoming_id": "EVAL-DUP-003",
       "titulo_alta": "HANEU Motocicleta Amortiguador Anti-robo de bloqueo para Yamaha Xmax 125, 250, 300, 400 Nmax 125 155 Aerox PCX 125 de 155 Forza 300",
       "top": [
-        {
-          "product_id": "B07S7B3SN2",
-          "title": "HANEU Motocicleta Amortiguador Anti-robo de bloqueo para Yamaha Xmax 125, 250, 300, 400 Nmax 125 155 Aerox PCX 125 de 155 Forza 300 (Oro)",
-          "score": 0.9768802232480022,
-          "jaccard_titulo": 0.95
-        },
         {
           "product_id": "B00I9EY60Y",
           "title": "Amortiguador con suspensión para bicicleta BTT (varios tamaños)",
@@ -862,10 +867,16 @@
           "title": "Guantes para Moto Pantalla Táctil Guantes Moto Cuero Verano Hombre Mujer CE Verificada de Motocross Motocicleta Dedo Completo Tranpirable(Negro,XXL)",
           "score": 0.8691762841729779,
           "jaccard_titulo": 0.08571428571428572
+        },
+        {
+          "product_id": "B07PPDQNXM",
+          "title": "Candado Moto, 110dB Antirrobo Candado de Disco con1.5M Cable Enrollado y Candado Bolsa y 6 Batería Repuesto, Cerradura con alarma para Motos Motocicletas Bicicletas",
+          "score": 0.8661922971973065,
+          "jaccard_titulo": 0.05128205128205128
         }
       ],
-      "score": 0.9768802232480022,
-      "margen": 0.08819081121318206,
+      "score": 0.8886894120348201,
+      "margen": 0.006827897100607494,
       "es_duplicado": null,
       "referencia": null
     },
@@ -873,12 +884,6 @@
       "incoming_id": "EVAL-DUP-004",
       "titulo_alta": "Batman: El contraataque del Caballero Oscuro - distribuido por Ecc Ediciones",
       "top": [
-        {
-          "product_id": "8417441271",
-          "title": "Batman: El contraataque del Caballero Oscuro (Tercera edición) (Grandes autores Batman: Frank Miller)",
-          "score": 0.9547331617693059,
-          "jaccard_titulo": 0.375
-        },
         {
           "product_id": "8417063064",
           "title": "Batman y Superman - Colección Novelas Gráficas 19: Batman: ¿Qué le sucedió al Cruzado de la Capa?",
@@ -902,10 +907,16 @@
           "title": "Medicina sin engaños (Divulgación)",
           "score": 0.9015280545668635,
           "jaccard_titulo": 0.0
+        },
+        {
+          "product_id": "8417176624",
+          "title": "Plants vs. Zombies: Tiempocalipsis",
+          "score": 0.9010195345598047,
+          "jaccard_titulo": 0.0
         }
       ],
-      "score": 0.9547331617693059,
-      "margen": 0.04447388246632611,
+      "score": 0.9102592793029798,
+      "margen": 0.005401974465952031,
       "es_duplicado": null,
       "referencia": null
     },
@@ -913,12 +924,6 @@
       "incoming_id": "EVAL-DUP-005",
       "titulo_alta": "uniqone champú y acondicionador 1000 ml",
       "top": [
-        {
-          "product_id": "B00JOH9FRO",
-          "title": "Revlon Professional UniqOne Champú y Acondicionador 1000 ml",
-          "score": 0.9353091197837449,
-          "jaccard_titulo": 0.75
-        },
         {
           "product_id": "B006FXKP0Q",
           "title": "Milkshake Whipped Cream - Espuma acondicionadora de 200&nbsp;ml",
@@ -942,10 +947,16 @@
           "title": "Naturaleza y Vida Champú Anticaída Anticaspa - 100 ml",
           "score": 0.8793808365606265,
           "jaccard_titulo": 0.2727272727272727
+        },
+        {
+          "product_id": "B086WMH5C7",
+          "title": "Pantene Pro-V Prevención Caída Champú 700 ml, Para Pelo Con Tendencia A La Rotura",
+          "score": 0.8789227677033697,
+          "jaccard_titulo": 0.10526315789473684
         }
       ],
-      "score": 0.9353091197837449,
-      "margen": 0.04577093770850449,
+      "score": 0.8895381820752404,
+      "margen": 0.0027104084343542167,
       "es_duplicado": null,
       "referencia": null
     },
@@ -953,12 +964,6 @@
       "incoming_id": "EVAL-DUP-006",
       "titulo_alta": "oodji Ultra Hombre Pantalones de Algodón con 5 Bolsillos, Azul, 40",
       "top": [
-        {
-          "product_id": "B01JADTEKE",
-          "title": "oodji Ultra Hombre Pantalones de Algodón con 5 Bolsillos, Azul, 40",
-          "score": 0.9717983909905475,
-          "jaccard_titulo": 1.0
-        },
         {
           "product_id": "B01M6YTQAM",
           "title": "oodji Ultra Hombre Pantalones Chinos con Cinturón, Azul, 38",
@@ -982,10 +987,16 @@
           "title": "Ogeenier Pantalon Chandal Hombre Algodon Pantalones Deporte Jogger Running Largos Hombre con Bolsillos",
           "score": 0.8833176826442014,
           "jaccard_titulo": 0.2777777777777778
+        },
+        {
+          "product_id": "B076Z1WVV1",
+          "title": "oodji Ultra Mujer Vestido Holgado de Punto, Verde, ES 34 / XXS",
+          "score": 0.8821282719931557,
+          "jaccard_titulo": 0.15789473684210525
         }
       ],
-      "score": 0.9717983909905475,
-      "margen": 0.04995256047662755,
+      "score": 0.92184583051392,
+      "margen": 0.031188617462087453,
       "es_duplicado": null,
       "referencia": null
     },
@@ -1040,6 +1051,12 @@
           "jaccard_titulo": 0.0
         },
         {
+          "product_id": "AURUM-NEW-006",
+          "title": "Estantería adhesiva para dormitorio sin agujeros",
+          "score": 0.8748742416576019,
+          "jaccard_titulo": 0.08333333333333333
+        },
+        {
           "product_id": "8467052937",
           "title": "Es fácil dejar de fumar, si sabes cómo (Fuera de colección)",
           "score": 0.8747735023498535,
@@ -1056,16 +1073,10 @@
           "title": "Todos a la cama",
           "score": 0.8709485530853271,
           "jaccard_titulo": 0.0
-        },
-        {
-          "product_id": "846772143X",
-          "title": "Hadas (Mi gran cuaderno para colorear)",
-          "score": 0.8707748055458069,
-          "jaccard_titulo": 0.08333333333333333
         }
       ],
       "score": 0.8834402034616364,
-      "margen": 0.008666701111782915,
+      "margen": 0.008565961804034572,
       "es_duplicado": null,
       "referencia": null
     },
