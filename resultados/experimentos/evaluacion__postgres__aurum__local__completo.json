@@ -1,0 +1,205 @@
+{
+  "media": {
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "juzgados_en_top10": 0.5375000000000001
+  },
+  "por_consulta": {
+    "13357": {
+      "consulta": "base tapizada 160x200 sin patas",
+      "ndcg_at_10": 0.6278294894379945,
+      "recall_at_10": 0.22580645161290322,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.7,
+      "recuperados": [
+        "B091BB18QV",
+        "B015FMZ4MQ",
+        "B07S852KTG",
+        "B07S946NHS",
+        "B091BWS8VF",
+        "B00YMT0IKW",
+        "B07S37RMMP",
+        "B00L2IQYWW",
+        "B07S4CB9VT",
+        "B00YMSZDZS"
+      ]
+    },
+    "18868": {
+      "consulta": "botines marrones mujer tacon medio",
+      "ndcg_at_10": 0.3147087763301357,
+      "recall_at_10": 0.3333333333333333,
+      "mrr_at_10": 0.5,
+      "juzgados_en_top10": 0.4,
+      "recuperados": [
+        "B07VQJFQBD",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B06X9WSSLL",
+        "B079FTG3Z7",
+        "B071RN7FHT",
+        "B07PL1648Y",
+        "B00CBSC9YE",
+        "B07S8V24XR",
+        "B079FXFQ7C"
+      ]
+    },
+    "28703": {
+      "consulta": "convertibles 2 en 1 portátil tactil",
+      "ndcg_at_10": 0.7655934900767001,
+      "recall_at_10": 0.1794871794871795,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.7,
+      "recuperados": [
+        "B08FC69VMH",
+        "B08GYFBKD4",
+        "B083BM815K",
+        "B00O6T7N2O",
+        "B08M3LJX5H",
+        "B08822GWJV",
+        "B092JB6FPY",
+        "B08TX2KN7L",
+        "B01N1S8CD9",
+        "B08SWF4FZ2"
+      ]
+    },
+    "31224": {
+      "consulta": "cámaras bridge baratas",
+      "ndcg_at_10": 0.49702306393851947,
+      "recall_at_10": 0.26666666666666666,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.4,
+      "recuperados": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B07FPFLGNL",
+        "B01B98IYPY",
+        "B00CES5A60",
+        "B08753P4LZ",
+        "B01MU31H1P",
+        "B08NGHQ19Z",
+        "B07YFFGWR5"
+      ]
+    },
+    "33633": {
+      "consulta": "disfraz halloween talla grande hombre",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "juzgados_en_top10": 0.0,
+      "recuperados": [
+        "B07TG2VB9F",
+        "B07YG1C7D8",
+        "B09H42YXHC",
+        "B07JCK13L4",
+        "B0753RX9VR",
+        "B004RZL7UG",
+        "B00EM9ZVAY",
+        "B07HHX8TNL",
+        "B078NVQ217",
+        "B0161N7XAO"
+      ]
+    },
+    "38249": {
+      "consulta": "estantes sin taladro habitacion",
+      "ndcg_at_10": 0.09478836436955079,
+      "recall_at_10": 0.02857142857142857,
+      "mrr_at_10": 0.25,
+      "juzgados_en_top10": 0.1,
+      "recuperados": [
+        "1683258703",
+        "B08KSL2NGZ",
+        "B098GX2DDJ",
+        "B08BWTFMV4",
+        "B07TJKBT7T",
+        "1661380700",
+        "B00000JALK",
+        "B082HHF983",
+        "B07WGWMTCG",
+        "B06XKKSPGG"
+      ]
+    },
+    "43240": {
+      "consulta": "funda ipad air 4 sin tapa",
+      "ndcg_at_10": 0.9045513367491769,
+      "recall_at_10": 0.2857142857142857,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 1.0,
+      "recuperados": [
+        "B08ZS57R32",
+        "B08LYB2GP9",
+        "B08FT5QDWJ",
+        "B08KPYKNWZ",
+        "B08MQ42Z6P",
+        "B096ZQXB5P",
+        "B08LZYZ1FJ",
+        "B08MJBJWLP",
+        "B08L6GSP7S",
+        "B08DKWQD8R"
+      ]
+    },
+    "61533": {
+      "consulta": "lentejas sin gluten",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 0.3333333333333333,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 1.0,
+      "recuperados": [
+        "B01M31TMH8",
+        "B01I5JVBZK",
+        "B084BPS1LS",
+        "B01MSTVEZN",
+        "B0837V9T36",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B079ZYKLFD",
+        "B07FNQ3DHK",
+        "B07QB8484X"
+      ]
+    }
+  },
+  "fidelidad_ann": {
+    "consultas": 24,
+    "solape_medio_top10": 0.9958333333333332,
+    "solape_minimo_top10": 0.9,
+    "hnsw": {
+      "tipo": "HNSW (pgvector)",
+      "distancia": "cosine",
+      "hnsw_m": 16,
+      "hnsw_ef_construct": 128,
+      "hnsw_ef_busqueda": 128,
+      "iterative_scan": "strict_order"
+    }
+  },
+  "latencia": {
+    "p50_ms": 18.4867000025406,
+    "p95_ms": 37.45562500444067,
+    "mediciones": 480,
+    "calentamiento": 5,
+    "repeticiones_por_consulta": 20,
+    "que_mide": "SELECT ... ORDER BY embedding <=> vector LIMIT k en PostgreSQL (pgvector, índice HNSW) con el vector ya calculado (sin el embedding de la consulta)"
+  },
+  "configuracion": {
+    "sistema": "denso",
+    "motor": "postgres",
+    "proveedor": "local",
+    "modelo": "intfloat/multilingual-e5-small",
+    "dimension": 384,
+    "representacion": "completo",
+    "coleccion": "aurum__local__completo",
+    "distancia": "cosine"
+  },
+  "entorno": {
+    "fecha": "2026-12-12T11:20:28",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "postgres",
+    "psycopg": "3.3.10",
+    "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "0.8.7",
+    "pg_search": "0.28.0",
+    "postgres_url": "postgresql://aurum:***@localhost:5432/aurum"
+  }
+}

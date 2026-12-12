@@ -19,6 +19,24 @@ services:
       - chroma_datos:/data
     restart: unless-stopped
 
+  # Tercer motor (entrega 11): PostgreSQL 17 con pgvector y pg_search (imagen de ParadeDB).
+  # Usuario y contraseña solo para este servidor local; el puerto solo escucha en 127.0.0.1.
+  postgres:
+    image: paradedb/paradedb:0.28.0-pg17
+    container_name: aurum-postgres
+    environment:
+      - POSTGRES_USER=aurum
+      - POSTGRES_PASSWORD=aurum
+      - POSTGRES_DB=aurum
+    # Memoria compartida para construir el índice HNSW en paralelo: los 64 MB que Docker da por
+    # defecto no bastan (could not resize shared memory segment).
+    shm_size: 1g
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_datos:/var/lib/postgresql/data
+    restart: unless-stopped
+
   # Aplicación en contenedor (entrega 2). Con el perfil «app», `docker compose up -d` sigue
   # levantando solo Qdrant; la aplicación se ejecuta orden a orden:
   #   docker compose run --rm app ingestar --representaciones titulo completo
@@ -29,6 +47,7 @@ services:
     depends_on:
       - qdrant
       - chroma
+      - postgres
     # OPENAI_API_KEY y, opcionalmente, AURUM_PROVEEDOR. Sin .env funciona con el proveedor
     # local (AURUM_PROVEEDOR=local o --proveedor local).
     env_file:
@@ -38,6 +57,7 @@ services:
       # Dentro de la red de Docker, los motores son los servicios «qdrant» y «chroma», no localhost.
       - QDRANT_URL=http://qdrant:6333
       - CHROMA_URL=http://chroma:8000
+      - POSTGRES_URL=postgresql://aurum:aurum@postgres:5432/aurum
     volumes:
       - ./datos:/app/datos:ro
       - ./resultados:/app/resultados
@@ -52,5 +72,7 @@ volumes:
     name: aurum_qdrant_datos
   chroma_datos:
     name: aurum_chroma_datos
+  postgres_datos:
+    name: aurum_postgres_datos
   huggingface:
     name: aurum_huggingface

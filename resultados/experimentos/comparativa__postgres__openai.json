@@ -1,0 +1,24 @@
+[
+  {
+    "sistema": "Postgres · openai · titulo",
+    "motor": "postgres",
+    "ndcg_at_10": 0.5797224778226375,
+    "recall_at_10": 0.19927576903383354,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.575,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 17.260149998037377,
+    "p95_ms": 30.278559999715075
+  },
+  {
+    "sistema": "Postgres · openai · completo",
+    "motor": "postgres",
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6125,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 18.368399996688822,
+    "p95_ms": 31.918340005358914
+  }
+]

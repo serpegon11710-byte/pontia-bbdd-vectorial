@@ -11,12 +11,12 @@ from aurum import config
 
 def _parser() -> argparse.ArgumentParser:
     cfg = config.cargar()
-    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant y Chroma")
+    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant, Chroma y PostgreSQL")
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="orden", required=True)
 
     def motor(sp):
-        sp.add_argument("--motor", default=cfg["motor"]["por_defecto"], choices=["qdrant", "chroma"], help="base de datos vectorial")
+        sp.add_argument("--motor", default=cfg["motor"]["por_defecto"], choices=["qdrant", "chroma", "postgres"], help="base de datos vectorial")
 
     def comunes(sp, varias_repr: bool = False):
         motor(sp)
@@ -43,7 +43,10 @@ def _parser() -> argparse.ArgumentParser:
     sp.add_argument("--marca")
     sp.add_argument("--top-k", type=int, default=cfg["busqueda"]["top_k"])
     sp.add_argument("--modo", choices=["densa", "hibrida"], help="búsqueda; por defecto, [busqueda] modo de config.toml")
-    sp.add_argument("--bm25", choices=["aplicacion", "motor"], help="dónde se calcula el BM25 de la híbrida; por defecto, [hibrido] bm25")
+    sp.add_argument(
+        "--bm25", choices=["aplicacion", "motor", "tsvector"],
+        help="dónde se calcula la parte de texto de la híbrida (tsvector: solo PostgreSQL); por defecto, [hibrido] bm25",
+    )
     sp.add_argument(
         "--reordenar", action=argparse.BooleanOptionalAction, default=None,
         help="reordenar con cross-encoder; por defecto, [reordenacion] activa",
@@ -55,7 +58,7 @@ def _parser() -> argparse.ArgumentParser:
     sp.add_argument("--repeticiones-latencia", type=int, default=3, help="repeticiones para medir la latencia; 0 = solo calidad (la latencia ya medida se conserva)")
     sp.add_argument(
         "--busquedas", nargs="+", metavar="BUSQUEDA",
-        help="solo estas búsquedas de base (densa, hibrida-aplicacion, hibrida-motor); por defecto, todas las del motor. "
+        help="solo estas búsquedas de base (densa, hibrida-aplicacion, hibrida-motor, hibrida-tsvector); por defecto, todas las del motor. "
         "Lo ya evaluado con la misma configuración se conserva en el JSON",
     )
 

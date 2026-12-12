@@ -1,0 +1,240 @@
+{
+  "busqueda": "hibrida-motor",
+  "ndcg_at_10": 0.6454568056746603,
+  "recall_at_10": 0.24550297372878016,
+  "mrr_at_10": 0.8125,
+  "latency_p50_ms": 47.254550001525786,
+  "latency_p95_ms": 81.70449000499507,
+  "denso": {
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6125,
+    "latencia": {
+      "p50_ms": 18.368399996688822,
+      "p95_ms": 31.918340005358914,
+      "mediciones": 480,
+      "calentamiento": 5,
+      "repeticiones_por_consulta": 20,
+      "que_mide": "SELECT ... ORDER BY embedding <=> vector LIMIT k en PostgreSQL (pgvector, índice HNSW) con el vector ya calculado (sin el embedding de la consulta)"
+    }
+  },
+  "relevantes_para_recall_y_mrr": "E y S (relevancia >= 2)",
+  "mapeo_ndcg": {
+    "E": 3,
+    "S": 2,
+    "C": 1,
+    "I": 0
+  },
+  "fidelidad_ann": {
+    "consultas": 24,
+    "solape_medio_top10": 1.0,
+    "solape_minimo_top10": 1.0,
+    "hnsw": {
+      "tipo": "HNSW (pgvector)",
+      "distancia": "cosine",
+      "hnsw_m": 16,
+      "hnsw_ef_construct": 128,
+      "hnsw_ef_busqueda": 128,
+      "iterative_scan": "strict_order"
+    }
+  },
+  "latencia": {
+    "p50_ms": 18.368399996688822,
+    "p95_ms": 31.918340005358914,
+    "mediciones": 480,
+    "calentamiento": 5,
+    "repeticiones_por_consulta": 20,
+    "que_mide": "SELECT ... ORDER BY embedding <=> vector LIMIT k en PostgreSQL (pgvector, índice HNSW) con el vector ya calculado (sin el embedding de la consulta)"
+  },
+  "configuracion": {
+    "sistema": "denso",
+    "motor": "postgres",
+    "proveedor": "openai",
+    "modelo": "text-embedding-3-small",
+    "dimension": 1536,
+    "representacion": "completo",
+    "coleccion": "aurum__openai__completo",
+    "distancia": "cosine"
+  },
+  "baseline_bm25": {
+    "ndcg_at_10": 0.5516511553222051,
+    "recall_at_10": 0.18726416952223401,
+    "mrr_at_10": 0.75,
+    "juzgados_en_top10": 0.6125
+  },
+  "entorno": {
+    "fecha": "2026-12-12T11:13:14",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "postgres",
+    "psycopg": "3.3.10",
+    "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "0.8.7",
+    "pg_search": "0.28.0",
+    "postgres_url": "postgresql://aurum:***@localhost:5432/aurum"
+  },
+  "comparativa": [
+    {
+      "sistema": "Chroma · local · titulo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.5395278962492243,
+      "recall_at_10": 0.19867757690338333,
+      "mrr_at_10": 0.6458333333333333,
+      "juzgados_en_top10": 0.5875,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 333.0935500016494,
+      "p95_ms": 625.1160899948445
+    },
+    {
+      "sistema": "Chroma · local · completo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.5255618151127597,
+      "recall_at_10": 0.2066140848398913,
+      "mrr_at_10": 0.71875,
+      "juzgados_en_top10": 0.5375000000000001,
+      "fidelidad_ann": 0.9958333333333332,
+      "p50_ms": 317.7318500020192,
+      "p95_ms": 845.7888149958308
+    },
+    {
+      "sistema": "Chroma · openai · titulo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.5797224778226375,
+      "recall_at_10": 0.19927576903383354,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.575,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 291.613450001023,
+      "p95_ms": 567.3196049971011
+    },
+    {
+      "sistema": "Chroma · openai · completo",
+      "motor": "chroma",
+      "ndcg_at_10": 0.6249976832286196,
+      "recall_at_10": 0.2324412146992792,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6125,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 295.511100001022,
+      "p95_ms": 405.1274349956657
+    },
+    {
+      "sistema": "BM25 · titulo",
+      "ndcg_at_10": 0.529946438075087,
+      "recall_at_10": 0.19613636811217455,
+      "mrr_at_10": 0.828125,
+      "juzgados_en_top10": 0.525
+    },
+    {
+      "sistema": "local · titulo",
+      "motor": "qdrant",
+      "ndcg_at_10": 0.5395278962492243,
+      "recall_at_10": 0.19867757690338333,
+      "mrr_at_10": 0.6458333333333333,
+      "juzgados_en_top10": 0.5875,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 38.9118499988399,
+      "p95_ms": 64.95705000270391
+    },
+    {
+      "sistema": "BM25 · completo",
+      "ndcg_at_10": 0.5516511553222051,
+      "recall_at_10": 0.18726416952223401,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6125
+    },
+    {
+      "sistema": "local · completo",
+      "motor": "qdrant",
+      "ndcg_at_10": 0.5255618151127597,
+      "recall_at_10": 0.2066140848398913,
+      "mrr_at_10": 0.71875,
+      "juzgados_en_top10": 0.5375000000000001,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 34.36205000252812,
+      "p95_ms": 62.451945000066196
+    },
+    {
+      "sistema": "BM25 · titulo",
+      "ndcg_at_10": 0.529946438075087,
+      "recall_at_10": 0.19613636811217455,
+      "mrr_at_10": 0.828125,
+      "juzgados_en_top10": 0.525
+    },
+    {
+      "sistema": "openai · titulo",
+      "motor": "qdrant",
+      "ndcg_at_10": 0.5797224778226375,
+      "recall_at_10": 0.19927576903383354,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.575,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 37.144249996345025,
+      "p95_ms": 71.24025999655714
+    },
+    {
+      "sistema": "BM25 · completo",
+      "ndcg_at_10": 0.5516511553222051,
+      "recall_at_10": 0.18726416952223401,
+      "mrr_at_10": 0.75,
+      "juzgados_en_top10": 0.6125
+    },
+    {
+      "sistema": "openai · completo",
+      "motor": "qdrant",
+      "ndcg_at_10": 0.6249976832286196,
+      "recall_at_10": 0.2324412146992792,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6125,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 37.208850000752136,
+      "p95_ms": 64.15419499753627
+    },
+    {
+      "sistema": "Postgres · local · titulo",
+      "motor": "postgres",
+      "ndcg_at_10": 0.5395278962492243,
+      "recall_at_10": 0.19867757690338333,
+      "mrr_at_10": 0.6458333333333333,
+      "juzgados_en_top10": 0.5875,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 14.803400001255795,
+      "p95_ms": 25.51843999790436
+    },
+    {
+      "sistema": "Postgres · local · completo",
+      "motor": "postgres",
+      "ndcg_at_10": 0.5255618151127597,
+      "recall_at_10": 0.2066140848398913,
+      "mrr_at_10": 0.71875,
+      "juzgados_en_top10": 0.5375000000000001,
+      "fidelidad_ann": 0.9958333333333332,
+      "p50_ms": 16.16450000437908,
+      "p95_ms": 27.201914997931457
+    },
+    {
+      "sistema": "Postgres · openai · titulo",
+      "motor": "postgres",
+      "ndcg_at_10": 0.5797224778226375,
+      "recall_at_10": 0.19927576903383354,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.575,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 17.260149998037377,
+      "p95_ms": 30.278559999715075
+    },
+    {
+      "sistema": "Postgres · openai · completo",
+      "motor": "postgres",
+      "ndcg_at_10": 0.6249976832286196,
+      "recall_at_10": 0.2324412146992792,
+      "mrr_at_10": 0.875,
+      "juzgados_en_top10": 0.6125,
+      "fidelidad_ann": 1.0,
+      "p50_ms": 18.368399996688822,
+      "p95_ms": 31.918340005358914
+    }
+  ]
+}

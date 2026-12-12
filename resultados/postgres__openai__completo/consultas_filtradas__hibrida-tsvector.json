@@ -1,0 +1,442 @@
+[
+  {
+    "workload_id": "FILTER-001",
+    "consulta": "herramienta inalámbrica para perforar",
+    "marca": "Einhell",
+    "busqueda": "hibrida-tsvector",
+    "resultados": 10,
+    "todos_de_la_marca": true,
+    "top": [
+      {
+        "posicion": 1,
+        "product_id": "B01N6Y6G16",
+        "record_id": "389e7c04-a557-527e-8dfd-bcc9df5d4134",
+        "title": "Einhell Atornillador inalámbrico TE-CD 18 Li-i Brushless Power X-Change (con función de impacto, Li-Ion, 18 V, 2 velocidades, 60 Nm, luz LED, maletín, incl. 2 baterías de 2,0 Ah y cargador)",
+        "brand": "Einhell",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.03225806451612903
+      },
+      {
+        "posicion": 2,
+        "product_id": "B07GSD93Q8",
+        "record_id": "e29550b9-3563-5c5f-9835-9d808c885a0d",
+        "title": "Einhell Taladro de impacto sin cable TE-CD 12/1 Li-i (2x 2,0Ah Li-Ion, 12 V, 22 ajustes de par, caja cambios 2 veloc., incl. función taladro impacto, LED, incl. 2x 2,0 Ah batería + 45 min. cargador)",
+        "brand": "Einhell",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.03201844262295082
+      },
+      {
+        "posicion": 3,
+        "product_id": "B00IYEEY0Q",
+        "record_id": "b4aea638-9b4a-5bf3-9132-4d3f2fb7b349",
+        "title": "Einhell Martillo perforador TC-RH 900 (900 W, 3 J, capacidad de perforación en hormigón 26 mm, soporte SDS-Plus, tope de profundidad metálico, maletín)",
+        "brand": "Einhell",
+        "color": "Rojo",
+        "catalog_version": 1,
+        "score": 0.03154495777446597
+      },
+      {
+        "posicion": 4,
+        "product_id": "B08ZMZZRJH",
+        "record_id": "79f2c256-2305-5a1f-accf-38ac28f4b11a",
+        "title": "Einhell Kit Martillo perforador con batería HEROCCO+5 Power X-Change (iones de litio, 18 V, 2.2 J, 18 Nm, SDS-Plus, incl. batería 3,0 Ah, cargador, 3 brocas, cincel plano, cincel punta y E-Box)",
+        "brand": "Einhell",
+        "color": "Rojo/Negro",
+        "catalog_version": 1,
+        "score": 0.03125763125763126
+      },
+      {
+        "posicion": 5,
+        "product_id": "B0798C8QF6",
+        "record_id": "b7cd2847-a7c3-5709-911f-6991820cbc5b",
+        "title": "Einhell Herramienta multifuncional TC-MG 220/1 E (220 W, incluido adaptador de extracción de polvo, placa de lijado triangular, 1 papel de lija, raspador, hoja de sierra de incisión HCS)",
+        "brand": "Einhell",
+        "color": "Negro, Rojo",
+        "catalog_version": 1,
+        "score": 0.030536130536130537
+      },
+      {
+        "posicion": 6,
+        "product_id": "B07WH15NSV",
+        "record_id": "0f1957da-a8dd-5b31-8f6f-35bbadc297ac",
+        "title": "Einhell Grapadora de aire comprimido TC-PN 50 (8.3 bar, de grapadora y pistola de clavos, nariz de seguridad, incl. 1500 grapas y 2000 clavos, botella de aceite, boquilla, maletín de transporte)",
+        "brand": "Einhell",
+        "color": "Rojo, Negro",
+        "catalog_version": 1,
+        "score": 0.029850746268656716
+      },
+      {
+        "posicion": 7,
+        "product_id": "B01AB2KU5G",
+        "record_id": "ee0e0bc7-867b-56fb-bf91-b0545509cdea",
+        "title": "Einhell Expert Martillo perforador y cincelador Power X-Change (TE-HD 18 Li Kit) 18V con luz led, 5700 rpm (incluye batería 1.5Ah, cargador rápido y maletín)(ref. 4513810)",
+        "brand": "Einhell",
+        "color": "Negro/Rojo",
+        "catalog_version": 1,
+        "score": 0.029571646010002173
+      },
+      {
+        "posicion": 8,
+        "product_id": "B07KWL3D36",
+        "record_id": "a830d490-6b41-5a48-ab68-710f1a082f4f",
+        "title": "Einhell TE-AP 750 - Sierra de sable 750 W 240 V",
+        "brand": "Einhell",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.0293236301369863
+      },
+      {
+        "posicion": 9,
+        "product_id": "B00G66VIOY",
+        "record_id": "17961e06-2b25-5b3a-9add-8051f28a15aa",
+        "title": "Einhell Lijadora Delta TC-DS 19 (190W, 20000 rpm, empuñadura suave ergonómica, Extreme Fix, adaptador de extracción de polvo, incluye 3 piezas de papel de lija)",
+        "brand": "Einhell",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.02803921568627451
+      },
+      {
+        "posicion": 10,
+        "product_id": "B07KYC5LF2",
+        "record_id": "35b278d5-a2d4-5fb4-87dc-62b4b824587a",
+        "title": "Einhell Torno TC-WW 1000/1 (400 W, 280 mm de diámetro máximo de torneado, velocidad del husillo 890-2600 rpm, incl. punta impulsora y la placa frontal)",
+        "brand": "Einhell",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.027650648360030512
+      }
+    ]
+  },
+  {
+    "workload_id": "FILTER-002",
+    "consulta": "tableta ligera para estudiar y tomar apuntes",
+    "marca": "Apple",
+    "busqueda": "hibrida-tsvector",
+    "resultados": 10,
+    "todos_de_la_marca": true,
+    "top": [
+      {
+        "posicion": 1,
+        "product_id": "B07YDY7MVN",
+        "record_id": "25ec2e54-04c7-5226-93ec-ccf13177dd68",
+        "title": "Apple iPad Mini 16GB 3G 4G Negro - Tablet (Minitableta, Pizarra, iOS, Negro, Polímero de Litio, 0 - 35 °C) (Reacondicionado)",
+        "brand": "Apple",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.03252247488101533
+      },
+      {
+        "posicion": 2,
+        "product_id": "B00M4L4O96",
+        "record_id": "352ca893-2db3-506a-ad93-66ffbd001a18",
+        "title": "Apple iPad Air 16GB Wi-Fi - Silver (Reacondicionado)",
+        "brand": "Apple",
+        "color": "blanco",
+        "catalog_version": 1,
+        "score": 0.03200204813108039
+      },
+      {
+        "posicion": 3,
+        "product_id": "B074XFGDMH",
+        "record_id": "a2a06082-2637-5d68-a456-bc690e7a1fbd",
+        "title": "Apple MacBook Air 13 (Reacondicionado)",
+        "brand": "Apple",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.026988636363636364
+      },
+      {
+        "posicion": 4,
+        "product_id": "B01LSUZDWU",
+        "record_id": "0de952d9-57f6-5455-9179-2566084a3715",
+        "title": "Apple iPhone 7 Plus 128 GB Negro mate - Smartphone libre de 5,5\" Retina HD, iOS10, A10 Fusion, cámara dual de 12MP, TouchID, IMPORTADO",
+        "brand": "Apple",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.01639344262295082
+      },
+      {
+        "posicion": 5,
+        "product_id": "B07DTGK472",
+        "record_id": "af1078fa-975c-5a85-9e92-26c1affa263d",
+        "title": "Apple iPad Pro 12.9 (2.ª Generación) 256GB Wi-Fi - Gris Espacial (Reacondicionado)",
+        "brand": "Apple",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.015873015873015872
+      },
+      {
+        "posicion": 6,
+        "product_id": "B086M8CGRT",
+        "record_id": "ed3db287-1d0b-5135-9101-fd341440a29c",
+        "title": "Apple iPad Pro 12.9 (4.ª Generación) 256GB Wi-Fi - Gris Espacial (Reacondicionado)",
+        "brand": "Apple",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.015625
+      },
+      {
+        "posicion": 7,
+        "product_id": "B07PQ9C8GR",
+        "record_id": "134f9fc2-f102-5256-904a-845ddacaae30",
+        "title": "2019 Apple iPad mini (de 7,9 pulgadas, con Wi-Fi, 256 GB) - gris espacial (5.ª generación)",
+        "brand": "Apple",
+        "color": "Space Gray",
+        "catalog_version": 1,
+        "score": 0.015384615384615385
+      },
+      {
+        "posicion": 8,
+        "product_id": "B01LVVF94H",
+        "record_id": "f309a362-d9f2-5064-b419-02c9220752cb",
+        "title": "Auriculares Abiertos Beats EP - Negro",
+        "brand": "Apple",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.015384615384615385
+      },
+      {
+        "posicion": 9,
+        "product_id": "B07SNFMZL6",
+        "record_id": "3f4995c1-500a-5d66-8758-359520fec21d",
+        "title": "Apple iPad Pro 9.7 128GB 4G - Gris Espacial - Desbloqueado (Reacondicionado)",
+        "brand": "Apple",
+        "color": "Gris",
+        "catalog_version": 1,
+        "score": 0.015151515151515152
+      },
+      {
+        "posicion": 10,
+        "product_id": "B015HZYEHC",
+        "record_id": "6edb9f52-80a0-5542-876a-a8a9e7137d7d",
+        "title": "Apple iPad mini 4 (Wi-Fi, 128GB) - Gris espacial (Modelo)",
+        "brand": "Apple",
+        "color": "Gris (space grey)",
+        "catalog_version": 1,
+        "score": 0.014925373134328358
+      }
+    ]
+  },
+  {
+    "workload_id": "FILTER-003",
+    "consulta": "zapatillas cómodas para salir a correr",
+    "marca": "NIKE",
+    "busqueda": "hibrida-tsvector",
+    "resultados": 10,
+    "todos_de_la_marca": true,
+    "top": [
+      {
+        "posicion": 1,
+        "product_id": "B014ZV6S1Y",
+        "record_id": "7fd1ffae-e3a7-5d70-98c5-258839d4c0f3",
+        "title": "Nike MD Runner 2 GS, Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 37.5 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Wolf Grey White",
+        "catalog_version": 1,
+        "score": 0.028782894736842105
+      },
+      {
+        "posicion": 2,
+        "product_id": "B07NLCP4LJ",
+        "record_id": "8e0e1d32-8d92-5d85-9939-fc00c1e70e79",
+        "title": "NIKE Revolution_5', Zapatillas Hombre, Black/Anthracite/University Red/White, 44 EU",
+        "brand": "NIKE",
+        "color": "Black Anthracite University Red White",
+        "catalog_version": 1,
+        "score": 0.028474711270410194
+      },
+      {
+        "posicion": 3,
+        "product_id": "B098PB2ZZ3",
+        "record_id": "46bb816c-dc4f-5e5b-a39f-261599084676",
+        "title": "Nike Downshifter 11, Zapatillas de Correr Hombre, Multicolor (Black/Photon Dust-Volt-White), 42 EU",
+        "brand": "NIKE",
+        "color": "Multicolor Black Photon Dust Volt White",
+        "catalog_version": 1,
+        "score": 0.028283227848101267
+      },
+      {
+        "posicion": 4,
+        "product_id": "B00PYDW3B2",
+        "record_id": "2bfb36af-97a5-58b0-ad9f-f8674d847faf",
+        "title": "Nike MD Runner 2, Zapatillas Hombre, Azul (Midnight Navy/White/Wolf Grey), 41 EU",
+        "brand": "NIKE",
+        "color": "Azul Midnight Navy White Wolf Grey",
+        "catalog_version": 1,
+        "score": 0.028169014084507043
+      },
+      {
+        "posicion": 5,
+        "product_id": "B079QJ8891",
+        "record_id": "8217e734-bb7e-56e6-b0a7-148bc2b266e9",
+        "title": "Nike W Air MAX 270, Zapatillas de Running Mujer, Blanco White Black White 100, 40 EU",
+        "brand": "NIKE",
+        "color": "Blanco White Black White 100",
+        "catalog_version": 1,
+        "score": 0.027912386121341344
+      },
+      {
+        "posicion": 6,
+        "product_id": "B014ZV7548",
+        "record_id": "ba776f97-8a55-502a-99d6-7237a9d1df89",
+        "title": "Nike MD Runner 2 (GS), Zapatillas de Correr Mujer, Negro (Black/Wolf Grey/White), 36 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Wolf Grey White",
+        "catalog_version": 1,
+        "score": 0.027730294396961064
+      },
+      {
+        "posicion": 7,
+        "product_id": "B07H7YW8KL",
+        "record_id": "420e9db7-ae70-5fcd-bf5d-2ce15e69a87e",
+        "title": "Nike Downshifter 9, Zapatillas de Correr Hombre, Negro (Black/Blue Lagoon/Monsoon Blue/White 003), 43 EU",
+        "brand": "NIKE",
+        "color": "Negro Black Blue Lagoon Monsoon Blue White 003",
+        "catalog_version": 1,
+        "score": 0.027651515151515153
+      },
+      {
+        "posicion": 8,
+        "product_id": "B08Q8RF8LN",
+        "record_id": "23426dd5-1833-570b-bdef-5a45c52fd1c5",
+        "title": "Nike Run Swift 2, Zapatillas para Correr Hombre, Midnight Navy White Obsidian, 39 EU",
+        "brand": "NIKE",
+        "color": "Midnight Navy White Obsidian",
+        "catalog_version": 1,
+        "score": 0.027650648360030512
+      },
+      {
+        "posicion": 9,
+        "product_id": "B07NLBPFCM",
+        "record_id": "0c47d8aa-9ece-524e-917f-8549fc2025a7",
+        "title": "Nike Revolution 5, Zapatillas Hombre, Midnight Navy/White/Dark Obsidian, 46 EU",
+        "brand": "NIKE",
+        "color": "Midnight Navy White Dark Obsidian",
+        "catalog_version": 1,
+        "score": 0.02750455373406193
+      },
+      {
+        "posicion": 10,
+        "product_id": "B00EYNGFLM",
+        "record_id": "02930939-8b5f-5b9e-93d2-d292e934fdda",
+        "title": "Nike Wmns Md Runner 2 Eng Mesh, Zapatillas de Running para Mujer, Gris (Anthracite/Anthracite/Black/Sail 001), 38 EU",
+        "brand": "NIKE",
+        "color": "Gris Anthracite Anthracite Black Sail 001",
+        "catalog_version": 1,
+        "score": 0.026779422128259338
+      }
+    ]
+  },
+  {
+    "workload_id": "FILTER-004",
+    "consulta": "monitor para trabajar con varias ventanas",
+    "marca": "SAMSUNG",
+    "busqueda": "hibrida-tsvector",
+    "resultados": 10,
+    "todos_de_la_marca": true,
+    "top": [
+      {
+        "posicion": 1,
+        "product_id": "B08KNX9YYH",
+        "record_id": "f8a8fe1a-e263-57fa-8fc9-6a95f5ff450b",
+        "title": "Samsung G33T Monitor Gaming Odyssey de 27\", VA, Full HD 1920 x 1080, 16:09, 144 Hz, 1 ms, Freesync Premium, 1 Display Port, 1 HDMI, Eye Saver Mode, Flicker Free Technology, negro",
+        "brand": "SAMSUNG",
+        "color": "2021 Model",
+        "catalog_version": 1,
+        "score": 0.03252247488101533
+      },
+      {
+        "posicion": 2,
+        "product_id": "B08MDCQY9H",
+        "record_id": "8deb8f00-ca38-55ee-bcde-3a623f1bd481",
+        "title": "Smart Monitor M7 32\", Panel VA 32\", resolución UHD 4K (3,840 x 2,160), HDR10, Tizen, Smart Hub, USB Tipo-C, Negro",
+        "brand": "SAMSUNG",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.0317780580075662
+      },
+      {
+        "posicion": 3,
+        "product_id": "B0913JG3QF",
+        "record_id": "4d559c5d-0cbc-555b-acef-8e6bc349d3fa",
+        "title": "Samsung LS32A704NWUXEN - Monitor de 32\" 4K UHD (3,840 x 2,160, panel IPS), HDR10, 5ms, Flicker free, HDMI, Display Port, inclinable",
+        "brand": "SAMSUNG",
+        "color": "Único",
+        "catalog_version": 1,
+        "score": 0.03057889822595705
+      },
+      {
+        "posicion": 4,
+        "product_id": "B083VGYB3T",
+        "record_id": "cab0fb73-e716-5f2c-9c8b-c62fc2d93b91",
+        "title": "Samsung S27R350 - Monitor de 27'' sin Marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 CD/m², 178°, HDMI, InfinityEdge, Base en V) Plata/Negro/Gris Oscuro",
+        "brand": "SAMSUNG",
+        "color": "Gris Oscuro",
+        "catalog_version": 1,
+        "score": 0.030414746543778803
+      },
+      {
+        "posicion": 5,
+        "product_id": "B082WSF76L",
+        "record_id": "04574021-30bb-5097-8a41-2092cce650f8",
+        "title": "Samsung U28R552 - Monitor de 28\" sin marcos 4K (3840x2160, 4 ms, 60 Hz, HDR10, FreeSync, LED, IPS, 16:9, 1000:1, 300 cd/m², 178°, HDMI 2.0, Base en V) Gris Oscuro",
+        "brand": "SAMSUNG",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.03036576949620428
+      },
+      {
+        "posicion": 6,
+        "product_id": "B07PQ4MPT6",
+        "record_id": "8632ee3e-d89d-5f89-b979-f6f5e0293132",
+        "title": "Samsung C49RG94SSU Pantalla para PC 124,5 cm (49\") UltraWide Dual Quad HD LCD Curva Negro - Monitor (124,5 cm (49\"), 5120 x 1440 Pixeles, UltraWide Dual Quad HD, LCD, 4 ms, Negro)",
+        "brand": "SAMSUNG",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.030330882352941176
+      },
+      {
+        "posicion": 7,
+        "product_id": "B07Y8WBSP8",
+        "record_id": "0b780b52-4304-5de7-ba8b-66692e4db4b1",
+        "title": "Samsung S24F354 - Monitor de 24\" Full HD (1920x1080, 4 ms, 60 Hz, LED, 16:9, 1000:1, 250 cd/m², 178°, HDMI, VGA, Base Redonda) Negro",
+        "brand": "SAMSUNG",
+        "color": "Negro",
+        "catalog_version": 1,
+        "score": 0.030303030303030304
+      },
+      {
+        "posicion": 8,
+        "product_id": "B07SPHG265",
+        "record_id": "9589afdd-5408-5690-a540-7a072108ac00",
+        "title": "Samsung C32JG56 - Monitor Curvo Gaming de 32\" (QHD, 4 ms, 144 Hz, FreeSync, LED, 16:9, 3000:1, 1800R, 2x HDMI, Inclinacion ajustable) Gris Oscuro",
+        "brand": "SAMSUNG",
+        "color": "Gris oscuro",
+        "catalog_version": 1,
+        "score": 0.029418126757516764
+      },
+      {
+        "posicion": 9,
+        "product_id": "B083QTRM4P",
+        "record_id": "254df1b2-104a-5105-9a50-4c82ec875d6f",
+        "title": "Samsung S24R352 - Monitor de 24'' sin marcos (Full HD, 5 ms, 75 Hz, FreeSync, Flicker-Free, LED, IPS, 16:9, 1000:1, 250 cd/m², 178°, HDMI, InfinityEdge, Base en V) Plata / Negro",
+        "brand": "SAMSUNG",
+        "color": "2020 Model",
+        "catalog_version": 1,
+        "score": 0.0293236301369863
+      },
+      {
+        "posicion": 10,
+        "product_id": "B07NGTR9GD",
+        "record_id": "a03dc00c-838a-580a-9da4-20dc44d36cde",
+        "title": "SAMSUNG Galaxy Watch Active Reloj Inteligente Oro Rosa SAMOLED 2,79 cm (1.1\") GPS (satélite) - Relojes Inteligentes (2,79 cm (1.1\"), SAMOLED, Pantalla táctil, GPS (satélite), 25 g, Oro Rosa)",
+        "brand": "SAMSUNG",
+        "color": null,
+        "catalog_version": 1,
+        "score": 0.028371628371628373
+      }
+    ]
+  }
+]

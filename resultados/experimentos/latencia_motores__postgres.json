@@ -1,0 +1,130 @@
+{
+  "fecha": "2026-12-12T11:27:36",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+  "consultas": 24,
+  "repeticiones": 20,
+  "top_k": 10,
+  "configuraciones": [
+    {
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "coleccion": "aurum__openai__titulo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000
+      },
+      "qdrant": {
+        "p50_ms": 33.3872999981395,
+        "p95_ms": 59.470049997253234,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 305.0851000007242,
+        "p95_ms": 470.4019550012163,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 18.824250000761822,
+        "p95_ms": 34.70540999987861,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "openai",
+      "representacion": "completo",
+      "coleccion": "aurum__openai__completo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000
+      },
+      "qdrant": {
+        "p50_ms": 33.024899999873014,
+        "p95_ms": 61.5142049991846,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 292.68614999818965,
+        "p95_ms": 426.2923899987073,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 18.08165000329609,
+        "p95_ms": 32.597280000481994,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "local",
+      "representacion": "titulo",
+      "coleccion": "aurum__local__titulo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000
+      },
+      "qdrant": {
+        "p50_ms": 32.004749999032356,
+        "p95_ms": 54.57847499892524,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 314.41554999764776,
+        "p95_ms": 478.6442600059673,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 18.22619999802555,
+        "p95_ms": 32.546205001563074,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "local",
+      "representacion": "completo",
+      "coleccion": "aurum__local__completo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000
+      },
+      "qdrant": {
+        "p50_ms": 34.24240000094869,
+        "p95_ms": 51.79227000116953,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 336.227300002065,
+        "p95_ms": 537.3794549966988,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 19.38615000108257,
+        "p95_ms": 40.228244996978916,
+        "mediciones": 480
+      }
+    }
+  ],
+  "que_mide": "búsqueda top-10 sin filtro con el vector ya calculado; los servidores en Docker, en el mismo equipo (Qdrant y Chroma por HTTP, PostgreSQL por su protocolo); motores alternados consulta a consulta",
+  "motores": [
+    "qdrant",
+    "chroma",
+    "postgres"
+  ],
+  "entorno": {
+    "motor": "qdrant y chroma y postgres",
+    "qdrant_client": null,
+    "qdrant_servidor": "1.20.3",
+    "qdrant_url": "http://localhost:6333",
+    "chromadb_client": "1.5.9",
+    "chroma_servidor": "1.0.0",
+    "chroma_url": "http://localhost:8000",
+    "psycopg": "3.3.10",
+    "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "0.8.7",
+    "pg_search": "0.28.0",
+    "postgres_url": "postgresql://aurum:***@localhost:5432/aurum"
+  }
+}

@@ -6,6 +6,8 @@ dependencies = [
     "chromadb-client>=1.5.9",
     "openai>=3.66.0",
     "pandas>=3.1.2",
+    # Cliente de PostgreSQL (entrega 11); «binary» trae libpq, sin instalarla aparte.
+    "psycopg[binary]>=3.3",
     "python-dotenv>=1.2.4",
     "qdrant-client>=1.20.0",
     "sentence-transformers>=6.3.0",

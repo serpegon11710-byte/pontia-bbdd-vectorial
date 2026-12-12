@@ -1,0 +1,1127 @@
+{
+  "fecha": "2026-12-12T12:29:30",
+  "coleccion": "aurum__openai__completo",
+  "top_k": 10,
+  "hnsw_ef_busqueda": 128,
+  "productos_activos": 15000,
+  "repeticiones": 20,
+  "que_mide": "búsqueda densa top-10 con filtro de marca y de activos; latencia con el vector ya calculado",
+  "escenarios": {
+    "planificador": {
+      "off": {
+        "propia": {
+          "p50_ms": 18.47384999928181,
+          "p95_ms": 41.64013499976136,
+          "casos": 4,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 40,
+          "esperados": 40,
+          "coinciden_con_exacta": 40
+        },
+        "ajena": {
+          "p50_ms": 16.010449999157572,
+          "p95_ms": 27.206465003837366,
+          "casos": 12,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 120,
+          "esperados": 120,
+          "coinciden_con_exacta": 120
+        },
+        "consultas": [
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "propia",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "propia",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "propia",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "propia",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          }
+        ]
+      },
+      "strict_order": {
+        "propia": {
+          "p50_ms": 15.093050002178643,
+          "p95_ms": 23.005205000663402,
+          "casos": 4,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 40,
+          "esperados": 40,
+          "coinciden_con_exacta": 40
+        },
+        "ajena": {
+          "p50_ms": 15.64919999873382,
+          "p95_ms": 29.592845001388923,
+          "casos": 12,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 120,
+          "esperados": 120,
+          "coinciden_con_exacta": 120
+        },
+        "consultas": [
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "propia",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "propia",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "propia",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "propia",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          }
+        ]
+      },
+      "relaxed_order": {
+        "propia": {
+          "p50_ms": 18.129899999621557,
+          "p95_ms": 40.824005000467864,
+          "casos": 4,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 40,
+          "esperados": 40,
+          "coinciden_con_exacta": 40
+        },
+        "ajena": {
+          "p50_ms": 16.91085000129533,
+          "p95_ms": 28.265304999877117,
+          "casos": 12,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 120,
+          "esperados": 120,
+          "coinciden_con_exacta": 120
+        },
+        "consultas": [
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "propia",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "propia",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "propia",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "propia",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Bitmap Heap Scan + Bitmap Index Scan (aurum_openai_completo_marca)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          }
+        ]
+      }
+    },
+    "hnsw_forzado": {
+      "off": {
+        "propia": {
+          "p50_ms": 18.54760000060196,
+          "p95_ms": 30.764934994658688,
+          "casos": 4,
+          "listas_cortas": 2,
+          "vacias": 0,
+          "resultados": 29,
+          "esperados": 40,
+          "coinciden_con_exacta": 29
+        },
+        "ajena": {
+          "p50_ms": 19.75315000527189,
+          "p95_ms": 33.52596500226355,
+          "casos": 12,
+          "listas_cortas": 12,
+          "vacias": 11,
+          "resultados": 3,
+          "esperados": 120,
+          "coinciden_con_exacta": 3
+        },
+        "consultas": [
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "propia",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "propia",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 2,
+            "esperados": 10,
+            "coinciden_con_exacta": 2
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 3,
+            "esperados": 10,
+            "coinciden_con_exacta": 3
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "propia",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 0,
+            "esperados": 10,
+            "coinciden_con_exacta": 0
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "propia",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 7,
+            "esperados": 10,
+            "coinciden_con_exacta": 7
+          }
+        ]
+      },
+      "strict_order": {
+        "propia": {
+          "p50_ms": 21.409549997770227,
+          "p95_ms": 35.13010500064411,
+          "casos": 4,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 40,
+          "esperados": 40,
+          "coinciden_con_exacta": 40
+        },
+        "ajena": {
+          "p50_ms": 78.5858500021277,
+          "p95_ms": 138.96041499974675,
+          "casos": 12,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 120,
+          "esperados": 120,
+          "coinciden_con_exacta": 110
+        },
+        "consultas": [
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "propia",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 8
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "propia",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 7
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "propia",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 8
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 7
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "propia",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          }
+        ]
+      },
+      "relaxed_order": {
+        "propia": {
+          "p50_ms": 19.991549997939728,
+          "p95_ms": 36.33833000167215,
+          "casos": 4,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 40,
+          "esperados": 40,
+          "coinciden_con_exacta": 40
+        },
+        "ajena": {
+          "p50_ms": 68.6174000002211,
+          "p95_ms": 137.86972500638518,
+          "casos": 12,
+          "listas_cortas": 0,
+          "vacias": 0,
+          "resultados": 120,
+          "esperados": 120,
+          "coinciden_con_exacta": 119
+        },
+        "consultas": [
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "propia",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 9
+          },
+          {
+            "workload_id": "FILTER-001",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "propia",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-002",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "propia",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-003",
+            "tipo": "ajena",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Apple",
+            "productos_activos_de_la_marca": 100,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "Einhell",
+            "productos_activos_de_la_marca": 30,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "ajena",
+            "marca": "NIKE",
+            "productos_activos_de_la_marca": 295,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          },
+          {
+            "workload_id": "FILTER-004",
+            "tipo": "propia",
+            "marca": "SAMSUNG",
+            "productos_activos_de_la_marca": 155,
+            "plan": "Index Scan (aurum_openai_completo_hnsw)",
+            "resultados": 10,
+            "esperados": 10,
+            "coinciden_con_exacta": 10
+          }
+        ]
+      }
+    }
+  },
+  "entorno": {
+    "motor": "postgres",
+    "psycopg": "3.3.10",
+    "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "0.8.7",
+    "pg_search": "0.28.0",
+    "postgres_url": "postgresql://aurum:***@localhost:5432/aurum"
+  }
+}

@@ -29,13 +29,21 @@ La búsqueda híbrida integrada pierde algo de MRR frente a la densa (0,813 fren
 
 ## Por qué sin reordenación
 
-Se evaluó la reordenación de los 50 primeros candidatos con dos cross-encoders multilingües en CPU, `mmarco-mMiniLMv2-L12-H384-v1` (ligero) y `bge-reranker-v2-m3` (fuerte), sobre todas las búsquedas de los dos motores con la representación `completo` ([bitácora de la entrega 10](desarrollo/entrega-10-reordenacion.md)).
+Se evaluó la reordenación de los 50 primeros candidatos con dos cross-encoders multilingües en CPU, `mmarco-mMiniLMv2-L12-H384-v1` (ligero) y `bge-reranker-v2-m3` (fuerte), sobre todas las búsquedas de Qdrant y de Chroma con la representación `completo` ([bitácora de la entrega 10](desarrollo/entrega-10-reordenacion.md)).
 
 - **Mejora poco la búsqueda recomendada:** nDCG@10 de 0,650 a 0,660 con el ligero y a 0,676 con el fuerte, diferencias del orden de lo que mueve una sola consulta. El fuerte, además, baja el MRR@10 a 0,812.
 - **Es muy lenta en CPU:** 14 s por consulta con el ligero y 145 s con el fuerte, frente a unos 35 ms de la búsqueda.
 - **Ayuda mucho más cuando la búsqueda de partida es floja:** con los embeddings locales, la densa pasa de 0,526 a 0,660–0,686. Es la línea a estudiar si se quiere prescindir de OpenAI, con GPU o con menos candidatos.
 
 Queda disponible para probarla: `buscar --reordenar`.
+
+## Si hay que usar PostgreSQL
+
+La recomendación de la actividad sigue siendo una base de datos vectorial. PostgreSQL con pgvector es una alternativa viable cuando pesa más usar un servicio gestionado o tener los vectores junto al resto de los datos ([Por motor](analisis/por-motor.md#postgresql)):
+
+- Misma calidad densa, menos latencia que Qdrant en local y una híbrida integrada equivalente con pg_search o con `tsvector`.
+- Con filtros que caigan sobre el índice HNSW hay que activar `hnsw.iterative_scan`: con su valor por defecto, una consulta filtrada puede volver vacía sin dar error ([detalle](analisis/por-motor.md#el-filtro-de-marca-en-postgresql)).
+- Amazon RDS y Aurora ofrecen pgvector, pero pg_search no está en sus listas de extensiones. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
 
 ## Alternativa sin clave ni coste
 
@@ -86,6 +94,16 @@ hnsw_ef_construct = 128
 hnsw_ef_busqueda = 128
 lote_ingesta = 256
 espera_indexacion_s = 300
+
+[postgres]
+# Servidor local de docker-compose.yml (solo escucha en 127.0.0.1). Con Docker, POSTGRES_URL.
+url = "postgresql://aurum:aurum@localhost:5432/aurum"
+pg_search = true
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+iterative_scan = "strict_order"
+lote_ingesta = 256
 
 [busqueda]
 top_k = 10

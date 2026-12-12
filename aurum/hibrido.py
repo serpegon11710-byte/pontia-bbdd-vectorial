@@ -10,15 +10,17 @@ Desde la entrega 8 hay dos formas de hacerla (`[hibrido] bm25` en config.toml):
 - "aplicacion": el BM25 y la fusión los calcula la aplicación (`IndiceLexico` y `rrf`) sobre el
   estado actual de la colección, con los mismos filtros que la búsqueda densa. Sirve para Qdrant
   y para Chroma, que en local no tiene índice disperso ni búsqueda híbrida.
-- "motor": Qdrant hace el BM25 (índice de texto de la payload) y la fusión en una sola consulta
-  (ver MotorQdrant.buscar_hibrido_motor). Solo Qdrant.
+- "motor": el motor hace el BM25 y la fusión en una sola consulta. Qdrant, con el índice de
+  texto de la payload (MotorQdrant.buscar_hibrido_motor); PostgreSQL, con pg_search (entrega 11).
+- "tsvector" (entrega 11, solo PostgreSQL): la búsqueda de texto propia de PostgreSQL (tsvector y
+  ts_rank, que no es BM25) y la fusión en SQL. No necesita extensiones fuera de las habituales.
 """
 
 from __future__ import annotations
 
 from aurum import lexico
 
-BM25_MODOS = ("aplicacion", "motor")
+BM25_MODOS = ("aplicacion", "motor", "tsvector")
 
 
 def rrf(rankings: list[list[str]], k: int = 60, top_k: int = 10) -> list[tuple[str, float]]:
