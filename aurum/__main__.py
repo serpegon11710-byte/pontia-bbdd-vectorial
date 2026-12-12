@@ -11,12 +11,12 @@ from aurum import config
 
 def _parser() -> argparse.ArgumentParser:
     cfg = config.cargar()
-    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant, Chroma y PostgreSQL")
+    p = argparse.ArgumentParser(prog="python -m aurum", description="Aurum Market sobre Qdrant, Chroma, PostgreSQL y OpenSearch")
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="orden", required=True)
 
     def motor(sp):
-        sp.add_argument("--motor", default=cfg["motor"]["por_defecto"], choices=["qdrant", "chroma", "postgres"], help="base de datos vectorial")
+        sp.add_argument("--motor", default=cfg["motor"]["por_defecto"], choices=["qdrant", "chroma", "postgres", "opensearch"], help="base de datos vectorial")
 
     def comunes(sp, varias_repr: bool = False):
         motor(sp)

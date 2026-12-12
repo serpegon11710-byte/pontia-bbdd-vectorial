@@ -1,0 +1,158 @@
+{
+  "fecha": "2026-12-12T15:32:33",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+  "consultas": 24,
+  "repeticiones": 20,
+  "top_k": 10,
+  "configuraciones": [
+    {
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "coleccion": "aurum__openai__titulo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000,
+        "opensearch": 15000
+      },
+      "qdrant": {
+        "p50_ms": 36.533650003548246,
+        "p95_ms": 72.65777499706019,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 270.66355000351905,
+        "p95_ms": 392.2799900010432,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 17.371499998262152,
+        "p95_ms": 37.451780000628794,
+        "mediciones": 480
+      },
+      "opensearch": {
+        "p50_ms": 20.24189999792725,
+        "p95_ms": 28.23722999637539,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "openai",
+      "representacion": "completo",
+      "coleccion": "aurum__openai__completo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000,
+        "opensearch": 15000
+      },
+      "qdrant": {
+        "p50_ms": 34.566850001283456,
+        "p95_ms": 70.42870500263234,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 293.8744000020961,
+        "p95_ms": 427.35183500044513,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 17.673849997663638,
+        "p95_ms": 40.257744999325986,
+        "mediciones": 480
+      },
+      "opensearch": {
+        "p50_ms": 21.099649999086978,
+        "p95_ms": 30.066274998898738,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "local",
+      "representacion": "titulo",
+      "coleccion": "aurum__local__titulo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000,
+        "opensearch": 15000
+      },
+      "qdrant": {
+        "p50_ms": 31.3955999990867,
+        "p95_ms": 52.570824996655574,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 287.8911000007065,
+        "p95_ms": 434.91377499776723,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 16.916650001803646,
+        "p95_ms": 31.902435000301928,
+        "mediciones": 480
+      },
+      "opensearch": {
+        "p50_ms": 18.058450001262827,
+        "p95_ms": 25.19671500012919,
+        "mediciones": 480
+      }
+    },
+    {
+      "proveedor": "local",
+      "representacion": "completo",
+      "coleccion": "aurum__local__completo",
+      "recuentos": {
+        "qdrant": 15000,
+        "chroma": 15000,
+        "postgres": 15000,
+        "opensearch": 15000
+      },
+      "qdrant": {
+        "p50_ms": 32.02239999882295,
+        "p95_ms": 59.11964999577322,
+        "mediciones": 480
+      },
+      "chroma": {
+        "p50_ms": 284.8218999970413,
+        "p95_ms": 427.9678149971005,
+        "mediciones": 480
+      },
+      "postgres": {
+        "p50_ms": 16.259300002275268,
+        "p95_ms": 31.198590002532008,
+        "mediciones": 480
+      },
+      "opensearch": {
+        "p50_ms": 18.963099999382393,
+        "p95_ms": 28.973190001852345,
+        "mediciones": 480
+      }
+    }
+  ],
+  "que_mide": "búsqueda top-10 sin filtro con el vector ya calculado; los servidores en Docker, en el mismo equipo (Qdrant, Chroma y OpenSearch por HTTP, PostgreSQL por su protocolo); motores alternados consulta a consulta",
+  "motores": [
+    "qdrant",
+    "chroma",
+    "postgres",
+    "opensearch"
+  ],
+  "entorno": {
+    "motor": "qdrant y chroma y postgres y opensearch",
+    "qdrant_client": null,
+    "qdrant_servidor": "1.20.3",
+    "qdrant_url": "http://localhost:6333",
+    "chromadb_client": "1.5.9",
+    "chroma_servidor": "1.0.0",
+    "chroma_url": "http://localhost:8000",
+    "psycopg": "3.3.10",
+    "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "0.8.7",
+    "pg_search": "0.28.0",
+    "postgres_url": "postgresql://aurum:***@localhost:5432/aurum",
+    "opensearch_py": "3.2.0",
+    "opensearch_servidor": "3.9.0",
+    "opensearch_url": "http://localhost:9200"
+  }
+}

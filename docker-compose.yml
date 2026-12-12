@@ -37,6 +37,22 @@ services:
       - postgres_datos:/var/lib/postgresql/data
     restart: unless-stopped
 
+  # Cuarto motor (entrega 12): OpenSearch con los plugins k-NN y neural-search, un solo nodo.
+  # Sin el plugin de seguridad: es un servidor de pruebas y el puerto solo escucha en 127.0.0.1.
+  opensearch:
+    image: opensearchproject/opensearch:3.9.0
+    container_name: aurum-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - opensearch_datos:/usr/share/opensearch/data
+    restart: unless-stopped
+
   # Aplicación en contenedor (entrega 2). Con el perfil «app», `docker compose up -d` sigue
   # levantando solo Qdrant; la aplicación se ejecuta orden a orden:
   #   docker compose run --rm app ingestar --representaciones titulo completo
@@ -48,6 +64,7 @@ services:
       - qdrant
       - chroma
       - postgres
+      - opensearch
     # OPENAI_API_KEY y, opcionalmente, AURUM_PROVEEDOR. Sin .env funciona con el proveedor
     # local (AURUM_PROVEEDOR=local o --proveedor local).
     env_file:
@@ -58,6 +75,7 @@ services:
       - QDRANT_URL=http://qdrant:6333
       - CHROMA_URL=http://chroma:8000
       - POSTGRES_URL=postgresql://aurum:aurum@postgres:5432/aurum
+      - OPENSEARCH_URL=http://opensearch:9200
     volumes:
       - ./datos:/app/datos:ro
       - ./resultados:/app/resultados
@@ -74,5 +92,7 @@ volumes:
     name: aurum_chroma_datos
   postgres_datos:
     name: aurum_postgres_datos
+  opensearch_datos:
+    name: aurum_opensearch_datos
   huggingface:
     name: aurum_huggingface

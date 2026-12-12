@@ -20,7 +20,7 @@ flowchart LR
         HIB["hibrido.py<br/>RRF e índice BM25<br/>sobre la colección"]
         MET["metricas.py<br/>nDCG, Recall, MRR"]
         ORD["ordenes.py<br/>ingestar, evaluar, eventos,<br/>duplicados, resultados"]
-        MOT["motores.py<br/>interfaz común:<br/>MotorQdrant · MotorChroma<br/>MotorPostgres"]
+        MOT["motores.py<br/>interfaz común:<br/>MotorQdrant · MotorChroma<br/>MotorPostgres · MotorOpenSearch"]
     end
 
     CACHE[("cache/embeddings/<br/>SQLite")]
@@ -31,6 +31,7 @@ flowchart LR
         QD[("Qdrant v1.20.3<br/>colecciones aurum__proveedor__representacion<br/>HNSW coseno, índices de payload,<br/>índice de texto BM25")]
         CH[("Chroma 1.5.9<br/>mismas colecciones<br/>HNSW coseno, filtro where,<br/>texto en los metadatos")]
         PG[("PostgreSQL 17 + pgvector<br/>una tabla por colección<br/>HNSW coseno, filtro WHERE,<br/>tsvector y BM25 de pg_search")]
+        OS[("OpenSearch 3.9<br/>un índice por colección<br/>HNSW de faiss, filtro en la k-NN,<br/>BM25 y fusión RRF")]
     end
 
     RES["resultados/<br/>búsqueda, duplicados, métricas,<br/>experimentos/"]
@@ -52,6 +53,7 @@ flowchart LR
     MOT -->|"híbrida integrada:<br/>prefetch texto + vector, RRF"| QD
     MOT -->|"chroma: upsert, query + where<br/>(chromadb-client, HTTP)"| CH
     MOT -->|"postgres: SQL<br/>(psycopg), híbrida con RRF"| PG
+    MOT -->|"opensearch: HTTP<br/>(opensearch-py), híbrida con RRF"| OS
     MOT -->|"híbrida en la aplicación"| HIB
     HIB --> LEX
     ORD -->|"baseline"| LEX
@@ -74,10 +76,10 @@ flowchart LR
 3. **Mutaciones** (`eventos`): altas, actualizaciones y bajas se aplican con `upsert` y `delete` sobre el mismo `record_id`, y se verifica su visibilidad por ID y por búsqueda.
 4. **Duplicados** (`duplicados`): cada alta se codifica y se compara con sus 5 vecinos más próximos; la regla calibrada en desarrollo decide si es duplicado y de qué producto.
 5. **Resultados**: cada orden escribe en `resultados/<proveedor>__<representacion>/` y en `resultados/experimentos/`; la configuración final de `config.toml` publica además los ficheros oficiales en la raíz de `resultados/`.
-6. **Motor**: las órdenes trabajan con la interfaz de `motores.py`, así que todo el flujo anterior se ejecuta igual en Qdrant, Chroma o PostgreSQL (`--motor`). Los resultados de Chroma y PostgreSQL llevan el prefijo del motor (`chroma__`, `postgres__`) y nunca sustituyen a los oficiales ([Por motor](analisis/por-motor.md)).
+6. **Motor**: las órdenes trabajan con la interfaz de `motores.py`, así que todo el flujo anterior se ejecuta igual en Qdrant, Chroma, PostgreSQL u OpenSearch (`--motor`). Los resultados de los tres últimos llevan el prefijo del motor (`chroma__`, `postgres__`, `opensearch__`) y nunca sustituyen a los oficiales ([Por motor](analisis/por-motor.md)).
 7. **Búsqueda híbrida**: hay dos formas de calcularla, y la orden `hibrido` compara las dos con la densa y con BM25 por separado ([Por parámetro](analisis/por-parametro.md#búsqueda-híbrida)).
    - **Con el BM25 en la aplicación** (`[hibrido] bm25 = "aplicacion"`), en cualquier motor. `hibrido.py` construye un índice BM25 (`lexico.py`) sobre el texto guardado en la colección, aplica los mismos filtros y fusiona los rankings con RRF.
-   - **Con el BM25 integrado** (`bm25 = "motor"`), en Qdrant y en PostgreSQL con pg_search.
+   - **Con el BM25 integrado** (`bm25 = "motor"`), en Qdrant, en OpenSearch y en PostgreSQL con pg_search.
    - **Con la búsqueda de texto de PostgreSQL** (`bm25 = "tsvector"`), solo en PostgreSQL; no es BM25.
 8. **Reordenación** (opcional, desactivada en la configuración recomendada): `reordenacion.py` toma los primeros candidatos de la búsqueda, lee su texto de la colección y los reordena con un cross-encoder en CPU. La orden `reordenar` la evalúa sobre cada búsqueda del motor ([Por parámetro](analisis/por-parametro.md#reordenación-con-cross-encoder)).
 
@@ -89,7 +91,8 @@ flowchart LR
 | [`aurum/config.py`](../aurum/config.py) | Carga `config.toml`, `.env` y las variables `AURUM_*`; nombres de colección |
 | [`aurum/datos.py`](../aurum/datos.py) | Lectura de los CSV, política de nulos (celda vacía → `None` → `null`), limpieza del HTML, representaciones y payload |
 | [`aurum/embeddings.py`](../aurum/embeddings.py) | Proveedores OpenAI y local con una interfaz común y caché SQLite; errores de proveedor no disponible; rechaza textos vacíos |
-| [`aurum/motores.py`](../aurum/motores.py) | Interfaz común de los motores (`MotorQdrant`, `MotorChroma`, `MotorPostgres`): crear, ingestar, esperar, contar, leer, upsert, borrar, buscar (densa o híbrida) y limpiar. Qdrant y PostgreSQL implementan además la híbrida integrada; Chroma da un error claro si se le pide |
+| [`aurum/motores.py`](../aurum/motores.py) | Interfaz común de los motores (`MotorQdrant`, `MotorChroma`, `MotorPostgres`, `MotorOpenSearch`): crear, ingestar, esperar, contar, leer, upsert, borrar, buscar (densa o híbrida) y limpiar. Qdrant, PostgreSQL y OpenSearch implementan además la híbrida integrada; Chroma da un error claro si se le pide |
+| [`aurum/motor_opensearch.py`](../aurum/motor_opensearch.py) | OpenSearch: índice k-NN con su analizador en español, ingesta por lotes, `force merge`, búsqueda densa, exacta e híbrida |
 | [`aurum/almacen.py`](../aurum/almacen.py) | Qdrant: colecciones (HNSW, índices de payload e índice de texto BM25), ingesta por lotes con *upsert* por `record_id`, espera de indexación y limpieza (solo con confirmación y solo el prefijo de la actividad) |
 | [`aurum/busqueda.py`](../aurum/busqueda.py) | Qdrant: búsqueda con filtro de marca y de productos activos dentro de la consulta; búsqueda exacta para medir la fidelidad del índice |
 | [`aurum/lexico.py`](../aurum/lexico.py) | BM25 propio (`k1 = 1,5`, `b = 0,75`, sin acentos) con índice invertido |
@@ -98,7 +101,7 @@ flowchart LR
 | [`aurum/metricas.py`](../aurum/metricas.py) | nDCG@10, Recall@10, MRR@10, fracción del top-10 con juicio y percentiles de latencia |
 | [`aurum/ordenes.py`](../aurum/ordenes.py) | Las órdenes de `python -m aurum`; escriben `resultados/` |
 | [`aurum/__main__.py`](../aurum/__main__.py) | Punto de entrada; traduce los errores previstos a un mensaje y al código de salida 2 |
-| [`scripts/`](../scripts/) | `explorar_datos.py` (exploración inicial), `analizar_errores.py` (nDCG por consulta y top-10 con etiquetas), `medir_latencia.py` (latencia de los motores en la misma sesión), `medir_tiempos.py` (ingesta repetida), `medir_filtro_postgres.py` (filtro de marca con el HNSW de pgvector), `graficas_comparativa.py`, `grafica_hibrida.py` y `grafica_reordenacion.py` (gráficas), `generar_informe.py` (PDF del informe) |
+| [`scripts/`](../scripts/) | `explorar_datos.py` (exploración inicial), `analizar_errores.py` (nDCG por consulta y top-10 con etiquetas), `medir_latencia.py` (latencia de los motores en la misma sesión), `medir_tiempos.py` (ingesta repetida), `medir_filtro_postgres.py` y `medir_filtro_opensearch.py` (filtro de marca), `graficas_comparativa.py`, `grafica_hibrida.py` y `grafica_reordenacion.py` (gráficas), `generar_informe.py` (PDF del informe) |
 | [`tests/`](../tests/) | Pruebas automáticas (`pytest`), también en GitHub Actions con cada motor; las de cada motor usan una colección temporal propia |
 
 ## Desarrollo

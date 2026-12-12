@@ -8,7 +8,7 @@ from aurum import config
 @pytest.fixture
 def cfg_limpia(monkeypatch):
     """Recarga la configuración en cada prueba (cargar() la guarda en caché)."""
-    for variable in ("AURUM_PROVEEDOR", "AURUM_MOTOR", "CHROMA_URL", "POSTGRES_URL"):
+    for variable in ("AURUM_PROVEEDOR", "AURUM_MOTOR", "CHROMA_URL", "POSTGRES_URL", "OPENSEARCH_URL"):
         monkeypatch.delenv(variable, raising=False)
     config.cargar.cache_clear()
     yield monkeypatch
@@ -35,7 +35,7 @@ def test_sin_variable_usa_el_motor_del_fichero(cfg_limpia):
     assert config.cargar()["motor"]["por_defecto"] == "qdrant"
 
 
-@pytest.mark.parametrize("valor, esperado", [("chroma", "chroma"), (" Qdrant", "qdrant"), ("PostgreS", "postgres")])
+@pytest.mark.parametrize("valor, esperado", [("chroma", "chroma"), (" Qdrant", "qdrant"), ("PostgreS", "postgres"), ("OpenSearch", "opensearch")])
 def test_aurum_motor_sustituye_al_fichero(cfg_limpia, valor, esperado):
     cfg_limpia.setenv("AURUM_MOTOR", valor)
     assert config.cargar()["motor"]["por_defecto"] == esperado
@@ -55,6 +55,11 @@ def test_chroma_url_sustituye_al_fichero(cfg_limpia):
 def test_postgres_url_sustituye_al_fichero(cfg_limpia):
     cfg_limpia.setenv("POSTGRES_URL", "postgresql://aurum:aurum@postgres:5432/aurum")
     assert config.cargar()["postgres"]["url"] == "postgresql://aurum:aurum@postgres:5432/aurum"
+
+
+def test_opensearch_url_sustituye_al_fichero(cfg_limpia):
+    cfg_limpia.setenv("OPENSEARCH_URL", "http://opensearch:9200")
+    assert config.cargar()["opensearch"]["url"] == "http://opensearch:9200"
 
 
 def test_sin_contrasena_en_los_informes():

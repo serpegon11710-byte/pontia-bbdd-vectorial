@@ -1,0 +1,24 @@
+[
+  {
+    "sistema": "Opensearch · openai · titulo",
+    "motor": "opensearch",
+    "ndcg_at_10": 0.5797224778226375,
+    "recall_at_10": 0.19927576903383354,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.575,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 24.417450000328245,
+    "p95_ms": 39.418709998062695
+  },
+  {
+    "sistema": "Opensearch · openai · completo",
+    "motor": "opensearch",
+    "ndcg_at_10": 0.6249976832286196,
+    "recall_at_10": 0.2324412146992792,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6125,
+    "fidelidad_ann": 1.0,
+    "p50_ms": 23.856649997469503,
+    "p95_ms": 40.264985000249
+  }
+]

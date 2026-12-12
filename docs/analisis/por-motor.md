@@ -1,6 +1,6 @@
-# Análisis por motor: Qdrant, Chroma y PostgreSQL
+# Análisis por motor: Qdrant, Chroma, PostgreSQL y OpenSearch
 
-Primero se comparan las dos bases de datos vectoriales, Qdrant y Chroma. [PostgreSQL con pgvector](#postgresql) se añadió después (entrega 11), con los mismos datos y vectores.
+Primero se comparan las dos bases de datos vectoriales, Qdrant y Chroma. [PostgreSQL con pgvector](#postgresql) se añadió después (entrega 11) y [OpenSearch](#opensearch), en la entrega 12, con los mismos datos y vectores.
 
 ## Qdrant y Chroma
 
@@ -180,3 +180,65 @@ Qdrant y Chroma se midieron en la [entrega 9](../desarrollo/entrega-9-mediciones
 Dos ajustes imprescindibles, que no se notan en la calidad:
 - **Los vectores, dentro de la fila** (`SET STORAGE PLAIN`). Si no, con 1.536 dimensiones el planificador no usa el HNSW y la búsqueda densa pasa de 18 a 208 ms.
 - **Memoria compartida para construir el HNSW** (`shm_size: 1g` en Docker).
+
+## OpenSearch
+
+OpenSearch 3.9.0 con los plugins k-NN (HNSW de faiss) y neural-search, un nodo en Docker ([Instalar OpenSearch](../instalacion/opensearch.md)). Mismos vectores, mismos parámetros de HNSW y mismo protocolo. Se prueba porque es la otra opción gestionada habitual en AWS (Amazon OpenSearch Service); ver la [bitácora de la entrega 12](../desarrollo/entrega-12-opensearch.md). Nada se ha probado fuera del equipo local.
+
+La configuración recomendada no cambia.
+
+### Calidad
+
+La búsqueda densa es idéntica a la de los otros tres motores: nDCG@10 0,580 y 0,625 con OpenAI (`titulo` y `completo`), 0,540 y 0,526 con el modelo local. Fidelidad del HNSW: 1,000 salvo en local · `completo` (0,996).
+
+| Configuración (nDCG@10) | Híbrida · aplicación | Integrada en OpenSearch | Integrada en Qdrant | Solo BM25 de OpenSearch |
+|---|---|---|---|---|
+| OpenAI · `titulo` | 0,619 | 0,637 | 0,648 | 0,647 |
+| OpenAI · `completo` | 0,662 | 0,651 | 0,650 | 0,624 |
+| local · `titulo` | 0,633 | 0,666 | 0,654 | 0,647 |
+| local · `completo` | 0,581 | 0,619 | 0,645 | 0,624 |
+
+- La integrada queda cerca de la de Qdrant en las cuatro configuraciones.
+- El BM25 de OpenSearch con raíz en español queda al nivel del de Qdrant (0,656 y 0,636).
+- La híbrida de la aplicación usa el mismo BM25 en Python que en los otros motores.
+
+### Latencia
+
+Los cuatro motores, medidos en la misma sesión y alternando el orden (`scripts/medir_latencia.py`, `resultados/experimentos/latencia_motores__opensearch.json`). Búsqueda densa top-10, p50 / p95:
+
+| Proveedor · representación | Qdrant | Chroma | PostgreSQL | OpenSearch |
+|---|---|---|---|---|
+| OpenAI · `titulo` | 37 / 73 ms | 271 / 392 ms | 17 / 37 ms | 20 / 28 ms |
+| OpenAI · `completo` | 35 / 70 ms | 294 / 427 ms | 18 / 40 ms | 21 / 30 ms |
+| local · `titulo` | 31 / 53 ms | 288 / 435 ms | 17 / 32 ms | 18 / 25 ms |
+| local · `completo` | 32 / 59 ms | 285 / 428 ms | 16 / 31 ms | 19 / 29 ms |
+
+OpenSearch queda cerca de PostgreSQL y por debajo de Qdrant, y es el que menos se dispersa (p95). La medida incluye el cliente. Las cifras de esta sesión no se mezclan con las de las anteriores.
+
+La híbrida tarda en OpenSearch, por consulta (p50): 29–47 ms con el BM25 en la aplicación y 23–48 ms integrada.
+
+### Filtros, eventos y duplicados
+
+- **Filtro de marca:** va dentro de la consulta k-NN. En los 16 casos (marca propia y ajena) devuelve los 10 resultados pedidos, los mismos que la búsqueda exacta, sin ningún ajuste ([detalle](../desarrollo/entrega-12-opensearch.md#el-filtro-de-marca)).
+- **Eventos:** las cuatro configuraciones ven altas, cambios y bajas, y repetirlos no cambia nada.
+- **Duplicados:** con la representación `completo`, F1 1,000 en desarrollo, los mismos umbrales que en los otros tres motores (iguales hasta la sexta cifra decimal) y las mismas 14 decisiones de evaluación, con los dos modelos.
+
+### Ingesta, tamaño y operación
+
+Ingesta desde cero con la caché llena, media de 5 repeticiones, en segundos, para `titulo` / `completo`:
+
+| Motor · modelo | Escritura | Indexación |
+|---|---|---|
+| OpenSearch · OpenAI | 80 / 78 | 23 / 19 |
+| OpenSearch · local | 23 / 28 | 12 / 13 |
+
+La indexación incluye el `force merge` que une los segmentos en uno. Los demás motores están en [la tabla de PostgreSQL](#ingesta-tamaño-y-operación); son sesiones distintas y las diferencias pequeñas no son concluyentes.
+
+| Aspecto | OpenSearch |
+|---|---|
+| Imagen del servidor | 2,88 GB (unos 1,16 GB comprimida); es la mayor de las cuatro |
+| Memoria del contenedor | Unos 3,2 GiB, con 2 GB de montón reservados |
+| Índice de 15.000 productos | 182–197 MB con OpenAI; 50–65 MB en local |
+| Arranque | Unos 90 s |
+| Estado de indexación | Salud del índice (`green`) y recuento |
+| Búsqueda exacta integrada | Sí (`script_score`) |

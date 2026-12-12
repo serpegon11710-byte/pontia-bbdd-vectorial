@@ -238,7 +238,30 @@ PostgreSQL se puede contratar como servicio gestionado y muchas aplicaciones ya 
 
 **Decisión.** La configuración recomendada no cambia: es la de una base de datos vectorial. PostgreSQL es una alternativa viable si pesa más aprovechar un servicio gestionado. Amazon RDS y Aurora ofrecen pgvector, pero pg_search no está en sus listas de extensiones (comprobado el 11 de diciembre de 2026); la híbrida tendría que hacerse con `tsvector` o en la aplicación. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
 
-## 14. Decisión recomendada para Aurum Market
+## 14. Un cuarto motor: OpenSearch
+
+La otra opción gestionada habitual en AWS para vectores es Amazon OpenSearch Service. El protocolo se repitió en OpenSearch 3.9.0 (HNSW de faiss, mismos parámetros y vectores), en Docker en el mismo equipo. La híbrida integrada se hace en una sola petición: una consulta BM25 y k-NN con una tubería de búsqueda que fusiona con RRF.
+
+| Configuración (nDCG@10) | Densa | Aplicación | Integrada en OpenSearch | Integrada en Qdrant |
+|---|---|---|---|---|
+| OpenAI · `titulo` | 0,580 | 0,619 | 0,637 | 0,648 |
+| OpenAI · `completo` | 0,625 | 0,662 | 0,651 | 0,650 |
+| local · `titulo` | 0,540 | 0,633 | 0,666 | 0,654 |
+| local · `completo` | 0,526 | 0,581 | 0,619 | 0,645 |
+
+| Aspecto (misma sesión) | Qdrant | Chroma | PostgreSQL | OpenSearch |
+|---|---|---|---|---|
+| Búsqueda densa, p50 | 31–37 ms | 271–294 ms | 16–18 ms | 18–21 ms |
+| Imagen del servidor | 286 MB | 826 MB | 1,59 GB | 2,88 GB |
+
+- **Calidad.** La densa es idéntica a la de los otros tres, y la integrada queda cerca de la de Qdrant. Los eventos se ven sin fallos.
+- **Latencia.** Cerca de PostgreSQL y por debajo de Qdrant, con menos dispersión (p95 de 25 a 30 ms).
+- **Filtro de marca.** Va dentro de la consulta k-NN: en los 16 casos probados devuelve los mismos 10 resultados que la búsqueda exacta, sin ningún ajuste.
+- **Coste de operación.** Es el más pesado: unos 3,2 GiB de memoria y la imagen mayor.
+
+**Decisión.** No cambia la recomendación. OpenSearch es una alternativa viable, sobre todo si ya se usa para la búsqueda de texto. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
+
+## 15. Decisión recomendada para Aurum Market
 
 **Configuración final:**
 - OpenAI `text-embedding-3-small` con la representación `completo`.
@@ -258,7 +281,7 @@ Es la configuración de `config.toml` que genera los ficheros oficiales de `resu
 
 El `config.toml` de esta configuración, que es el que trae el repositorio, está transcrito en el anexo B, y cómo ejecutarla, en el anexo A.
 
-## 15. Qué cambiaría al crecer el catálogo
+## 16. Qué cambiaría al crecer el catálogo
 
 - **Índice y memoria.** Con 15.000 vectores, HNSW no pierde precisión; con millones, sí. Habría que vigilar la fidelidad frente a búsqueda exacta sobre una muestra fija y ajustar `hnsw_ef` y `m` con esa medida. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector), cuantización escalar a int8 con re-puntuación, vectores en disco o un modelo de menor dimensión.
 - **Ingesta y cambios.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id`. Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias de Qdrant, sin cortar el servicio.
@@ -266,7 +289,7 @@ El `config.toml` de esta configuración, que es el que trae el repositorio, est�
 - **Evaluación.** Ocho consultas no bastan para decidir entre configuraciones parecidas. Con más tráfico, ampliar el conjunto de juicios (también para las altas nuevas, que hoy no tienen) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.
 - **Filtros.** Mantener índices de payload sobre los campos filtrables y, si los filtros se vuelven muy selectivos, comprobar que el HNSW filtrado sigue encontrando suficientes candidatos (en pgvector, con `iterative_scan`; sección 13).
 
-## 16. Limitaciones
+## 17. Limitaciones
 
 - Ocho consultas de desarrollo y juicios incompletos (entre el 52 % y el 61 % del top-10 tiene juicio): las métricas infravaloran a todos los sistemas y las diferencias pequeñas no son concluyentes.
 - La latencia medida es la del motor, consultado desde Python por HTTP en el mismo equipo; no incluye codificar la consulta (llamada a la API o cálculo en CPU).
@@ -287,7 +310,7 @@ cp .env_template .env                 # y escribir OPENAI_API_KEY
 
 docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu
 docker tag ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu aurum:cpu
-docker compose up -d                  # Qdrant, Chroma y PostgreSQL
+docker compose up -d                  # Qdrant, Chroma, PostgreSQL y OpenSearch
 
 docker compose run --rm app ingestar      # catálogo inicial
 docker compose run --rm app evaluar       # métricas de desarrollo
@@ -301,7 +324,7 @@ docker compose down
 
 - **Datos.** La carpeta `datos/` no se versiona (el repositorio es público): contiene `catalogo_productos.csv.gz`, `catalogo_muestra.csv`, las consultas, las relevancias, los eventos, las altas y `manifest.json`.
 - **Orden.** `evaluar` mide sobre el catálogo inicial y los eventos se aplican después (sección 4). Para repetir desde el principio, la primera orden es `ingestar --recrear`.
-- **Configuración.** El contenedor usa el `config.toml` del repositorio, que es el de la configuración recomendada (sección 14 y anexo B). Sin clave de OpenAI, `-e AURUM_PROVEEDOR=local` en cada orden usa el modelo local.
+- **Configuración.** El contenedor usa el `config.toml` del repositorio, que es el de la configuración recomendada (sección 15 y anexo B). Sin clave de OpenAI, `-e AURUM_PROVEEDOR=local` en cada orden usa el modelo local.
 - **Coste y tiempo.** La primera ingesta con OpenAI tarda unos 8 minutos y es la única que paga llamadas a la API: los embeddings quedan en una caché local y las ejecuciones siguientes los reutilizan.
 - **Qué produce.** En `resultados/`:
   - `resultados_busqueda.csv`: top-10 de cada consulta de evaluación, con la búsqueda híbrida integrada.
@@ -311,7 +334,7 @@ docker compose down
 
 La aplicación también puede construirse a partir del `Dockerfile` o ejecutarse en el equipo con Python 3.13 y uv.
 
-**Pruebas automáticas** (`pytest`). Cubren, en los tres motores:
+**Pruebas automáticas** (`pytest`). Cubren, en los cuatro motores:
 - identificadores, lotes, filtros, mutaciones, formato de resultados, colección vacía y limpieza;
 - cada variante de la búsqueda híbrida (palabra, marca, inactivos, altas, cambios y bajas).
 
@@ -377,6 +400,15 @@ hnsw_ef_busqueda = 128
 iterative_scan = "strict_order"
 lote_ingesta = 256
 
+[opensearch]
+# Servidor local de docker-compose.yml, sin seguridad y solo en 127.0.0.1. Con Docker, OPENSEARCH_URL.
+url = "http://localhost:9200"
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+lote_ingesta = 256
+espera_indexacion_s = 600
+
 [busqueda]
 top_k = 10
 modo = "hibrida"
@@ -410,9 +442,9 @@ delta_lexico = 0.03
 - **`[representacion] comparadas`** son las representaciones que se ingieren y evalúan para la comparación; los ficheros de resultados se generan con la `final`.
 - **El umbral de duplicados no está en el fichero:** se calibra con las altas de desarrollo en cada ejecución (0,7352 con los datos de la actividad).
 - **`indexing_threshold_kb`** es el tamaño a partir del cual Qdrant construye el HNSW, y se aplica a cada segmento (sección 3).
-- **`[chroma]` y `[postgres]`** repiten los parámetros de HNSW de Qdrant para que la comparación sea del motor. `[postgres] iterative_scan` evita los resultados incompletos con filtros (sección 13), y `pg_search = false` prescinde de esa extensión. La contraseña es la del servidor local de Docker, que solo escucha en `127.0.0.1`.
+- **`[chroma]`, `[postgres]` y `[opensearch]`** repiten los parámetros de HNSW de Qdrant para que la comparación sea del motor. `[postgres] iterative_scan` evita los resultados incompletos con filtros (sección 13), y `pg_search = false` prescinde de esa extensión. La contraseña es la del servidor local de Docker, que solo escucha en `127.0.0.1`.
 - **`[hibrido]`:**
-  - `bm25` elige dónde se calcula el BM25: `aplicacion` (en Python, en cualquier motor) o `motor` (integrado, en Qdrant y en PostgreSQL con pg_search); en PostgreSQL, además, `tsvector`.
+  - `bm25` elige dónde se calcula el BM25: `aplicacion` (en Python, en cualquier motor) o `motor` (integrado, en Qdrant, en OpenSearch y en PostgreSQL con pg_search); en PostgreSQL, además, `tsvector`.
   - `idioma_motor` es el idioma de la raíz de palabras del índice de texto de Qdrant.
   - `barrido_k` y `candidatos` solo los usa la comparación de la sección 11.
 - **Con Chroma**, `bm25 = "motor"` no existe: hay que elegir `aplicacion` o la búsqueda `densa`.

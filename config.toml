@@ -49,6 +49,15 @@ hnsw_ef_busqueda = 128
 iterative_scan = "strict_order"
 lote_ingesta = 256
 
+[opensearch]
+# Servidor local de docker-compose.yml, sin seguridad y solo en 127.0.0.1. Con Docker, OPENSEARCH_URL.
+url = "http://localhost:9200"
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+lote_ingesta = 256
+espera_indexacion_s = 600
+
 [busqueda]
 top_k = 10
 modo = "hibrida"

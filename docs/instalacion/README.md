@@ -2,7 +2,7 @@
 
 El sistema tiene dos piezas:
 
-- **Los motores vectoriales**, Qdrant, Chroma y PostgreSQL (con pgvector), que siempre se ejecutan en Docker.
+- **Los motores vectoriales**, Qdrant, Chroma, PostgreSQL (con pgvector) y OpenSearch, que siempre se ejecutan en Docker.
 - **La aplicación de Python** (`python -m aurum`), que hace la ingesta, la búsqueda y la evaluación. Puede ejecutarse en un contenedor o en el equipo.
 
 | Opción | Aplicación | Qué necesita | Cuándo usarla |
@@ -18,7 +18,7 @@ Las tres usan los mismos datos (ver [Dónde van los datos](../prueba-docente.md#
 ```bash
 docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu
 docker tag ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:cpu aurum:cpu   # el nombre que usa docker-compose.yml
-docker compose up -d                                                          # Qdrant, Chroma y PostgreSQL
+docker compose up -d                                                          # Qdrant, Chroma, PostgreSQL y OpenSearch
 ```
 
 - **Contenido:** el código de `aurum/` y `scripts/`, `config.toml` y las dependencias, con `torch` para CPU. Ocupa 2,2 GB y es pública, así que se descarga sin iniciar sesión.
@@ -42,7 +42,7 @@ El primer comando muestra todos los labels de la imagen. Funciona igual en bash,
 ## 2. Construir la imagen
 
 ```bash
-docker compose up -d                # Qdrant, Chroma y PostgreSQL
+docker compose up -d                # Qdrant, Chroma, PostgreSQL y OpenSearch
 docker compose build app            # imagen aurum:cpu: unos 8 min la primera vez; segundos si solo cambia el código
 ```
 
@@ -53,7 +53,7 @@ La imagen tiene dos etapas sobre `python:3.13-slim`. En Linux, `torch` sale del 
 ```bash
 uv sync                             # Linux / macOS
 .\uv-sync.ps1                       # Windows (ver «Scripts uv-*.ps1 en Windows»)
-docker compose up -d                # Qdrant, Chroma y PostgreSQL
+docker compose up -d                # Qdrant, Chroma, PostgreSQL y OpenSearch
 ```
 
 `python` es el del entorno virtual (`.\.venv\Scripts\python.exe` en Windows, o con el entorno activado).
@@ -87,6 +87,7 @@ Declaradas en `pyproject.toml` y fijadas en `uv.lock`:
 | `qdrant-client` | SDK nativo de Qdrant |
 | `chromadb-client` | Cliente HTTP ligero de Chroma, sin el motor embebido |
 | `psycopg[binary]` | Cliente de PostgreSQL |
+| `opensearch-py` | Cliente de OpenSearch |
 | `pandas` | Lectura de los CSV de `datos/` |
 | `python-dotenv` | Carga de `.env` |
 | `pytest` (solo desarrollo) | Pruebas automáticas de `tests/` |
@@ -102,6 +103,7 @@ La primera instalación descarga `torch`, de cientos de MB.
 | Qdrant | [Instalar Qdrant](qdrant.md) |
 | Chroma | [Instalar Chroma](chroma.md) |
 | PostgreSQL (pgvector y pg_search) | [Instalar PostgreSQL](postgres.md) |
+| OpenSearch | [Instalar OpenSearch](opensearch.md) |
 | Modelo de embeddings local | [Instalar el modelo local](modelo-local.md) |
 
 ## Cómo se ejecutan las órdenes
@@ -125,11 +127,11 @@ Las órdenes son las mismas en las tres opciones; solo cambia cómo se lanzan:
 | `resultados` | Genera los ficheros de resultados de búsqueda y de consultas filtradas: uno por cada búsqueda que admite el motor y, sin sufijo, el de la elegida en `config.toml` |
 | `limpiar --confirmar` | Borra las colecciones de la actividad (sin `--confirmar` no borra nada) |
 
-Opciones comunes: `--motor qdrant|chroma|postgres`, `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). `ingestar`, `evaluar`, `hibrido` y `reordenar` aceptan `--representaciones` (varias); el resto, `--representacion` (una). Ayuda: `--help`.
+Opciones comunes: `--motor qdrant|chroma|postgres|opensearch`, `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). `ingestar`, `evaluar`, `hibrido` y `reordenar` aceptan `--representaciones` (varias); el resto, `--representacion` (una). Ayuda: `--help`.
 
 En contenedor:
 - Se montan `datos/` (solo lectura), `cache/`, `resultados/` y `config.toml` (solo lectura) del repositorio. Los resultados quedan en el mismo sitio que en la opción 3, la caché se comparte entre opciones y los cambios en `config.toml` se aplican sin reconstruir la imagen.
-- La aplicación llega a los motores como `http://qdrant:6333`, `http://chroma:8000` y `postgres:5432` (variables fijadas en `docker-compose.yml`).
+- La aplicación llega a los motores como `http://qdrant:6333`, `http://chroma:8000`, `postgres:5432` y `http://opensearch:9200` (variables fijadas en `docker-compose.yml`).
 - Sin argumentos, el contenedor muestra la ayuda.
 
 ## Parámetros de configuración
@@ -155,7 +157,7 @@ Los valores que trae el repositorio son los de la configuración recomendada; su
 | | `cache` | Fichero SQLite de la caché de embeddings |
 | `[representacion]` | `comparadas` | Representaciones textuales que ingieren y evalúan `ingestar`, `evaluar` e `hibrido` por defecto: `titulo` (título y marca) y `completo` (campo `text` sin HTML) |
 | | `final` | Representación de `eventos`, `duplicados`, `resultados` y `buscar`, y la que publica los ficheros oficiales de `resultados/` |
-| `[motor]` | `por_defecto` | Motor por defecto: `qdrant`, `chroma` o `postgres` |
+| `[motor]` | `por_defecto` | Motor por defecto: `qdrant`, `chroma`, `postgres` u `opensearch` |
 | `[qdrant]` | `url` | Dirección de Qdrant (la sustituye `QDRANT_URL`) |
 | | `prefijo_coleccion` | Prefijo de las colecciones; `limpiar` solo borra las que empiezan así. Chroma usa el mismo |
 | | `distancia` | Métrica del índice (`Cosine`) |
@@ -169,9 +171,11 @@ Los valores que trae el repositorio son los de la configuración recomendada; su
 | | `pg_search` | `true` usa pg_search si está instalado; `false` lo ignora, como en un servicio que no lo ofrece |
 | | `hnsw_m`, `hnsw_ef_construct`, `hnsw_ef_busqueda`, `lote_ingesta` | Igual que en Qdrant |
 | | `iterative_scan` | `hnsw.iterative_scan` de pgvector: `strict_order` (usado), `relaxed_order` u `off`. Con `off`, una búsqueda filtrada sobre el índice puede devolver menos resultados de los pedidos sin avisar ([Por motor](../analisis/por-motor.md#el-filtro-de-marca-en-postgresql)) |
+| `[opensearch]` | `url` | Dirección de OpenSearch (la sustituye `OPENSEARCH_URL`) |
+| | `hnsw_m`, `hnsw_ef_construct`, `hnsw_ef_busqueda`, `lote_ingesta`, `espera_indexacion_s` | Igual que en Qdrant; la espera es mayor (600 s) |
 | `[busqueda]` | `top_k` | Resultados por defecto de `buscar` (`resultados` siempre genera 10) |
 | | `modo` | Búsqueda de `buscar` y `resultados`, y la de las métricas principales de `evaluar`: `densa` (solo vectores) o `hibrida` (BM25 + vectores). La detección de duplicados usa siempre los vectores |
-| `[hibrido]` | `bm25` | Dónde se calculan el BM25 y la fusión de la búsqueda híbrida: `aplicacion` (en Python, sobre el estado actual de la colección; todos los motores), `motor` (dentro de Qdrant, o de PostgreSQL con pg_search; Chroma local no lo admite) o `tsvector` (búsqueda de texto de PostgreSQL) |
+| `[hibrido]` | `bm25` | Dónde se calculan el BM25 y la fusión de la búsqueda híbrida: `aplicacion` (en Python, sobre el estado actual de la colección; todos los motores), `motor` (dentro de Qdrant, de OpenSearch o de PostgreSQL con pg_search; Chroma local no lo admite) o `tsvector` (búsqueda de texto de PostgreSQL) |
 | | `idioma_motor` | Idioma de la raíz de las palabras del BM25 de Qdrant (stemmer Snowball, por ejemplo `spanish`); `ninguno` lo desactiva |
 | | `k_rrf` | Constante `k` de la fusión RRF |
 | | `barrido_k` | Valores de `k` que `hibrido` registra como sensibilidad |
@@ -201,6 +205,7 @@ cp .env_template .env    # y rellenar los valores
 | `QDRANT_URL` | No | Sustituye a `[qdrant] url` |
 | `CHROMA_URL` | No | Sustituye a `[chroma] url` |
 | `POSTGRES_URL` | No | Sustituye a `[postgres] url` |
+| `OPENSEARCH_URL` | No | Sustituye a `[opensearch] url` |
 | `AURUM_CONFIG` | No | Ruta de otro fichero de configuración, en lugar de `config.toml`. Permite probar otra configuración sin cambiar la recomendada |
 
 ### Caché de embeddings y costes
@@ -225,10 +230,10 @@ python -m pytest tests        # en el equipo (opción 3), con el motor seleccion
 |---|---|
 | `tests/test_datos.py` | Limpieza del texto, política de nulos, representaciones y, con el catálogo real, identificadores únicos y estables |
 | `tests/test_embeddings_y_metricas.py` | Lotes y normalización, caché de embeddings, rechazo de textos vacíos y métricas de ranking |
-| `tests/test_qdrant.py`, `tests/test_chroma.py`, `tests/test_postgres.py` | En cada motor, con una colección temporal propia: ingesta idempotente, lotes, filtros de marca, mutaciones, formato de resultados, colección vacía y limpieza |
-| `tests/test_config.py` | Variables `AURUM_PROVEEDOR`, `AURUM_MOTOR`, `CHROMA_URL` y `POSTGRES_URL`, incluidos los valores no válidos, y que la contraseña no salga en los informes |
+| `tests/test_qdrant.py`, `tests/test_chroma.py`, `tests/test_postgres.py`, `tests/test_opensearch.py` | En cada motor, con una colección temporal propia: ingesta idempotente, lotes, filtros de marca, mutaciones, formato de resultados, colección vacía y limpieza |
+| `tests/test_config.py` | Variables `AURUM_PROVEEDOR`, `AURUM_MOTOR`, `CHROMA_URL`, `POSTGRES_URL` y `OPENSEARCH_URL`, incluidos los valores no válidos, y que la contraseña no salga en los informes |
 | `tests/test_hibrido.py` | Fusión RRF |
-| `tests/test_hibrido_motores.py` | Búsqueda híbrida en todos los entornos (BM25 en la aplicación en los tres motores; integrada en Qdrant y en PostgreSQL con pg_search y con `tsvector`): encuentra por palabra, respeta la marca, no devuelve inactivos y ve altas, cambios y bajas; Chroma da un error claro con el BM25 integrado |
+| `tests/test_hibrido_motores.py` | Búsqueda híbrida en todos los entornos (BM25 en la aplicación en los cuatro motores; integrada en Qdrant, en OpenSearch y en PostgreSQL con pg_search y con `tsvector`): encuentra por palabra, respeta la marca, no devuelve inactivos y ve altas, cambios y bajas; Chroma da un error claro con el BM25 integrado |
 | `tests/test_reordenacion.py` | Reordenación con un cross-encoder falso: orden por puntuación y recorte, título cuando falta el texto, reutilización de puntuaciones, búsqueda de base y conservación de resultados anteriores con la misma configuración |
 | `tests/test_documentacion.py` | Enlaces relativos de los Markdown y transcripción de `config.toml` en [Conclusiones](../conclusiones.md) |
 
@@ -241,21 +246,21 @@ python -m pytest tests        # en el equipo (opción 3), con el motor seleccion
 
 Equipo de desarrollo (i7-6700HQ, 16 GB), catálogo completo. Las pruebas no se hicieron en un sistema dedicado: las cifras son aproximadas y pueden variar por cargas ajenas.
 
-`ingestar` con la caché llena se midió 5 veces por configuración (media y, entre paréntesis, mínimo y máximo; detalle en la [bitácora de la entrega 9](../desarrollo/entrega-9-mediciones-de-tiempo.md)). El resto de pasos son de una sola ejecución: PostgreSQL se midió en otra sesión, con la caché leyéndose más despacio: sus tiempos de ingesta no son comparables al detalle con los otros dos.
+`ingestar` con la caché llena se midió 5 veces por configuración (media y, entre paréntesis, mínimo y máximo; detalle en la [bitácora de la entrega 9](../desarrollo/entrega-9-mediciones-de-tiempo.md)). El resto de pasos son de una sola ejecución: PostgreSQL se midió en otra sesión, con la caché leyéndose más despacio: sus tiempos de ingesta no son comparables al detalle con los dos primeros. OpenSearch, en otra sesión posterior.
 
-| Paso | Qdrant | Chroma | PostgreSQL |
-|---|---|---|---|
-| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez (embeddings); con la caché, 3,1 min (2,4–4,4) | Con la caché, 3,3 min (2,5–3,9) | Con la caché, 4,5 min (3,8–5,0) |
-| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); con la caché, 3,0 min (2,1–5,2) | Con la caché, 3,9 min (3,4–4,6) | Con la caché, 2,7 min (2,6–2,9) |
-| `evaluar` | 1,5 min | 6–8 min | No medido por separado |
-| `hibrido` | 1–1,5 min | 2–3 min | No medido por separado |
-| `eventos`, `duplicados`, `resultados` | De segundos a 2 min cada una | De 15 s a 2 min cada una | No medido por separado |
+| Paso | Qdrant | Chroma | PostgreSQL | OpenSearch |
+|---|---|---|---|---|
+| `ingestar`, OpenAI, dos representaciones | ~8 min la primera vez (embeddings); con la caché, 3,1 min (2,4–4,4) | Con la caché, 3,3 min (2,5–3,9) | Con la caché, 4,5 min (3,8–5,0) | Con la caché, 6,2 min (5,2–6,7) |
+| `ingestar`, modelo local, dos representaciones | ~13 min `titulo` + ~63 min `completo` la primera vez (CPU); con la caché, 3,0 min (2,1–5,2) | Con la caché, 3,9 min (3,4–4,6) | Con la caché, 2,7 min (2,6–2,9) | Con la caché, 3,5 min (3,0–4,0) |
+| `evaluar` | 1,5 min | 6–8 min | No medido por separado | No medido por separado |
+| `hibrido` | 1–1,5 min | 2–3 min | No medido por separado | No medido por separado |
+| `eventos`, `duplicados`, `resultados` | De segundos a 2 min cada una | De 15 s a 2 min cada una | No medido por separado | No medido por separado |
 
 ## Fallos previsibles
 
 | Síntoma | Causa y solución |
 |---|---|
-| `Qdrant`, `Chroma` o `PostgreSQL no responde en …` | El motor no está levantado: `docker compose up -d` (con Docker arrancado) |
+| `Qdrant`, `Chroma`, `PostgreSQL` u `OpenSearch no responde en …` | El motor no está levantado: `docker compose up -d` (con Docker arrancado). OpenSearch tarda alrededor de un minuto y medio en estar listo |
 | `Falta OPENAI_API_KEY` u `OpenAI rechaza la clave` | Clave ausente, caducada o sin saldo en `.env`; o usar `--proveedor local` |
 | `No se encuentra …\datos\…` | Falta la carpeta `datos/` ([Dónde van los datos](../prueba-docente.md#dónde-van-los-datos)) |
 | `La colección … no existe o está vacía` | Ejecutar antes `ingestar` con el mismo motor, proveedor y representación |

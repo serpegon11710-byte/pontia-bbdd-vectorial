@@ -1,0 +1,180 @@
+{
+  "fecha": "2026-12-12T15:47:05",
+  "coleccion": "aurum__openai__completo",
+  "top_k": 10,
+  "hnsw_ef_busqueda": 128,
+  "repeticiones": 20,
+  "que_mide": "búsqueda densa top-10 con filtro de marca y de activos; latencia con el vector ya calculado",
+  "propia": {
+    "p50_ms": 17.947549997188617,
+    "p95_ms": 20.15546500115306,
+    "casos": 4,
+    "listas_cortas": 0,
+    "vacias": 0,
+    "resultados": 40,
+    "esperados": 40,
+    "coinciden_con_exacta": 40
+  },
+  "ajena": {
+    "p50_ms": 18.77530000274419,
+    "p95_ms": 31.810139999652165,
+    "casos": 12,
+    "listas_cortas": 0,
+    "vacias": 0,
+    "resultados": 120,
+    "esperados": 120,
+    "coinciden_con_exacta": 120
+  },
+  "consultas": [
+    {
+      "workload_id": "FILTER-001",
+      "tipo": "ajena",
+      "marca": "Apple",
+      "productos_activos_de_la_marca": 100,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-001",
+      "tipo": "propia",
+      "marca": "Einhell",
+      "productos_activos_de_la_marca": 30,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-001",
+      "tipo": "ajena",
+      "marca": "NIKE",
+      "productos_activos_de_la_marca": 295,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-001",
+      "tipo": "ajena",
+      "marca": "SAMSUNG",
+      "productos_activos_de_la_marca": 155,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-002",
+      "tipo": "propia",
+      "marca": "Apple",
+      "productos_activos_de_la_marca": 100,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-002",
+      "tipo": "ajena",
+      "marca": "Einhell",
+      "productos_activos_de_la_marca": 30,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-002",
+      "tipo": "ajena",
+      "marca": "NIKE",
+      "productos_activos_de_la_marca": 295,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-002",
+      "tipo": "ajena",
+      "marca": "SAMSUNG",
+      "productos_activos_de_la_marca": 155,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-003",
+      "tipo": "ajena",
+      "marca": "Apple",
+      "productos_activos_de_la_marca": 100,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-003",
+      "tipo": "ajena",
+      "marca": "Einhell",
+      "productos_activos_de_la_marca": 30,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-003",
+      "tipo": "propia",
+      "marca": "NIKE",
+      "productos_activos_de_la_marca": 295,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-003",
+      "tipo": "ajena",
+      "marca": "SAMSUNG",
+      "productos_activos_de_la_marca": 155,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-004",
+      "tipo": "ajena",
+      "marca": "Apple",
+      "productos_activos_de_la_marca": 100,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-004",
+      "tipo": "ajena",
+      "marca": "Einhell",
+      "productos_activos_de_la_marca": 30,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-004",
+      "tipo": "ajena",
+      "marca": "NIKE",
+      "productos_activos_de_la_marca": 295,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    },
+    {
+      "workload_id": "FILTER-004",
+      "tipo": "propia",
+      "marca": "SAMSUNG",
+      "productos_activos_de_la_marca": 155,
+      "resultados": 10,
+      "esperados": 10,
+      "coinciden_con_exacta": 10
+    }
+  ],
+  "entorno": {
+    "motor": "opensearch",
+    "opensearch_py": "3.2.0",
+    "opensearch_servidor": "3.9.0",
+    "opensearch_url": "http://localhost:9200"
+  }
+}

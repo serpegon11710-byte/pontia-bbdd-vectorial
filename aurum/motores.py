@@ -1,4 +1,4 @@
-"""Motores de base de datos vectorial con una interfaz común: Qdrant, Chroma y PostgreSQL.
+"""Motores de base de datos vectorial con una interfaz común: Qdrant, Chroma, PostgreSQL y OpenSearch.
 
 Las órdenes (aurum/ordenes.py) trabajan con un `Motor`, sin saber cuál es. Así se repite el
 mismo protocolo (ingesta, evaluación, eventos, duplicados y resultados) con los mismos
@@ -9,10 +9,12 @@ vectores en todas las bases de datos, y las diferencias medidas son del motor.
   Qdrant, para que la latencia de los dos incluya la misma llamada de red local.
 - PostgreSQL (entrega 11): pgvector para los vectores y, si está instalado, pg_search (ParadeDB)
   para el BM25. Servidor en Docker al que se accede con `psycopg`.
+- OpenSearch (entrega 12): en aurum/motor_opensearch.py. Servidor en Docker, por HTTP.
 
 Búsqueda híbrida (entrega 8, ver aurum/hibrido.py): `buscar_hibrido` con el BM25 en la
 aplicación funciona en todos los motores. Integrada en el motor (`bm25_motor`): en Qdrant,
-"motor"; en PostgreSQL, "motor" (pg_search) y "tsvector" (búsqueda de texto de PostgreSQL).
+"motor"; en PostgreSQL, "motor" (pg_search) y "tsvector" (búsqueda de texto de PostgreSQL);
+en OpenSearch, "motor".
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ from aurum.hibrido import BM25_MODOS, IndiceLexico, rrf
 
 log = logging.getLogger(__name__)
 
-MOTORES = ("qdrant", "chroma", "postgres")
+MOTORES = ("qdrant", "chroma", "postgres", "opensearch")
 CAMPOS = ["product_id", "title", "brand", "color", "catalog_version"]
 
 
@@ -906,4 +908,8 @@ def crear(nombre: str | None = None) -> Motor:
         return MotorChroma()
     if nombre == "postgres":
         return MotorPostgres()
+    if nombre == "opensearch":
+        from aurum.motor_opensearch import MotorOpenSearch
+
+        return MotorOpenSearch()
     raise ValueError(f"Motor desconocido: {nombre!r} (opciones: {', '.join(MOTORES)})")

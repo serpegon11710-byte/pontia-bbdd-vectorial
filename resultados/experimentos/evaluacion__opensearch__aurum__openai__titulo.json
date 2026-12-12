@@ -1,0 +1,202 @@
+{
+  "media": {
+    "ndcg_at_10": 0.5797224778226375,
+    "recall_at_10": 0.19927576903383354,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.575
+  },
+  "por_consulta": {
+    "13357": {
+      "consulta": "base tapizada 160x200 sin patas",
+      "ndcg_at_10": 0.640086269561733,
+      "recall_at_10": 0.25806451612903225,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.8,
+      "recuperados": [
+        "B00YMT0IKW",
+        "B09BW133YW",
+        "B091BWS8VF",
+        "B091BB18QV",
+        "B08JM5M345",
+        "B08DTXGJJW",
+        "B07S37RMMP",
+        "B07S852KTG",
+        "B07S4CB9VT",
+        "B07BFFKCHC"
+      ]
+    },
+    "18868": {
+      "consulta": "botines marrones mujer tacon medio",
+      "ndcg_at_10": 0.40279853686483136,
+      "recall_at_10": 0.2222222222222222,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.2,
+      "recuperados": [
+        "B07H97VGBP",
+        "B0714N7942",
+        "B07XBNRNZQ",
+        "B07S8V24XR",
+        "B07PL1648Y",
+        "B079FXFQ7C",
+        "B07PDZQX51",
+        "B08T9X4XT6",
+        "B07VQJFQBD",
+        "B00K8QK560"
+      ]
+    },
+    "28703": {
+      "consulta": "convertibles 2 en 1 portátil tactil",
+      "ndcg_at_10": 0.6177639991612475,
+      "recall_at_10": 0.1282051282051282,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.5,
+      "recuperados": [
+        "B083BM815K",
+        "B07XT5ZSJD",
+        "B08GYFBKD4",
+        "B01N9C9AT6",
+        "B08L66P2D9",
+        "B076H1M51T",
+        "B07B94G52C",
+        "B092JB6FPY",
+        "B019Q32CNY",
+        "B087KFR855"
+      ]
+    },
+    "31224": {
+      "consulta": "cámaras bridge baratas",
+      "ndcg_at_10": 0.4614559662972304,
+      "recall_at_10": 0.2,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.3,
+      "recuperados": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01NARXQ2E",
+        "B01MU31H1P",
+        "B01L0LVDJO",
+        "B0719LXRB8",
+        "B08MQF68VD",
+        "B094FSZ6LY",
+        "B099CJZQKT",
+        "B07PGBS517"
+      ]
+    },
+    "33633": {
+      "consulta": "disfraz halloween talla grande hombre",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "juzgados_en_top10": 0.0,
+      "recuperados": [
+        "B0753RX9VR",
+        "B004461WSK",
+        "B0030MDC7I",
+        "B004RZL7UG",
+        "B0161N7XAO",
+        "B09H42YXHC",
+        "B01L73QKXY",
+        "B06XPML316",
+        "B07589BMP6",
+        "B07QBYYYMM"
+      ]
+    },
+    "38249": {
+      "consulta": "estantes sin taladro habitacion",
+      "ndcg_at_10": 0.766579266635294,
+      "recall_at_10": 0.2,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 0.8,
+      "recuperados": [
+        "B09BHVMCC3",
+        "B08BWTFMV4",
+        "B08CDNV942",
+        "B09B1RP7G1",
+        "B07BH2442X",
+        "B094DJHBYY",
+        "B082VZP3J5",
+        "B07TVP3CFR",
+        "B07WLWYNF3",
+        "B08S3WZX4M"
+      ]
+    },
+    "43240": {
+      "consulta": "funda ipad air 4 sin tapa",
+      "ndcg_at_10": 0.8436666355597751,
+      "recall_at_10": 0.2857142857142857,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 1.0,
+      "recuperados": [
+        "B08ZS57R32",
+        "B08L6GSP7S",
+        "B08G42DW2L",
+        "B08J9T11XW",
+        "B08N6MJYNM",
+        "B08MQ42Z6P",
+        "B08PPFGGK3",
+        "B08MJBJWLP",
+        "B08DKWQD8R",
+        "B08FQQWVTP"
+      ]
+    },
+    "61533": {
+      "consulta": "lentejas sin gluten",
+      "ndcg_at_10": 0.9054291485009893,
+      "recall_at_10": 0.3,
+      "mrr_at_10": 1.0,
+      "juzgados_en_top10": 1.0,
+      "recuperados": [
+        "B01I5JVBZK",
+        "B079ZYKLFD",
+        "B0837V9T36",
+        "B085WY78SG",
+        "B01MSTVEZN",
+        "B01M31TMH8",
+        "B01M27AX2U",
+        "B07QB8484Y",
+        "B00WGOY7O8",
+        "B01M4LWO0J"
+      ]
+    }
+  },
+  "fidelidad_ann": {
+    "consultas": 24,
+    "solape_medio_top10": 1.0,
+    "solape_minimo_top10": 1.0,
+    "hnsw": {
+      "tipo": "HNSW (faiss)",
+      "distancia": "cosinesimil",
+      "hnsw_m": 16,
+      "hnsw_ef_construct": 128,
+      "hnsw_ef_busqueda": 128
+    }
+  },
+  "latencia": {
+    "p50_ms": 24.417450000328245,
+    "p95_ms": 39.418709998062695,
+    "mediciones": 480,
+    "calentamiento": 5,
+    "repeticiones_por_consulta": 20,
+    "que_mide": "consulta knn en OpenSearch (servidor en Docker, por HTTP) con el vector ya calculado (sin el embedding de la consulta)"
+  },
+  "configuracion": {
+    "sistema": "denso",
+    "motor": "opensearch",
+    "proveedor": "openai",
+    "modelo": "text-embedding-3-small",
+    "dimension": 1536,
+    "representacion": "titulo",
+    "coleccion": "aurum__openai__titulo",
+    "distancia": "cosinesimil"
+  },
+  "entorno": {
+    "fecha": "2026-12-12T15:16:33",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "opensearch",
+    "opensearch_py": "3.2.0",
+    "opensearch_servidor": "3.9.0",
+    "opensearch_url": "http://localhost:9200"
+  }
+}
