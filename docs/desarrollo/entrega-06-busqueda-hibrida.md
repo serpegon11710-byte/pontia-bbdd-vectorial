@@ -74,7 +74,7 @@ Calidad sobre las 8 consultas de desarrollo, en Qdrant:
 Los casos más claros:
 - «estantes sin taladro habitacion» (local, `completo`): el denso da 0,095 y el BM25 0,697, sin ningún producto en común en el top-10. La fusión sube a 0,394.
 - «funda ipad air 4 sin tapa»: empeora en las 4 configuraciones (con OpenAI y `completo`, de 0,939 a 0,874). El denso ya acertaba, y la fusión mete productos del BM25 que repiten palabras pero no son relevantes.
-- «disfraz halloween talla grande hombre» sigue por debajo de 0,2 en todos los sistemas. En la [atribución de errores](entrega-1-pruebas-openai.md) se clasificó como un error de los datos: un juicio de relevancia incoherente. La fusión no puede arreglarlo.
+- «disfraz halloween talla grande hombre» sigue por debajo de 0,2 en todos los sistemas. En la [atribución de errores](entrega-01-pruebas-openai.md) se clasificó como un error de los datos: un juicio de relevancia incoherente. La fusión no puede arreglarlo.
 
 **Sensibilidad a `k`** (nDCG@10, Qdrant):
 

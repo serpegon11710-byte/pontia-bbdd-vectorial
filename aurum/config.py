@@ -11,11 +11,19 @@ from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-# Valores de las claves añadidas en la entrega 8, para un config.toml anterior que no las tenga:
-# el comportamiento es el de entonces (búsqueda densa).
+# Valores de las claves añadidas en las entregas 8 y 10, para un config.toml anterior que no las
+# tenga: el comportamiento es el de entonces (búsqueda densa, sin reordenación).
 _POR_DEFECTO = {
     "busqueda": {"modo": "densa"},
     "hibrido": {"bm25": "aplicacion", "idioma_motor": "spanish"},
+    "reordenacion": {
+        "activa": False,
+        "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "comparados": ["cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", "BAAI/bge-reranker-v2-m3"],
+        "candidatos": 50,
+        "barrido_candidatos": [10, 20, 50],
+        "max_longitud": 512,
+    },
 }
 
 

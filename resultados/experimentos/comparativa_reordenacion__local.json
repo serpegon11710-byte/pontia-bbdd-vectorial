@@ -1,0 +1,101 @@
+[
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "densa",
+    "sistema": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "ndcg_at_10": 0.6596809802603598,
+    "recall_at_10": 0.2455975028555674,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.625
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "densa",
+    "sistema": "BAAI/bge-reranker-v2-m3",
+    "ndcg_at_10": 0.6766333015380392,
+    "recall_at_10": 0.2654692977273623,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.6625000000000001
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "densa",
+    "sistema": "base",
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "juzgados_en_top10": 0.5375000000000001
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-aplicacion",
+    "sistema": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "ndcg_at_10": 0.6471515890669597,
+    "recall_at_10": 0.2455975028555674,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.625
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-aplicacion",
+    "sistema": "BAAI/bge-reranker-v2-m3",
+    "ndcg_at_10": 0.6633148901737355,
+    "recall_at_10": 0.2487081019339084,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.65
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-aplicacion",
+    "sistema": "base",
+    "ndcg_at_10": 0.5849366654396443,
+    "recall_at_10": 0.23167808893615344,
+    "mrr_at_10": 0.78125,
+    "juzgados_en_top10": 0.6000000000000001
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-motor",
+    "sistema": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "ndcg_at_10": 0.6471897906809212,
+    "recall_at_10": 0.24596380322186773,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.625
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-motor",
+    "sistema": "BAAI/bge-reranker-v2-m3",
+    "ndcg_at_10": 0.6595127463754229,
+    "recall_at_10": 0.24513667336247982,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.6375000000000001
+  },
+  {
+    "motor": "qdrant",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-motor",
+    "sistema": "base",
+    "ndcg_at_10": 0.6386602570421828,
+    "recall_at_10": 0.2455975028555674,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.6375
+  }
+]

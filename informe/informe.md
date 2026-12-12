@@ -141,6 +141,7 @@ El detalle de cada una está en los anexos.
 
 - **Chroma en lugar de Qdrant** (anexo C). Con los mismos vectores y parámetros, la calidad es idéntica; Chroma es unas 7 veces más lento y su imagen, casi 3 veces mayor.
 - **Búsqueda híbrida BM25 + vectores** (anexo D). Integrada en Qdrant, supera a la densa en las cuatro configuraciones y tarda lo mismo que ella. Es la búsqueda recomendada.
+- **Reordenación con cross-encoder** (anexo E). Mejora poco la búsqueda recomendada (+0,010 a +0,026 de nDCG@10) y, en CPU, le añade entre 14 y 145 s por consulta. No se usa.
 
 ## 11. Decisión recomendada para Aurum Market
 
@@ -158,6 +159,7 @@ Es la configuración de `config.toml` que genera los ficheros oficiales de `resu
 - **Modelo y representación.** OpenAI · `completo` es la mejor configuración densa en las tres métricas, la única que supera a BM25 de forma consistente y la que mejor resuelve los duplicados en desarrollo, que usan los vectores densos. El coste de la API es pequeño y la caché evita repetirlo.
 - **Búsqueda híbrida integrada** (anexo D). Cumple el contrato con los eventos y los filtros, mejora a la densa en nDCG y Recall (0,650 frente a 0,625) y tarda lo mismo que ella. Frente a la híbrida de la aplicación, empata en calidad con este modelo, es casi el doble de rápida y no necesita mantener un índice en cada proceso.
 - **El precio:** pierde algo de MRR frente a la densa (0,813 frente a 0,875), porque en alguna consulta el primer relevante aparece más abajo. Con 8 consultas, la mejora en nDCG es pequeña. Conviene confirmarla con más consultas juzgadas.
+- **Sin reordenación** (anexo E). Un cross-encoder sobre los 50 primeros candidatos sube poco el nDCG de esta búsqueda (+0,010 a +0,026) y, en CPU, le añade entre 14 s y 145 s por consulta.
 
 **Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable. Con la búsqueda híbrida integrada alcanza nDCG 0,654, al nivel de OpenAI; con la densa sola apenas superaba a BM25. Sus umbrales de duplicados se calibran aparte (sección 9).
 
@@ -280,6 +282,14 @@ k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50
 
+[reordenacion]
+activa = false
+modelo = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+comparados = ["cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", "BAAI/bge-reranker-v2-m3"]
+candidatos = 50
+barrido_candidatos = [10, 20, 50]
+max_longitud = 512
+
 [duplicados]
 regla = "score_lexico"
 delta_lexico = 0.03
@@ -302,6 +312,7 @@ delta_lexico = 0.03
     - `idioma_motor` es el idioma de la raíz de palabras del índice de texto de Qdrant.
     - `barrido_k` y `candidatos` solo los usa la comparación del anexo D.
 - **Con Chroma**, `bm25 = "motor"` no existe: hay que elegir `aplicacion` o la búsqueda `densa`.
+- **`[reordenacion]`:** `activa = false` deja la búsqueda sin cross-encoder (anexo E). El resto de parámetros solo los usan la comparación del anexo E y `buscar --reordenar`.
 - **Variables de entorno:** `OPENAI_API_KEY` (en `.env`, a partir de `.env_template`); `AURUM_PROVEEDOR` y `AURUM_MOTOR` cambian el proveedor y el motor sin editar el fichero, y las opciones `--proveedor` y `--motor` de cada orden prevalecen sobre ambos.
 
 ## Anexo C. Comparación de motores: Qdrant y Chroma
@@ -357,3 +368,24 @@ Chroma 1.5.9 en local no ofrece esta opción: rechaza los índices dispersos y l
 - **Frente a la densa.** La integrada la supera en las cuatro configuraciones y con cualquier `k` del barrido (10, 30, 60 y 100). Con ella, modelo y representación apenas importan: todas quedan entre 0,645 y 0,654.
 
 **Un hallazgo de método.** Al evaluar la primera versión de la híbrida, las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5.
+
+## Anexo E. Reordenación con cross-encoder
+
+Un cross-encoder lee la consulta y el texto de cada candidato juntos y les da una puntuación de relevancia. Es más preciso que comparar vectores, pero demasiado caro para todo el catálogo, así que se probó como segunda etapa: reordena los 50 primeros candidatos de la búsqueda y se queda con 10. Se compararon dos modelos multilingües en CPU, `mmarco-mMiniLMv2-L12-H384-v1` (ligero, 0,1 B parámetros) y `bge-reranker-v2-m3` (fuerte, 0,6 B), sobre todas las búsquedas de los dos motores, con la representación `completo`.
+
+| Configuración | Búsqueda | Sin reordenar | Ligero | Fuerte |
+|---|---|---|---|---|
+| OpenAI (los dos motores) | densa | 0,625 | **0,688** | 0,675 |
+| | híbrida · aplicación | 0,662 | 0,662 | **0,667** |
+| | híbrida · integrada (Qdrant) | 0,650 | 0,660 | **0,676** |
+| local, Qdrant | densa | 0,526 | 0,660 | **0,677** |
+| | híbrida · integrada | 0,639–0,645 | 0,647 | **0,660** |
+| local, Chroma | densa | 0,526 | 0,668 | **0,686** |
+
+*nDCG@10 sobre las 8 consultas de desarrollo. En Qdrant local, la base de la híbrida integrada varió entre dos ejecuciones.*
+
+![Latencia de la reordenación](../docs/img/latencia_reordenacion.png)
+
+- **Calidad.** Cuanto peor es la búsqueda de partida, más ayuda: con los embeddings locales, la densa gana entre 0,13 y 0,16 y supera a OpenAI sin reordenar. Sobre la búsqueda recomendada, +0,010 con el ligero y +0,026 con el fuerte, del orden de lo que mueve una sola consulta. El fuerte, además, baja el MRR@10 a 0,812 en todas las configuraciones.
+- **Latencia.** Reordenar 50 candidatos añade 14 s por consulta con el ligero y 145 s con el fuerte, igual en los dos motores, frente a los 35–40 ms de la búsqueda. El equipo no tiene GPU, y las pruebas no se hicieron en un sistema dedicado.
+- **Decisión.** La configuración recomendada no reordena. La reordenación sería la línea a estudiar para prescindir de OpenAI con el modelo local, con GPU o con menos candidatos.

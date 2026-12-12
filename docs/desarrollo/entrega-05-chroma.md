@@ -20,7 +20,7 @@ Como los vectores salen de la misma caché, las diferencias de calidad entre mot
 | Espera tras la ingesta | Hasta que el recuento coincide con el esperado | Chroma no expone un estado de indexación como el `green` de Qdrant |
 | Escrituras | `upsert` y `delete` por `record_id` | No hay equivalente de `wait=True`: la verificación de los eventos repite las lecturas hasta 10 s, como con Qdrant |
 | Nombres de los resultados | Los de Qdrant no cambian; los de Chroma llevan el prefijo `chroma__` | Los ficheros de las entregas anteriores siguen siendo válidos, y Chroma nunca sustituye a los resultados oficiales |
-| Pruebas automáticas | El motor seleccionado (`AURUM_MOTOR` o `config.toml`) tiene que responder: si no, sus pruebas terminan en error. Si el que no responde es el otro motor, sus pruebas se saltan. En GitHub Actions se ejecutan una vez con cada motor seleccionado | Un motor caído no puede dar un resultado correcto sin haber probado nada ([Integración continua](entrega-4-integracion-continua.md)) |
+| Pruebas automáticas | El motor seleccionado (`AURUM_MOTOR` o `config.toml`) tiene que responder: si no, sus pruebas terminan en error. Si el que no responde es el otro motor, sus pruebas se saltan. En GitHub Actions se ejecutan una vez con cada motor seleccionado | Un motor caído no puede dar un resultado correcto sin haber probado nada ([Integración continua](entrega-04-integracion-continua.md)) |
 
 ## Uso
 

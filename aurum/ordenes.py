@@ -729,12 +729,21 @@ def resultados(args) -> int:
 def buscar(args) -> int:
     motor = motores.crear(args.motor)
     nombre = config.nombre_coleccion(args.proveedor, args.representacion, args.muestra)
-    res = motor.buscar(nombre, embeddings.crear(args.proveedor), args.consulta, args.top_k, args.marca, modo=args.modo, bm25=args.bm25)
+    res = motor.buscar(
+        nombre, embeddings.crear(args.proveedor), args.consulta, args.top_k, args.marca,
+        modo=args.modo, bm25=args.bm25, reordenar=args.reordenar,
+    )
     if not res:
         print("Sin resultados" + (f": ningún producto activo de la marca {args.marca!r}" if args.marca else ""))
     for r in res:
         print(f"{r.posicion:2d}  {r.score:.4f}  {r.product_id}  [{r.brand}]  {(r.title or '')[:90]}")
     return 0
+
+
+def reordenar(args) -> int:
+    from aurum import reordenacion
+
+    return reordenacion.orden_reordenar(args)
 
 
 def limpiar(args) -> int:

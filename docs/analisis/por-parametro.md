@@ -134,3 +134,31 @@ nDCG@10 de la híbrida integrada:
 | local | `completo` | 0,616 | 0,645 | 0,645 | 0,636 |
 
 Ningún `k` es el mejor en todas las configuraciones, y elegir uno por configuración con 8 consultas sería sobreajustar. Por eso se mantiene `k = 60`, fijado de antemano. Con cualquier `k` del barrido, la integrada supera a la densa en las cuatro configuraciones.
+
+## Reordenación con cross-encoder
+
+Un cross-encoder lee la consulta y el texto de cada candidato juntos y les da una puntuación de relevancia. Se probó como segunda etapa: reordena los primeros candidatos de la búsqueda y se queda con 10. Dos modelos multilingües, en CPU: `mmarco-mMiniLMv2-L12-H384-v1` (ligero, 0,1 B parámetros) y `bge-reranker-v2-m3` (fuerte, 0,6 B). Solo con la representación `completo`. Cómo se midió y todos los datos: [bitácora de la entrega 10](../desarrollo/entrega-10-reordenacion.md).
+
+nDCG@10, reordenando 50 candidatos:
+
+| Configuración | Búsqueda | Sin reordenar | Ligero | Fuerte |
+|---|---|---|---|---|
+| OpenAI (los dos motores) | densa | 0,625 | **0,688** | 0,675 |
+| | híbrida · aplicación | 0,662 | 0,662 | **0,667** |
+| | híbrida · integrada (Qdrant) | 0,650 | 0,660 | **0,676** |
+| local, Qdrant | densa | 0,526 | 0,660 | **0,677** |
+| | híbrida · aplicación | 0,585 | 0,647 | **0,663** |
+| | híbrida · integrada | 0,639–0,645 | 0,647 | **0,660** |
+| local, Chroma | densa | 0,526 | 0,668 | **0,686** |
+| | híbrida · aplicación | 0,589 | 0,631 | **0,663** |
+
+![Reordenación con cross-encoder](../img/comparativa_reordenacion.png)
+
+![Latencia de la reordenación](../img/latencia_reordenacion.png)
+
+- **Cuanto peor es la búsqueda de partida, más ayuda.** Con los embeddings locales, la densa gana entre 0,13 y 0,16; sobre la búsqueda recomendada, +0,010 con el ligero y +0,026 con el fuerte.
+- **El fuerte baja el MRR@10** a 0,812 en todas las configuraciones (el ligero lo deja entre 0,875 y 0,891): mejora el top-10 en conjunto, pero a veces el primer resultado es peor.
+- **La latencia lo decide:** reordenar 50 candidatos añade 14 s por consulta con el ligero y 145 s con el fuerte, igual en los dos motores. La búsqueda tarda unos 35 ms.
+- **Número de candidatos.** Con 10, 20 y 50 candidatos, la nota sube y baja sin un patrón claro: sobre la híbrida integrada con OpenAI, el ligero da 0,662, 0,695 y 0,660. Con 8 consultas, elegir el mejor sería sobreajustar. La latencia solo se midió con 50: cada candidato es un par más que puntuar, así que con menos candidatos debería bajar en proporción, pero no se ha comprobado.
+
+Por eso la configuración recomendada no reordena ([Conclusiones](../conclusiones.md#por-qué-sin-reordenación)).

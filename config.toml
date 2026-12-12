@@ -50,6 +50,14 @@ k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50
 
+[reordenacion]
+activa = false
+modelo = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+comparados = ["cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", "BAAI/bge-reranker-v2-m3"]
+candidatos = 50
+barrido_candidatos = [10, 20, 50]
+max_longitud = 512
+
 [duplicados]
 regla = "score_lexico"
 delta_lexico = 0.03

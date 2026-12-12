@@ -2,7 +2,7 @@
 
 ## Por qué
 
-Hasta la entrega 8, cada tiempo de ingesta era una sola medición por colección. En la entrega 8, Qdrant con OpenAI tardó 91,0 s en escribir la colección «título» y 35,7 s la de «completo», con la misma dimensión y el mismo número de productos. Además, el paso completo de `ingestar` parecía ir al revés según el motor: en Qdrant, OpenAI tardaba más que el modelo local; en Chroma, menos ([observación de la entrega 8](entrega-8-hibrida-en-la-aplicacion.md#observación-sobre-los-tiempos-de-ingesta)). Con una sola medición no se puede distinguir una diferencia real del ruido del equipo.
+Hasta la entrega 8, cada tiempo de ingesta era una sola medición por colección. En la entrega 8, Qdrant con OpenAI tardó 91,0 s en escribir la colección «título» y 35,7 s la de «completo», con la misma dimensión y el mismo número de productos. Además, el paso completo de `ingestar` parecía ir al revés según el motor: en Qdrant, OpenAI tardaba más que el modelo local; en Chroma, menos ([observación de la entrega 8](entrega-08-hibrida-en-la-aplicacion.md#observación-sobre-los-tiempos-de-ingesta)). Con una sola medición no se puede distinguir una diferencia real del ruido del equipo.
 
 Las latencias de búsqueda no entran en esta entrega: ya se miden muchas veces (80 mediciones, con p50 y p95).
 

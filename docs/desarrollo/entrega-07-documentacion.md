@@ -20,9 +20,9 @@ La entrega 7 la reorganiza según quién la lee, sin cambiar el código de la ap
 | README: modos de ejecución, órdenes, instalación, variables, caché, tiempos y fallos previsibles | [Instalación](../instalacion/README.md) |
 | README: datos | [Guía para ejecutar la prueba](../prueba-docente.md#dónde-van-los-datos) |
 | README: dónde quedan los resultados y formato de los JSON | [Análisis y resultados](../analisis/README.md#ficheros-de-resultados) |
-| `docs/01` Investigación y desarrollo | Bitácora ([entrega 1](entrega-1-investigacion-y-desarrollo.md)); la tabla de módulos, en [Arquitectura](../arquitectura.md#módulos-y-scripts) |
+| `docs/01` Investigación y desarrollo | Bitácora ([entrega 1](entrega-01-investigacion-y-desarrollo.md)); la tabla de módulos, en [Arquitectura](../arquitectura.md#módulos-y-scripts) |
 | `docs/02` Diseño experimental | [Metodología](../analisis/metodologia.md) |
-| `docs/03` y `docs/04` Pruebas con OpenAI y con el modelo local | Bitácora ([OpenAI](entrega-1-pruebas-openai.md), [local](entrega-1-pruebas-modelo-local.md)); sus conclusiones, en [Por parámetro](../analisis/por-parametro.md) y [Modelo local frente a cloud](../analisis/local-vs-cloud.md) |
+| `docs/03` y `docs/04` Pruebas con OpenAI y con el modelo local | Bitácora ([OpenAI](entrega-01-pruebas-openai.md), [local](entrega-01-pruebas-modelo-local.md)); sus conclusiones, en [Por parámetro](../analisis/por-parametro.md) y [Modelo local frente a cloud](../analisis/local-vs-cloud.md) |
 | `docs/05` a `docs/09` | Bitácora de las entregas 2 a 6; sus conclusiones, en [Por motor](../analisis/por-motor.md), [Por parámetro](../analisis/por-parametro.md) e [Instalación](../instalacion/README.md) |
 | Comentarios explicativos de `config.toml` | [Parámetros de configuración](../instalacion/README.md#parámetros-de-configuración) |
 
