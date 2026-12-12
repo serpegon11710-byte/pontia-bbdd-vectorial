@@ -109,6 +109,11 @@ uv run --with matplotlib python scripts/grafica_hibrida.py            # docs/img
 # Tiempos de ingesta repetidos (unos 75 min: reingesta desde cero 5 veces cada configuración):
 python scripts/medir_tiempos.py --repeticiones 5                      # resultados/experimentos/tiempos_ingesta.json
 uv run --with matplotlib python scripts/grafica_tiempos.py            # docs/img/tiempos_ingesta.png
+
+# Reordenación con cross-encoder, representación completo (horas en CPU con el modelo fuerte;
+# se puede trocear con --modelos y --busquedas: cada ejecución completa el JSON anterior):
+python -m aurum reordenar --motor qdrant --proveedor openai --representaciones completo   # y chroma, y local
+uv run --with matplotlib python scripts/grafica_reordenacion.py       # docs/img/comparativa_reordenacion.png y latencia_reordenacion.png
 ```
 
 Con la caché de embeddings llena, nada de esto llama a la API ni recalcula vectores.
@@ -145,6 +150,8 @@ Formato de los JSON de `experimentos/`. Ojo: `por_consulta` es un **diccionario*
 | `evaluacion__bm25__<representacion>.json` | `media`, `por_consulta` (mismo formato) y `configuracion` |
 | `hibrido__<coleccion>.json` | `configuracion` (con `k_rrf`, `candidatos_por_ranking` y `bm25_evaluados`); `media`: `{bm25, denso, hibrido}`, más `bm25_motor` e `hibrido_motor` en Qdrant; `barrido_k_rrf` y, en Qdrant, `barrido_k_rrf_motor`; `frente_al_denso`; `por_consulta`: `{query_id: {consulta, ndcg_<sistema>, solape_denso_bm25_top10}}`; `latencia_ms`: `{hibrido, hibrido_motor: {p50, p95, mediciones}, construccion_indice_bm25_aplicacion_s}`; `entorno` |
 | `comparativa_hibrida__[<motor>__]<proveedor>.json` | **Lista**: `{motor, proveedor, representacion, sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, con `sistema` = `bm25`, `denso` o `hibrido` |
+| `reordenacion__<coleccion>.json` | `configuracion` (con `modelos_reordenacion`, `candidatos`, `barrido_candidatos` y `max_longitud`); `media`: `{busqueda: {base, <modelo>}}` con `busqueda` = `densa`, `hibrida-aplicacion` y, en Qdrant, `hibrida-motor`; `frente_a_la_base` (consultas que mejoran, empeoran o quedan igual); `barrido_candidatos`: `{busqueda: {modelo: [{candidatos, ndcg_at_10, …}]}}`; `por_consulta`: `{busqueda: {query_id: {consulta, ndcg_base, ndcg_<modelo>}}}`; `latencia_ms`: `{reordenacion: {densa: {modelo: {p50, p95, mediciones}}}, carga_modelo_s, que_mide}`; `entorno` |
+| `comparativa_reordenacion__[<motor>__]<proveedor>.json` | **Lista**: `{motor, proveedor, representacion, busqueda, sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, con `sistema` = el modelo o `base` |
 | `comparativa__[chroma__]<proveedor>.json` | **Lista** de sistemas: `{sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, más `fidelidad_ann`, `p50_ms` y `p95_ms` en los densos |
 | `comparativa_8_configuraciones.json`, `latencia_motores.json` | Resumen de las 8 configuraciones y latencia de los dos motores en la misma sesión |
 | `eventos__<coleccion>.json` | Recuentos, `idempotente`, `operaciones` por tipo, `verificacion` (lista: `sequence`, `tipo`, `product_id`, `visible_por_id_ms`, `visible_por_busqueda_ms`, `visible_hibrida_aplicacion_ms`, `visible_hibrida_aplicacion_otro_proceso_ms` y, en Qdrant, `visible_hibrida_motor_ms`) y `fallos_de_visibilidad` |

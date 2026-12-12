@@ -8,6 +8,7 @@
 | Embeddings | **OpenAI `text-embedding-3-small`** | Mejor calidad en las tres métricas y única configuración densa que supera con claridad a BM25. La caché hace que cada texto se pague una sola vez ([Modelo local frente a cloud](analisis/local-vs-cloud.md)) |
 | Representación | **`completo`**: título, marca, color, características y descripción, sin HTML | Con OpenAI mejora a `titulo` en nDCG (+0,045) y Recall ([Por parámetro](analisis/por-parametro.md#representación-textual)) |
 | Búsqueda | **Híbrida con el BM25 integrado en Qdrant**: vector y texto en una sola consulta, fusionados con RRF (`k = 60`), con el filtro de marca y de productos activos en las dos partes | Cumple el contrato con los eventos y los filtros, mejora a la densa en todas las configuraciones y tarda lo mismo que ella ([más abajo](#por-qué-la-búsqueda-híbrida-integrada)) |
+| Reordenación | **Ninguna** (`[reordenacion] activa = false`) | Un cross-encoder mejora poco la búsqueda recomendada (nDCG +0,010 con el modelo ligero, +0,026 con el fuerte) y, en CPU, le añade 14 s y 145 s por consulta ([más abajo](#por-qué-sin-reordenación)) |
 | Duplicados | **Regla `score_lexico`**, umbral calibrado con las altas de desarrollo (0,7352 con los datos de la actividad) | F1 = 1,000 en desarrollo; no puede empeorar la decisión de duplicado ([Por parámetro](analisis/por-parametro.md#regla-de-duplicados)) |
 
 Resultado en desarrollo: **nDCG@10 0,650, Recall@10 0,250 y MRR@10 0,813** (la búsqueda densa sola: 0,625, 0,232 y 0,875) ([tabla de resultados](analisis/README.md#calidad-de-la-búsqueda)). La búsqueda tarda en torno a 35–40 ms (p50) con el vector de la consulta ya calculado, lo mismo que la densa medida en la misma ejecución.
@@ -25,6 +26,16 @@ Las tres ven los eventos y respetan los filtros. Las razones para elegir la inte
 - **Disponibilidad.** Chroma local no tiene búsqueda híbrida integrada ([Por motor](analisis/por-motor.md#búsqueda-híbrida-integrada-solo-en-qdrant)).
 
 La búsqueda híbrida integrada pierde algo de MRR frente a la densa (0,813 frente a 0,875): en alguna consulta, el primer resultado relevante aparece más abajo. Gana en nDCG y en Recall, que miden el top-10 completo.
+
+## Por qué sin reordenación
+
+Se evaluó la reordenación de los 50 primeros candidatos con dos cross-encoders multilingües en CPU, `mmarco-mMiniLMv2-L12-H384-v1` (ligero) y `bge-reranker-v2-m3` (fuerte), sobre todas las búsquedas de los dos motores con la representación `completo` ([bitácora de la entrega 10](desarrollo/entrega-10-reordenacion.md)).
+
+- **Mejora poco la búsqueda recomendada:** nDCG@10 de 0,650 a 0,660 con el ligero y a 0,676 con el fuerte, diferencias del orden de lo que mueve una sola consulta. El fuerte, además, baja el MRR@10 a 0,812.
+- **Es muy lenta en CPU:** 14 s por consulta con el ligero y 145 s con el fuerte, frente a unos 35 ms de la búsqueda.
+- **Ayuda mucho más cuando la búsqueda de partida es floja:** con los embeddings locales, la densa pasa de 0,526 a 0,660–0,686. Es la línea a estudiar si se quiere prescindir de OpenAI, con GPU o con menos candidatos.
+
+Queda disponible para probarla: `buscar --reordenar`.
 
 ## Alternativa sin clave ni coste
 
@@ -87,6 +98,14 @@ k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50
 
+[reordenacion]
+activa = false
+modelo = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+comparados = ["cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", "BAAI/bge-reranker-v2-m3"]
+candidatos = 50
+barrido_candidatos = [10, 20, 50]
+max_longitud = 512
+
 [duplicados]
 regla = "score_lexico"
 delta_lexico = 0.03
@@ -98,7 +117,7 @@ Una prueba automática comprueba, en GitHub Actions, que esta transcripción coi
 
 - **8 consultas de desarrollo** y juicios incompletos (entre el 52 % y el 61 % del top-10 tiene juicio): las métricas infravaloran a todos los sistemas, y una sola consulta mueve la media unas 0,04.
 - **La regla léxica de duplicados** se apoya en un único caso de desarrollo.
-- **La latencia** es la del motor, consultado desde Python por HTTP en el mismo equipo; no incluye codificar la consulta.
+- **La latencia** es la del motor, consultado desde Python por HTTP en el mismo equipo; no incluye codificar la consulta. La de la reordenación es solo la del cross-encoder en CPU, sin GPU.
 - **Todo se ejecutó en un único equipo** (i7-6700HQ, 16 GB): los tiempos describen esa ejecución.
 
 ## Qué cambiaría al crecer el catálogo

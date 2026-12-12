@@ -48,6 +48,7 @@ class Motor:
     def contar(self, coleccion: str) -> int: ...
     def leer(self, coleccion: str, ids: list[str]) -> dict[str, dict]: ...
     def documentos(self, coleccion: str) -> list[dict]: ...
+    def textos(self, coleccion: str, ids: list[str]) -> dict[str, str | None]: ...
     def upsert(self, coleccion: str, record_id: str, vector: np.ndarray, payload: dict) -> None: ...
     def borrar(self, coleccion: str, record_id: str) -> None: ...
     def buscar_vector(self, coleccion: str, vector: np.ndarray, top_k: int, marca: str | None = None, exacto: bool = False) -> list[Resultado]: ...
@@ -79,20 +80,30 @@ class Motor:
         marca: str | None = None,
         modo: str | None = None,
         bm25: str | None = None,
+        reordenar: bool | None = None,
     ) -> list[Resultado]:
-        """Búsqueda de una consulta en texto. Sin `modo` ni `bm25`, los de config.toml
-        ([busqueda] modo y [hibrido] bm25)."""
+        """Búsqueda de una consulta en texto. Sin `modo`, `bm25` ni `reordenar`, los de config.toml
+        ([busqueda] modo, [hibrido] bm25 y [reordenacion] activa). Con reordenación, la primera
+        etapa trae [reordenacion] candidatos y el cross-encoder deja los `top_k` mejores."""
         if not consulta or not consulta.strip():
             raise ValueError("La consulta está vacía")
         cfg = config.cargar()
         top_k = top_k or cfg["busqueda"]["top_k"]
         modo = modo or cfg["busqueda"]["modo"]
+        activa = cfg["reordenacion"]["activa"] if reordenar is None else reordenar
+        n = max(top_k, cfg["reordenacion"]["candidatos"]) if activa else top_k
         vector = embedder.codificar([consulta.strip()], tipo="consulta")[0]
         if modo == "densa":
-            return self.buscar_vector(coleccion, vector, top_k, marca=marca)
-        if modo == "hibrida":
-            return self.buscar_hibrido(coleccion, vector, consulta.strip(), top_k, marca=marca, bm25=bm25)
-        raise ValueError(f"[busqueda] modo desconocido: {modo!r} (opciones: densa, hibrida)")
+            candidatos = self.buscar_vector(coleccion, vector, n, marca=marca)
+        elif modo == "hibrida":
+            candidatos = self.buscar_hibrido(coleccion, vector, consulta.strip(), n, marca=marca, bm25=bm25)
+        else:
+            raise ValueError(f"[busqueda] modo desconocido: {modo!r} (opciones: densa, hibrida)")
+        if not activa:
+            return candidatos
+        from aurum import reordenacion
+
+        return reordenacion.reordenar(self, coleccion, consulta.strip(), candidatos, top_k)
 
     # ------------------------------------------------------------------ híbrida
 
@@ -205,6 +216,9 @@ class MotorQdrant(Motor):
         # Qdrant devuelve los UUID normalizados: se devuelven con el identificador tal como se pidió.
         pedidos = {str(uuid.UUID(i)): i for i in ids}
         return {pedidos.get(str(p.id), str(p.id)): p.payload for p in self.cliente.retrieve(coleccion, ids=ids, with_payload=True)}
+
+    def textos(self, coleccion, ids):
+        return {i: (p or {}).get(almacen.CAMPO_TEXTO) for i, p in self.leer(coleccion, ids).items()}
 
     def documentos(self, coleccion):
         docs, desde = [], None
@@ -401,6 +415,11 @@ class MotorChroma(Motor):
     def leer(self, coleccion, ids):
         r = self._col(coleccion).get(ids=ids, include=["metadatas"])
         return {i: _payload(m) for i, m in zip(r["ids"], r["metadatas"])}
+
+    def textos(self, coleccion, ids):
+        # leer() devuelve la forma de la payload de Qdrant, sin el texto: se lee aparte.
+        r = self._col(coleccion).get(ids=ids, include=["metadatas"])
+        return {i: (m or {}).get("texto") for i, m in zip(r["ids"], r["metadatas"])}
 
     def documentos(self, coleccion):
         col = self._col(coleccion)

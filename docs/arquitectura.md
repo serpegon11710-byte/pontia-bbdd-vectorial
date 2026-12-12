@@ -76,6 +76,7 @@ flowchart LR
 7. **Búsqueda híbrida**: hay dos formas de calcularla, y la orden `hibrido` compara las dos con la densa y con BM25 por separado ([Por parámetro](analisis/por-parametro.md#búsqueda-híbrida)).
    - **Con el BM25 en la aplicación** (`[hibrido] bm25 = "aplicacion"`), en cualquier motor. `hibrido.py` construye un índice BM25 (`lexico.py`) sobre el texto guardado en la colección, aplica los mismos filtros y fusiona los rankings con RRF.
    - **Con el BM25 integrado** (`bm25 = "motor"`), solo en Qdrant.
+8. **Reordenación** (opcional, desactivada en la configuración recomendada): `reordenacion.py` toma los primeros candidatos de la búsqueda, lee su texto de la colección y los reordena con un cross-encoder en CPU. La orden `reordenar` la evalúa sobre cada búsqueda del motor ([Por parámetro](analisis/por-parametro.md#reordenación-con-cross-encoder)).
 
 ## Módulos y scripts
 
@@ -90,10 +91,11 @@ flowchart LR
 | [`aurum/busqueda.py`](../aurum/busqueda.py) | Qdrant: búsqueda con filtro de marca y de productos activos dentro de la consulta; búsqueda exacta para medir la fidelidad del índice |
 | [`aurum/lexico.py`](../aurum/lexico.py) | BM25 propio (`k1 = 1,5`, `b = 0,75`, sin acentos) con índice invertido |
 | [`aurum/hibrido.py`](../aurum/hibrido.py) | Fusión RRF de rankings e índice BM25 de la aplicación sobre la colección (`IndiceLexico`), con los filtros de marca y de activos |
+| [`aurum/reordenacion.py`](../aurum/reordenacion.py) | Cross-encoder (sentence-transformers, CPU): carga del modelo, puntuación de pares con reutilización, reordenación de candidatos y la orden `reordenar`, que guarda sus resultados por partes |
 | [`aurum/metricas.py`](../aurum/metricas.py) | nDCG@10, Recall@10, MRR@10, fracción del top-10 con juicio y percentiles de latencia |
 | [`aurum/ordenes.py`](../aurum/ordenes.py) | Las órdenes de `python -m aurum`; escriben `resultados/` |
 | [`aurum/__main__.py`](../aurum/__main__.py) | Punto de entrada; traduce los errores previstos a un mensaje y al código de salida 2 |
-| [`scripts/`](../scripts/) | `explorar_datos.py` (exploración inicial), `analizar_errores.py` (nDCG por consulta y top-10 con etiquetas), `medir_latencia.py` (latencia de los dos motores), `graficas_comparativa.py` y `grafica_hibrida.py` (gráficas), `generar_informe.py` (PDF del informe) |
+| [`scripts/`](../scripts/) | `explorar_datos.py` (exploración inicial), `analizar_errores.py` (nDCG por consulta y top-10 con etiquetas), `medir_latencia.py` (latencia de los dos motores), `graficas_comparativa.py`, `grafica_hibrida.py` y `grafica_reordenacion.py` (gráficas), `generar_informe.py` (PDF del informe) |
 | [`tests/`](../tests/) | Pruebas automáticas (`pytest`), también en GitHub Actions con cada motor; las de cada motor usan una colección temporal propia |
 
 ## Desarrollo

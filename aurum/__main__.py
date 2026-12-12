@@ -44,6 +44,20 @@ def _parser() -> argparse.ArgumentParser:
     sp.add_argument("--top-k", type=int, default=cfg["busqueda"]["top_k"])
     sp.add_argument("--modo", choices=["densa", "hibrida"], help="búsqueda; por defecto, [busqueda] modo de config.toml")
     sp.add_argument("--bm25", choices=["aplicacion", "motor"], help="dónde se calcula el BM25 de la híbrida; por defecto, [hibrido] bm25")
+    sp.add_argument(
+        "--reordenar", action=argparse.BooleanOptionalAction, default=None,
+        help="reordenar con cross-encoder; por defecto, [reordenacion] activa",
+    )
+
+    sp = sub.add_parser("reordenar", help="calidad y latencia de la reordenación con cross-encoder sobre cada búsqueda")
+    comunes(sp, varias_repr=True)
+    sp.add_argument("--modelos", nargs="+", default=cfg["reordenacion"]["comparados"], help="cross-encoders a comparar")
+    sp.add_argument("--repeticiones-latencia", type=int, default=3, help="repeticiones para medir la latencia; 0 = solo calidad (la latencia ya medida se conserva)")
+    sp.add_argument(
+        "--busquedas", nargs="+", metavar="BUSQUEDA",
+        help="solo estas búsquedas de base (densa, hibrida-aplicacion, hibrida-motor); por defecto, todas las del motor. "
+        "Lo ya evaluado con la misma configuración se conserva en el JSON",
+    )
 
     sp = sub.add_parser("eventos", help="aplicar eventos_catalogo.csv y verificar visibilidad")
     comunes(sp)

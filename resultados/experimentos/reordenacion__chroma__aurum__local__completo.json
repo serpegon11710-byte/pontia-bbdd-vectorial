@@ -1,0 +1,316 @@
+{
+  "configuracion": {
+    "motor": "chroma",
+    "proveedor": "local",
+    "modelo_embeddings": "intfloat/multilingual-e5-small",
+    "representacion": "completo",
+    "coleccion": "aurum__local__completo",
+    "candidatos": 50,
+    "barrido_candidatos": [
+      10,
+      20,
+      50
+    ],
+    "max_longitud": 512,
+    "texto_reordenado": "el de la representación de la colección (campo texto del motor)",
+    "modelos_reordenacion": [
+      "BAAI/bge-reranker-v2-m3",
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    ]
+  },
+  "media": {
+    "densa": {
+      "base": {
+        "ndcg_at_10": 0.5255618151127597,
+        "recall_at_10": 0.2066140848398913,
+        "mrr_at_10": 0.71875,
+        "juzgados_en_top10": 0.5375000000000001
+      },
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "ndcg_at_10": 0.6681251663055516,
+        "recall_at_10": 0.24880263106069558,
+        "mrr_at_10": 0.875,
+        "juzgados_en_top10": 0.6375
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "ndcg_at_10": 0.6856398745264782,
+        "recall_at_10": 0.2738026310606956,
+        "mrr_at_10": 0.8125,
+        "juzgados_en_top10": 0.675
+      }
+    },
+    "hibrida-aplicacion": {
+      "base": {
+        "ndcg_at_10": 0.5885387355302086,
+        "recall_at_10": 0.23167808893615344,
+        "mrr_at_10": 0.78125,
+        "juzgados_en_top10": 0.6000000000000001
+      },
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "ndcg_at_10": 0.6312463920172218,
+        "recall_at_10": 0.23882094607901058,
+        "mrr_at_10": 0.875,
+        "juzgados_en_top10": 0.6000000000000001
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "ndcg_at_10": 0.6633148901737355,
+        "recall_at_10": 0.2487081019339084,
+        "mrr_at_10": 0.8125,
+        "juzgados_en_top10": 0.65
+      }
+    }
+  },
+  "frente_a_la_base": {
+    "densa": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "consultas_que_mejoran": 5,
+        "consultas_que_empeoran": 1,
+        "consultas_iguales": 2
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "consultas_que_mejoran": 6,
+        "consultas_que_empeoran": 0,
+        "consultas_iguales": 2
+      }
+    },
+    "hibrida-aplicacion": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "consultas_que_mejoran": 3,
+        "consultas_que_empeoran": 3,
+        "consultas_iguales": 2
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "consultas_que_mejoran": 5,
+        "consultas_que_empeoran": 1,
+        "consultas_iguales": 2
+      }
+    }
+  },
+  "barrido_candidatos": {
+    "densa": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.5630686797345128,
+          "recall_at_10": 0.2066140848398913,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.5375000000000001
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6292695207202672,
+          "recall_at_10": 0.23488321714128169,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.5875
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6681251663055516,
+          "recall_at_10": 0.24880263106069558,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6375
+        }
+      ],
+      "BAAI/bge-reranker-v2-m3": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.5418634221869862,
+          "recall_at_10": 0.2066140848398913,
+          "mrr_at_10": 0.7291666666666666,
+          "juzgados_en_top10": 0.5375000000000001
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6258499405830424,
+          "recall_at_10": 0.23488321714128169,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.5875
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6856398745264782,
+          "recall_at_10": 0.2738026310606956,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.675
+        }
+      ]
+    },
+    "hibrida-aplicacion": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6204085183604129,
+          "recall_at_10": 0.23167808893615344,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6000000000000001
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.663369741890615,
+          "recall_at_10": 0.26305782031588487,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6625000000000001
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6312463920172218,
+          "recall_at_10": 0.23882094607901058,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6000000000000001
+        }
+      ],
+      "BAAI/bge-reranker-v2-m3": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.631643511070444,
+          "recall_at_10": 0.23167808893615344,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6000000000000001
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6664272064399538,
+          "recall_at_10": 0.2523740596321241,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6625
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6633148901737355,
+          "recall_at_10": 0.2487081019339084,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.65
+        }
+      ]
+    }
+  },
+  "por_consulta": {
+    "densa": {
+      "13357": {
+        "consulta": "base tapizada 160x200 sin patas",
+        "ndcg_base": 0.6278294894379945,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7678387827534908,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.80726208868656
+      },
+      "18868": {
+        "consulta": "botines marrones mujer tacon medio",
+        "ndcg_base": 0.3147087763301357,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.5183078228232325,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.4949481790024223
+      },
+      "28703": {
+        "consulta": "convertibles 2 en 1 portátil tactil",
+        "ndcg_base": 0.7655934900767001,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.9305687780632227,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.933745776545611
+      },
+      "31224": {
+        "consulta": "cámaras bridge baratas",
+        "ndcg_base": 0.49702306393851947,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.5123555329197821,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.5922467817134084
+      },
+      "33633": {
+        "consulta": "disfraz halloween talla grande hombre",
+        "ndcg_base": 0.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.0
+      },
+      "38249": {
+        "consulta": "estantes sin taladro habitacion",
+        "ndcg_base": 0.09478836436955079,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7222954974312066,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.7084409501232899
+      },
+      "43240": {
+        "consulta": "funda ipad air 4 sin tapa",
+        "ndcg_base": 0.9045513367491769,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.8936349164534778,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.9484752201405339
+      },
+      "61533": {
+        "consulta": "lentejas sin gluten",
+        "ndcg_base": 1.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 1.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 1.0
+      }
+    },
+    "hibrida-aplicacion": {
+      "13357": {
+        "consulta": "base tapizada 160x200 sin patas",
+        "ndcg_base": 0.7003850216136719,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7678387827534908,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.7551534316864271
+      },
+      "18868": {
+        "consulta": "botines marrones mujer tacon medio",
+        "ndcg_base": 0.3394478881158722,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.5218728745876786,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.4949481790024223
+      },
+      "28703": {
+        "consulta": "convertibles 2 en 1 portátil tactil",
+        "ndcg_base": 0.8006937664098819,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7935840677649109,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.8701249883466592
+      },
+      "31224": {
+        "consulta": "cámaras bridge baratas",
+        "ndcg_base": 0.5430204708823075,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.50346198832848,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.417748784225013
+      },
+      "33633": {
+        "consulta": "disfraz halloween talla grande hombre",
+        "ndcg_base": 0.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.0
+      },
+      "38249": {
+        "consulta": "estantes sin taladro habitacion",
+        "ndcg_base": 0.42257499837058643,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.5695785062497355,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.8200685179888282
+      },
+      "43240": {
+        "consulta": "funda ipad air 4 sin tapa",
+        "ndcg_base": 0.902187738849349,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.8936349164534778,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.9484752201405339
+      },
+      "61533": {
+        "consulta": "lentejas sin gluten",
+        "ndcg_base": 1.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 1.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 1.0
+      }
+    }
+  },
+  "latencia_ms": {
+    "reordenacion": {
+      "densa": {
+        "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+          "p50": 22059.574049999355,
+          "p95": 28987.62807500316,
+          "mediciones": 16
+        }
+      },
+      "hibrida-aplicacion": {}
+    },
+    "carga_modelo_s": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 12.2,
+      "BAAI/bge-reranker-v2-m3": 7.6
+    },
+    "que_mide": "solo la reordenación de los candidatos ya recuperados, con el modelo cargado; sin la primera etapa ni el embedding de la consulta; medida sobre los candidatos de la búsqueda densa"
+  },
+  "entorno": {
+    "fecha": "2026-12-12T02:58:39",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "chroma",
+    "chromadb_client": "1.5.9",
+    "chroma_servidor": "1.0.0",
+    "chroma_url": "http://localhost:8000"
+  }
+}

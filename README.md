@@ -50,6 +50,8 @@ La búsqueda híbrida integrada:
 - tarda lo mismo que ella;
 - ve los cambios del catálogo y aplica los filtros en la misma consulta.
 
+Sin reordenación: un cross-encoder sobre los primeros candidatos apenas la mejora y, en CPU, añade segundos a cada consulta.
+
 Resultados, motivos y transcripción de su `config.toml` en [Conclusiones](docs/conclusiones.md). El informe de la práctica está en [informe/informe.pdf](informe/informe.pdf), con su fuente en [informe/informe.md](informe/informe.md).
 
 ## Arquitectura y desarrollo

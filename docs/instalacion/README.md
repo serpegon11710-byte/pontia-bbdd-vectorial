@@ -116,13 +116,14 @@ Las órdenes son las mismas en las tres opciones; solo cambia cómo se lanzan:
 | `ingestar` | Calcula los embeddings (con caché) e inserta el catálogo en el motor, con su texto para el BM25 de la búsqueda híbrida; espera a que el índice esté listo. `--recrear` borra la colección antes |
 | `evaluar` | Métricas de desarrollo, baseline BM25, fidelidad del índice y latencia |
 | `hibrido` | Evaluación de la búsqueda híbrida BM25 + vectores en cada entorno que admite el motor |
-| `buscar "<consulta>"` | Búsqueda de una consulta, con `--marca` opcional; `--modo densa\|hibrida` y `--bm25 aplicacion\|motor` cambian la búsqueda de `config.toml` |
+| `reordenar` | Evaluación de la reordenación con cross-encoder sobre cada búsqueda que admite el motor: calidad con cada modelo y tamaño de lista, y latencia sobre la búsqueda densa. `--modelos` y `--busquedas` limitan la ejecución, y lo ya evaluado con la misma configuración se conserva; `--repeticiones-latencia 0` evalúa solo la calidad |
+| `buscar "<consulta>"` | Búsqueda de una consulta, con `--marca` opcional; `--modo densa\|hibrida` y `--bm25 aplicacion\|motor` cambian la búsqueda de `config.toml`, y `--reordenar` / `--no-reordenar`, la reordenación |
 | `eventos` | Aplica `eventos_catalogo.csv` y verifica que cada cambio es visible, también en las búsquedas híbridas |
 | `duplicados` | Calibra la regla de duplicados con desarrollo y decide las altas de evaluación |
 | `resultados` | Genera los ficheros de resultados de búsqueda y de consultas filtradas: uno por cada búsqueda que admite el motor y, sin sufijo, el de la elegida en `config.toml` |
 | `limpiar --confirmar` | Borra las colecciones de la actividad (sin `--confirmar` no borra nada) |
 
-Opciones comunes: `--motor qdrant|chroma`, `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). `ingestar`, `evaluar` e `hibrido` aceptan `--representaciones` (varias); el resto, `--representacion` (una). Ayuda: `--help`.
+Opciones comunes: `--motor qdrant|chroma`, `--proveedor openai|local` y `--muestra` (catálogo de 1.500 productos, para pruebas rápidas). `ingestar`, `evaluar`, `hibrido` y `reordenar` aceptan `--representaciones` (varias); el resto, `--representacion` (una). Ayuda: `--help`.
 
 En contenedor:
 - Se montan `datos/` (solo lectura), `cache/`, `resultados/` y `config.toml` (solo lectura) del repositorio. Los resultados quedan en el mismo sitio que en la opción 3, la caché se comparte entre opciones y los cambios en `config.toml` se aplican sin reconstruir la imagen.
@@ -169,6 +170,12 @@ Los valores que trae el repositorio son los de la configuración recomendada; su
 | | `k_rrf` | Constante `k` de la fusión RRF |
 | | `barrido_k` | Valores de `k` que `hibrido` registra como sensibilidad |
 | | `candidatos` | Candidatos de cada ranking antes de fusionar |
+| `[reordenacion]` | `activa` | Si `buscar` reordena con cross-encoder los candidatos de la búsqueda (lo cambia `--reordenar`) |
+| | `modelo` | Cross-encoder de `buscar` |
+| | `comparados` | Cross-encoders que evalúa `reordenar` por defecto |
+| | `candidatos` | Candidatos de la búsqueda que se reordenan antes de quedarse con los `top_k` |
+| | `barrido_candidatos` | Tamaños de lista que `reordenar` registra como sensibilidad |
+| | `max_longitud` | Tokens máximos del par (consulta, texto); lo que pasa se recorta |
 | `[duplicados]` | `regla` | `score` (el top-1 es duplicado si su score supera el umbral) o `score_lexico` (además, entre candidatos casi empatados, elige el de título más parecido) |
 | | `delta_lexico` | Distancia máxima al primero para que un candidato entre en el desempate de `score_lexico` |
 
@@ -197,6 +204,10 @@ Calcular embeddings es la operación más cara: con OpenAI cuesta dinero por tex
 - **La caché se identifica por modelo y por texto:** si cambia el modelo o la forma de construir el texto, se calculan vectores nuevos.
 - **Para empezar de cero**, basta con borrar `cache/embeddings/`.
 
+### Modelos de reordenación
+
+Los cross-encoders no van dentro de la imagen: se descargan de Hugging Face la primera vez que se usan. El ligero ocupa unos 470 MB y el fuerte, unos 2,3 GB. En el equipo quedan en la caché de Hugging Face del usuario; en contenedor, en el volumen `aurum_huggingface`, el mismo que guarda el modelo local de embeddings, así que no se vuelven a descargar al recrear el contenedor. Sin reordenación (`[reordenacion] activa = false` y sin ejecutar `reordenar`) no se descarga ninguno.
+
 ## Pruebas automáticas
 
 ```bash
@@ -211,6 +222,7 @@ python -m pytest tests        # en el equipo (opción 3), con el motor seleccion
 | `tests/test_config.py` | Variables `AURUM_PROVEEDOR`, `AURUM_MOTOR` y `CHROMA_URL`, incluidos los valores no válidos |
 | `tests/test_hibrido.py` | Fusión RRF |
 | `tests/test_hibrido_motores.py` | Búsqueda híbrida en los tres entornos (Qdrant y Chroma con el BM25 en la aplicación, Qdrant con el BM25 integrado): encuentra por palabra, respeta la marca, no devuelve inactivos y ve altas, cambios y bajas; Chroma da un error claro con el BM25 integrado |
+| `tests/test_reordenacion.py` | Reordenación con un cross-encoder falso: orden por puntuación y recorte, título cuando falta el texto, reutilización de puntuaciones, búsqueda de base y conservación de resultados anteriores con la misma configuración |
 | `tests/test_documentacion.py` | Enlaces relativos de los Markdown y transcripción de `config.toml` en [Conclusiones](../conclusiones.md) |
 
 - Usan un embedder falso (vectores deterministas a partir del texto): no necesitan clave de OpenAI ni el modelo local.

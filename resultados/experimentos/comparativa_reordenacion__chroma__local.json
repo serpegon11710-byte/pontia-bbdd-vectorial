@@ -1,0 +1,68 @@
+[
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "densa",
+    "sistema": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "ndcg_at_10": 0.6681251663055516,
+    "recall_at_10": 0.24880263106069558,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6375
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "densa",
+    "sistema": "BAAI/bge-reranker-v2-m3",
+    "ndcg_at_10": 0.6856398745264782,
+    "recall_at_10": 0.2738026310606956,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.675
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "densa",
+    "sistema": "base",
+    "ndcg_at_10": 0.5255618151127597,
+    "recall_at_10": 0.2066140848398913,
+    "mrr_at_10": 0.71875,
+    "juzgados_en_top10": 0.5375000000000001
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-aplicacion",
+    "sistema": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "ndcg_at_10": 0.6312463920172218,
+    "recall_at_10": 0.23882094607901058,
+    "mrr_at_10": 0.875,
+    "juzgados_en_top10": 0.6000000000000001
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-aplicacion",
+    "sistema": "BAAI/bge-reranker-v2-m3",
+    "ndcg_at_10": 0.6633148901737355,
+    "recall_at_10": 0.2487081019339084,
+    "mrr_at_10": 0.8125,
+    "juzgados_en_top10": 0.65
+  },
+  {
+    "motor": "chroma",
+    "proveedor": "local",
+    "representacion": "completo",
+    "busqueda": "hibrida-aplicacion",
+    "sistema": "base",
+    "ndcg_at_10": 0.5885387355302086,
+    "recall_at_10": 0.23167808893615344,
+    "mrr_at_10": 0.78125,
+    "juzgados_en_top10": 0.6000000000000001
+  }
+]

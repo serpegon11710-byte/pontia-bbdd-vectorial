@@ -1,0 +1,452 @@
+{
+  "configuracion": {
+    "motor": "qdrant",
+    "proveedor": "openai",
+    "modelo_embeddings": "text-embedding-3-small",
+    "representacion": "completo",
+    "coleccion": "aurum__openai__completo",
+    "modelos_reordenacion": [
+      "BAAI/bge-reranker-v2-m3",
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    ],
+    "candidatos": 50,
+    "barrido_candidatos": [
+      10,
+      20,
+      50
+    ],
+    "max_longitud": 512,
+    "texto_reordenado": "el de la representación de la colección (campo texto del motor)"
+  },
+  "media": {
+    "densa": {
+      "base": {
+        "ndcg_at_10": 0.6249976832286196,
+        "recall_at_10": 0.2324412146992792,
+        "mrr_at_10": 0.875,
+        "juzgados_en_top10": 0.6125
+      },
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "ndcg_at_10": 0.6884338048664931,
+        "recall_at_10": 0.28435666036472484,
+        "mrr_at_10": 0.890625,
+        "juzgados_en_top10": 0.6625000000000001
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "ndcg_at_10": 0.675090663605902,
+        "recall_at_10": 0.2570414352672417,
+        "mrr_at_10": 0.8125,
+        "juzgados_en_top10": 0.6625
+      }
+    },
+    "hibrida-aplicacion": {
+      "base": {
+        "ndcg_at_10": 0.6621554130766678,
+        "recall_at_10": 0.25274035999842454,
+        "mrr_at_10": 0.875,
+        "juzgados_en_top10": 0.6625
+      },
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "ndcg_at_10": 0.6617091165780382,
+        "recall_at_10": 0.2772138032218677,
+        "mrr_at_10": 0.8888888888888888,
+        "juzgados_en_top10": 0.6375
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "ndcg_at_10": 0.6674653449002919,
+        "recall_at_10": 0.2487081019339084,
+        "mrr_at_10": 0.8125,
+        "juzgados_en_top10": 0.65
+      }
+    },
+    "hibrida-motor": {
+      "base": {
+        "ndcg_at_10": 0.6498704398051488,
+        "recall_at_10": 0.24953523179329629,
+        "mrr_at_10": 0.8125,
+        "juzgados_en_top10": 0.6375
+      },
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "ndcg_at_10": 0.6602019097037621,
+        "recall_at_10": 0.24953523179329629,
+        "mrr_at_10": 0.875,
+        "juzgados_en_top10": 0.6375
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "ndcg_at_10": 0.6762387103524135,
+        "recall_at_10": 0.25227953050533697,
+        "mrr_at_10": 0.8125,
+        "juzgados_en_top10": 0.6625000000000001
+      }
+    }
+  },
+  "frente_a_la_base": {
+    "densa": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "consultas_que_mejoran": 7,
+        "consultas_que_empeoran": 1,
+        "consultas_iguales": 0
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "consultas_que_mejoran": 6,
+        "consultas_que_empeoran": 1,
+        "consultas_iguales": 1
+      }
+    },
+    "hibrida-aplicacion": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "consultas_que_mejoran": 4,
+        "consultas_que_empeoran": 3,
+        "consultas_iguales": 1
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "consultas_que_mejoran": 4,
+        "consultas_que_empeoran": 2,
+        "consultas_iguales": 2
+      }
+    },
+    "hibrida-motor": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+        "consultas_que_mejoran": 4,
+        "consultas_que_empeoran": 2,
+        "consultas_iguales": 2
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "consultas_que_mejoran": 5,
+        "consultas_que_empeoran": 1,
+        "consultas_iguales": 2
+      }
+    }
+  },
+  "barrido_candidatos": {
+    "densa": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6368734686731046,
+          "recall_at_10": 0.2324412146992792,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6125
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6484529886994981,
+          "recall_at_10": 0.2569193351451416,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.625
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6884338048664931,
+          "recall_at_10": 0.28435666036472484,
+          "mrr_at_10": 0.890625,
+          "juzgados_en_top10": 0.6625000000000001
+        }
+      ],
+      "BAAI/bge-reranker-v2-m3": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6293975721762912,
+          "recall_at_10": 0.2324412146992792,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6125
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6463573927491119,
+          "recall_at_10": 0.24550297372878016,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6375
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.675090663605902,
+          "recall_at_10": 0.2570414352672417,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6625
+        }
+      ]
+    },
+    "hibrida-aplicacion": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6691944910565129,
+          "recall_at_10": 0.25274035999842454,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6625
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6772154566895346,
+          "recall_at_10": 0.26305782031588487,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6875
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6617091165780382,
+          "recall_at_10": 0.2772138032218677,
+          "mrr_at_10": 0.8888888888888888,
+          "juzgados_en_top10": 0.6375
+        }
+      ],
+      "BAAI/bge-reranker-v2-m3": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6850582538340442,
+          "recall_at_10": 0.25274035999842454,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6625
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.656357198291284,
+          "recall_at_10": 0.2455975028555674,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6375000000000001
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6674653449002919,
+          "recall_at_10": 0.2487081019339084,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.65
+        }
+      ]
+    },
+    "hibrida-motor": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6617318723105345,
+          "recall_at_10": 0.24953523179329629,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6375
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6947077389322227,
+          "recall_at_10": 0.270200677458742,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.675
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6602019097037621,
+          "recall_at_10": 0.24953523179329629,
+          "mrr_at_10": 0.875,
+          "juzgados_en_top10": 0.6375
+        }
+      ],
+      "BAAI/bge-reranker-v2-m3": [
+        {
+          "candidatos": 10,
+          "ndcg_at_10": 0.6500108911465753,
+          "recall_at_10": 0.24953523179329629,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6375
+        },
+        {
+          "candidatos": 20,
+          "ndcg_at_10": 0.6804891960883876,
+          "recall_at_10": 0.2563117885698531,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6625000000000001
+        },
+        {
+          "candidatos": 50,
+          "ndcg_at_10": 0.6762387103524135,
+          "recall_at_10": 0.25227953050533697,
+          "mrr_at_10": 0.8125,
+          "juzgados_en_top10": 0.6625000000000001
+        }
+      ]
+    }
+  },
+  "por_consulta": {
+    "densa": {
+      "13357": {
+        "consulta": "base tapizada 160x200 sin patas",
+        "ndcg_base": 0.7308397438101047,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7678387827534908,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.7551534316864271
+      },
+      "18868": {
+        "consulta": "botines marrones mujer tacon medio",
+        "ndcg_base": 0.4116246535478423,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.526285932929184,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.4993612373439278
+      },
+      "28703": {
+        "consulta": "convertibles 2 en 1 portátil tactil",
+        "ndcg_base": 0.6434035614033737,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7967610662472991,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.8630152897016882
+      },
+      "31224": {
+        "consulta": "cámaras bridge baratas",
+        "ndcg_base": 0.4678570359858007,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.5004927155853062,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.46777214011036766
+      },
+      "33633": {
+        "consulta": "disfraz halloween talla grande hombre",
+        "ndcg_base": 0.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.09188824689996428,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.0
+      },
+      "38249": {
+        "consulta": "estantes sin taladro habitacion",
+        "ndcg_base": 0.8318477135310891,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.9305687780632227,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.866947989864271
+      },
+      "43240": {
+        "consulta": "funda ipad air 4 sin tapa",
+        "ndcg_base": 0.9388633982505332,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.8936349164534778,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.9484752201405339
+      },
+      "61533": {
+        "consulta": "lentejas sin gluten",
+        "ndcg_base": 0.9755453593002132,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 1.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 1.0
+      }
+    },
+    "hibrida-aplicacion": {
+      "13357": {
+        "consulta": "base tapizada 160x200 sin patas",
+        "ndcg_base": 0.6911961234368909,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7678387827534908,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.7551534316864271
+      },
+      "18868": {
+        "consulta": "botines marrones mujer tacon medio",
+        "ndcg_base": 0.5085042698974462,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.526285932929184,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.4949481790024223
+      },
+      "28703": {
+        "consulta": "convertibles 2 en 1 portátil tactil",
+        "ndcg_base": 0.8236998933965709,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7935840677649109,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.8630152897016882
+      },
+      "31224": {
+        "consulta": "cámaras bridge baratas",
+        "ndcg_base": 0.5488065257360283,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.5004927155853062,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.417748784225013
+      },
+      "33633": {
+        "consulta": "disfraz halloween talla grande hombre",
+        "ndcg_base": 0.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.08768367130980216,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.0
+      },
+      "38249": {
+        "consulta": "estantes sin taladro habitacion",
+        "ndcg_base": 0.8512360941594272,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7241528458281338,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.8603818544462509
+      },
+      "43240": {
+        "consulta": "funda ipad air 4 sin tapa",
+        "ndcg_base": 0.8738003979869795,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.8936349164534778,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.9484752201405339
+      },
+      "61533": {
+        "consulta": "lentejas sin gluten",
+        "ndcg_base": 1.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 1.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 1.0
+      }
+    },
+    "hibrida-motor": {
+      "13357": {
+        "consulta": "base tapizada 160x200 sin patas",
+        "ndcg_base": 0.730465268296475,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7678387827534908,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.7551534316864271
+      },
+      "18868": {
+        "consulta": "botines marrones mujer tacon medio",
+        "ndcg_base": 0.4309805978920047,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.526285932929184,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.4949481790024223
+      },
+      "28703": {
+        "consulta": "convertibles 2 en 1 portátil tactil",
+        "ndcg_base": 0.7859162856301584,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.7909506325094736,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.8630152897016882
+      },
+      "31224": {
+        "consulta": "cámaras bridge baratas",
+        "ndcg_base": 0.5430204708823075,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.4980940137751318,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.417748784225013
+      },
+      "33633": {
+        "consulta": "disfraz halloween talla grande hombre",
+        "ndcg_base": 0.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.0
+      },
+      "38249": {
+        "consulta": "estantes sin taladro habitacion",
+        "ndcg_base": 0.8364586133797036,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.804810999209339,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.9305687780632227
+      },
+      "43240": {
+        "consulta": "funda ipad air 4 sin tapa",
+        "ndcg_base": 0.8721222823605411,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 0.8936349164534778,
+        "ndcg_BAAI/bge-reranker-v2-m3": 0.9484752201405339
+      },
+      "61533": {
+        "consulta": "lentejas sin gluten",
+        "ndcg_base": 1.0,
+        "ndcg_cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 1.0,
+        "ndcg_BAAI/bge-reranker-v2-m3": 1.0
+      }
+    }
+  },
+  "latencia_ms": {
+    "reordenacion": {
+      "densa": {
+        "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+          "p50": 13887.668500000473,
+          "p95": 16143.13840000068,
+          "mediciones": 16
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "p50": 144785.3111999998,
+          "p95": 173587.72145999994,
+          "mediciones": 8
+        }
+      },
+      "hibrida-aplicacion": {},
+      "hibrida-motor": {}
+    },
+    "carga_modelo_s": {
+      "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": 5.5,
+      "BAAI/bge-reranker-v2-m3": 10.2
+    },
+    "que_mide": "solo la reordenación de los candidatos ya recuperados, con el modelo cargado; sin la primera etapa ni el embedding de la consulta; medida sobre los candidatos de la búsqueda densa"
+  },
+  "entorno": {
+    "fecha": "2026-12-12T03:44:10",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "qdrant",
+    "qdrant_client": null,
+    "qdrant_servidor": "1.20.3",
+    "qdrant_url": "http://localhost:6333"
+  }
+}

@@ -187,7 +187,27 @@ Chroma 1.5.9 en local no ofrece esta opción: rechaza los índices dispersos y l
 
 **Un hallazgo de método.** Al evaluar la primera versión de la híbrida, las colecciones guardaban el estado posterior a los eventos. Los productos nuevos, sin juicio de relevancia, entraban en el top-10 y rebajaban el nDCG del denso de 0,625 a 0,535. La evaluación se repitió en el orden del protocolo: catálogo inicial, evaluación y después eventos. Así el denso coincide exactamente con la sección 5.
 
-## 12. Decisión recomendada para Aurum Market
+## 12. Reordenación con cross-encoder
+Un cross-encoder lee la consulta y el texto de cada candidato juntos y les da una puntuación de relevancia. Es más preciso que comparar vectores, pero demasiado caro para todo el catálogo, así que se probó como segunda etapa: reordena los 50 primeros candidatos de la búsqueda y se queda con 10. Se compararon dos modelos multilingües en CPU, `mmarco-mMiniLMv2-L12-H384-v1` (ligero, 0,1 B parámetros) y `bge-reranker-v2-m3` (fuerte, 0,6 B), sobre todas las búsquedas de los dos motores, con la representación `completo`.
+
+| Configuración | Búsqueda | Sin reordenar | Ligero | Fuerte |
+|---|---|---|---|---|
+| OpenAI (los dos motores) | densa | 0,625 | **0,688** | 0,675 |
+| | híbrida · aplicación | 0,662 | 0,662 | **0,667** |
+| | híbrida · integrada (Qdrant) | 0,650 | 0,660 | **0,676** |
+| local, Qdrant | densa | 0,526 | 0,660 | **0,677** |
+| | híbrida · integrada | 0,639–0,645 | 0,647 | **0,660** |
+| local, Chroma | densa | 0,526 | 0,668 | **0,686** |
+
+*nDCG@10 sobre las 8 consultas de desarrollo. En Qdrant local, la base de la híbrida integrada varió entre dos ejecuciones.*
+
+![Latencia de la reordenación](../docs/img/latencia_reordenacion.png)
+
+- **Calidad.** Cuanto peor es la búsqueda de partida, más ayuda: con los embeddings locales, la densa gana entre 0,13 y 0,16 y supera a OpenAI sin reordenar. Sobre la búsqueda recomendada, +0,010 con el ligero y +0,026 con el fuerte, del orden de lo que mueve una sola consulta. El fuerte, además, baja el MRR@10 a 0,812 en todas las configuraciones.
+- **Latencia.** Reordenar 50 candidatos añade 14 s por consulta con el ligero y 145 s con el fuerte, igual en los dos motores, frente a los 35–40 ms de la búsqueda. El equipo no tiene GPU, y las pruebas no se hicieron en un sistema dedicado.
+- **Decisión.** La configuración recomendada no reordena. La reordenación sería la línea a estudiar para prescindir de OpenAI con el modelo local, con GPU o con menos candidatos.
+
+## 13. Decisión recomendada para Aurum Market
 
 **Configuración final:**
 - OpenAI `text-embedding-3-small` con la representación `completo`.
@@ -201,12 +221,13 @@ Es la configuración de `config.toml` que genera los ficheros oficiales de `resu
 - **Modelo y representación.** OpenAI · `completo` es la mejor configuración densa en las tres métricas, la única que supera a BM25 de forma consistente y la que mejor resuelve los duplicados en desarrollo, que usan los vectores densos. El coste de la API es pequeño y la caché evita repetirlo.
 - **Búsqueda híbrida integrada** (sección 11). Cumple el contrato con los eventos y los filtros, mejora a la densa en nDCG y Recall (0,650 frente a 0,625) y tarda lo mismo que ella. Frente a la híbrida de la aplicación, empata en calidad con este modelo, es casi el doble de rápida y no necesita mantener un índice en cada proceso.
 - **El precio:** pierde algo de MRR frente a la densa (0,813 frente a 0,875), porque en alguna consulta el primer relevante aparece más abajo. Con 8 consultas, la mejora en nDCG es pequeña. Conviene confirmarla con más consultas juzgadas.
+- **Sin reordenación** (sección 12). Un cross-encoder sobre los 50 primeros candidatos sube poco el nDCG de esta búsqueda (+0,010 a +0,026) y, en CPU, le añade entre 14 s y 145 s por consulta.
 
 **Alternativa sin coste ni clave:** e5-small con `titulo`, si la dependencia de un proveedor externo no es aceptable. Con la búsqueda híbrida integrada alcanza nDCG 0,654, al nivel de OpenAI; con la densa sola apenas superaba a BM25. Sus umbrales de duplicados se calibran aparte (sección 9).
 
 El `config.toml` de esta configuración, que es el que trae el repositorio, está transcrito en el anexo B, y cómo ejecutarla, en el anexo A.
 
-## 13. Qué cambiaría al crecer el catálogo
+## 14. Qué cambiaría al crecer el catálogo
 
 - **Índice y memoria.** Con 15.000 vectores, HNSW no pierde precisión; con millones, sí. Habría que vigilar la fidelidad frente a búsqueda exacta sobre una muestra fija y ajustar `hnsw_ef` y `m` con esa medida. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector), cuantización escalar a int8 con re-puntuación, vectores en disco o un modelo de menor dimensión.
 - **Ingesta y cambios.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id`. Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias de Qdrant, sin cortar el servicio.
@@ -214,7 +235,7 @@ El `config.toml` de esta configuración, que es el que trae el repositorio, est�
 - **Evaluación.** Ocho consultas no bastan para decidir entre configuraciones parecidas. Con más tráfico, ampliar el conjunto de juicios (también para las altas nuevas, que hoy no tienen) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.
 - **Filtros.** Mantener índices de payload sobre los campos filtrables y, si los filtros se vuelven muy selectivos, comprobar que el HNSW filtrado sigue encontrando suficientes candidatos.
 
-## 14. Limitaciones
+## 15. Limitaciones
 
 - Ocho consultas de desarrollo y juicios incompletos (entre el 52 % y el 61 % del top-10 tiene juicio): las métricas infravaloran a todos los sistemas y las diferencias pequeñas no son concluyentes.
 - La latencia medida es la del motor, consultado desde Python por HTTP en el mismo equipo; no incluye codificar la consulta (llamada a la API o cálculo en CPU).
@@ -249,7 +270,7 @@ docker compose down
 
 - **Datos.** La carpeta `datos/` no se versiona (el repositorio es público): contiene `catalogo_productos.csv.gz`, `catalogo_muestra.csv`, las consultas, las relevancias, los eventos, las altas y `manifest.json`.
 - **Orden.** `evaluar` mide sobre el catálogo inicial y los eventos se aplican después (sección 4). Para repetir desde el principio, la primera orden es `ingestar --recrear`.
-- **Configuración.** El contenedor usa el `config.toml` del repositorio, que es el de la configuración recomendada (sección 12 y anexo B). Sin clave de OpenAI, `-e AURUM_PROVEEDOR=local` en cada orden usa el modelo local.
+- **Configuración.** El contenedor usa el `config.toml` del repositorio, que es el de la configuración recomendada (sección 13 y anexo B). Sin clave de OpenAI, `-e AURUM_PROVEEDOR=local` en cada orden usa el modelo local.
 - **Coste y tiempo.** La primera ingesta con OpenAI tarda unos 8 minutos y es la única que paga llamadas a la API: los embeddings quedan en una caché local y las ejecuciones siguientes los reutilizan.
 - **Qué produce.** En `resultados/`:
   - `resultados_busqueda.csv`: top-10 de cada consulta de evaluación, con la búsqueda híbrida integrada.
@@ -326,6 +347,14 @@ k_rrf = 60
 barrido_k = [10, 30, 60, 100]
 candidatos = 50
 
+[reordenacion]
+activa = false
+modelo = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+comparados = ["cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", "BAAI/bge-reranker-v2-m3"]
+candidatos = 50
+barrido_candidatos = [10, 20, 50]
+max_longitud = 512
+
 [duplicados]
 regla = "score_lexico"
 delta_lexico = 0.03
@@ -346,4 +375,5 @@ delta_lexico = 0.03
   - `idioma_motor` es el idioma de la raíz de palabras del índice de texto de Qdrant.
   - `barrido_k` y `candidatos` solo los usa la comparación de la sección 11.
 - **Con Chroma**, `bm25 = "motor"` no existe: hay que elegir `aplicacion` o la búsqueda `densa`.
+- **`[reordenacion]`:** `activa = false` deja la búsqueda sin cross-encoder (sección 12). El resto de parámetros solo los usan la comparación de la sección 12 y `buscar --reordenar`.
 - **Variables de entorno:** `OPENAI_API_KEY` (en `.env`, a partir de `.env_template`); `AURUM_PROVEEDOR` y `AURUM_MOTOR` cambian el proveedor y el motor sin editar el fichero, y las opciones `--proveedor` y `--motor` de cada orden prevalecen sobre ambos.
