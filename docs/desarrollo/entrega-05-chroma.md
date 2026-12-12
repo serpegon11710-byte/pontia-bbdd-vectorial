@@ -32,7 +32,7 @@ python -m aurum eventos     --motor chroma --representacion completo
 python -m aurum duplicados  --motor chroma --representacion completo
 python -m aurum resultados  --motor chroma --representacion completo
 
-python scripts/medir_latencia.py                                   # latencia de los dos motores en la misma sesión
+python scripts/experimentos/medir_latencia.py                      # latencia de los dos motores en la misma sesión
 uv run --with matplotlib python scripts/graficas_comparativa.py    # gráficas de las 8 configuraciones
 ```
 
@@ -90,7 +90,7 @@ Los umbrales coinciden con los de Qdrant hasta la sexta cifra decimal; las difer
 
 ## Latencia
 
-`scripts/medir_latencia.py` mide los dos motores en la misma sesión: las 24 consultas (desarrollo, evaluación y filtradas), 20 repeticiones, alternando en cada repetición qué motor va primero, con los mismos vectores de consulta (ya calculados) y tras 5 búsquedas de calentamiento por motor. Son 480 mediciones por motor y configuración.
+`scripts/experimentos/medir_latencia.py` mide los dos motores en la misma sesión: las 24 consultas (desarrollo, evaluación y filtradas), 20 repeticiones, alternando en cada repetición qué motor va primero, con los mismos vectores de consulta (ya calculados) y tras 5 búsquedas de calentamiento por motor. Son 480 mediciones por motor y configuración.
 
 | Configuración | Qdrant p50 | Qdrant p95 | Chroma p50 | Chroma p95 |
 |---|---|---|---|---|

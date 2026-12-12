@@ -17,7 +17,7 @@ Parámetros fijos en todas las configuraciones: métrica coseno con vectores de 
 
 **Motor.** El mismo protocolo se repite en una segunda base de datos vectorial, Chroma, con los mismos vectores (de la caché) y los mismos parámetros de HNSW. Con 2 motores, 2 proveedores y 2 representaciones resultan 8 configuraciones ([Por motor](por-motor.md)).
 
-**Búsqueda híbrida.** Sobre las mismas 8 configuraciones, la orden `hibrido` compara BM25, denso y su fusión RRF en una misma ejecución ([Por parámetro](por-parametro.md#búsqueda-híbrida)). Donde este documento dice «Qdrant», en Chroma se aplica lo equivalente: el criterio de la prueba 1 es el recuento (Chroma no expone un estado de indexación) y el oráculo de la prueba 4 es una búsqueda exacta en Python (Chroma no tiene `exact=True`). La latencia de los dos motores se compara además en una medición conjunta, en la misma sesión (`scripts/medir_latencia.py`).
+**Búsqueda híbrida.** Sobre las mismas 8 configuraciones, la orden `hibrido` compara BM25, denso y su fusión RRF en una misma ejecución ([Por parámetro](por-parametro.md#búsqueda-híbrida)). Donde este documento dice «Qdrant», en Chroma se aplica lo equivalente: el criterio de la prueba 1 es el recuento (Chroma no expone un estado de indexación) y el oráculo de la prueba 4 es una búsqueda exacta en Python (Chroma no tiene `exact=True`). La latencia de los dos motores se compara además en una medición conjunta, en la misma sesión (`scripts/experimentos/medir_latencia.py`).
 
 ## 2. Pruebas
 

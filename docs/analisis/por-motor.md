@@ -51,7 +51,7 @@ Como el top-10 denso coincide, las diferencias solo pueden venir de los candidat
 
 ## Latencia
 
-`scripts/medir_latencia.py` mide los dos motores en la misma sesión: las 24 consultas, 20 repeticiones alternando qué motor va primero, los mismos vectores de consulta y 5 búsquedas de calentamiento por motor (480 mediciones por motor y configuración). Mide una llamada de búsqueda desde Python, sin calcular el vector de la consulta.
+`scripts/experimentos/medir_latencia.py` mide los dos motores en la misma sesión: las 24 consultas, 20 repeticiones alternando qué motor va primero, los mismos vectores de consulta y 5 búsquedas de calentamiento por motor (480 mediciones por motor y configuración). Mide una llamada de búsqueda desde Python, sin calcular el vector de la consulta.
 
 | Proveedor | Representación | Qdrant p50 | Qdrant p95 | Chroma p50 | Chroma p95 |
 |---|---|---|---|---|---|
@@ -128,7 +128,7 @@ La búsqueda densa es idéntica a la de Qdrant y Chroma: nDCG@10 0,580 y 0,625 c
 
 ### Latencia
 
-Los tres motores, medidos en la misma sesión y alternando el orden (`scripts/medir_latencia.py`, `resultados/experimentos/latencia_motores__postgres.json`). Búsqueda densa top-10, p50 / p95:
+Los tres motores, medidos en la misma sesión y alternando el orden (`scripts/experimentos/medir_latencia.py`, `resultados/experimentos/latencia_motores__postgres.json`). Búsqueda densa top-10, p50 / p95:
 
 | Proveedor · representación | Qdrant | Chroma | PostgreSQL |
 |---|---|---|---|
@@ -204,7 +204,7 @@ La búsqueda densa es idéntica a la de los otros tres motores: nDCG@10 0,580 y 
 
 ### Latencia
 
-Los cuatro motores, medidos en la misma sesión y alternando el orden (`scripts/medir_latencia.py`, `resultados/experimentos/latencia_motores__opensearch.json`). Búsqueda densa top-10, p50 / p95:
+Los cuatro motores, medidos en la misma sesión y alternando el orden (`scripts/experimentos/medir_latencia.py`, `resultados/experimentos/latencia_motores__opensearch.json`). Búsqueda densa top-10, p50 / p95:
 
 | Proveedor · representación | Qdrant | Chroma | PostgreSQL | OpenSearch |
 |---|---|---|---|---|

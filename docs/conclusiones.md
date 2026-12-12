@@ -22,7 +22,7 @@ Se compararon tres formas de combinar el ranking denso con el de BM25 ([análisi
 
 Las tres ven los eventos y respetan los filtros. Las razones para elegir la integrada:
 - **Calidad.** Iguala o supera a la de la aplicación: empatan con OpenAI · `completo` (0,650 frente a 0,662, dentro del ruido de 8 consultas) y gana en las otras tres configuraciones. Su BM25 reduce las palabras a su raíz en español y encuentra más por sí solo.
-- **Latencia.** Tarda lo mismo que la búsqueda densa (35 ms frente a 36 ms). La de la aplicación tarda casi el doble y necesita construir su índice BM25 cada vez que arranca un proceso.
+- **Latencia.** Tarda lo mismo que la búsqueda densa (35 ms frente a 36 ms). La de la aplicación tarda casi el doble y necesita construir su índice BM25 cada vez que arranca un proceso. Optimizarla sin cambiar el ranking arregla sobre todo lo segundo: con el índice guardado en disco, el arranque baja de unos 9 s a 1,4 s, pero cada consulta solo baja de 75 a 65 ms, frente a los 34 ms de la integrada ([Optimización del BM25](analisis/optimizacion-bm25.md)).
 - **Disponibilidad.** Chroma local no tiene búsqueda híbrida integrada ([Por motor](analisis/por-motor.md#búsqueda-híbrida-integrada-solo-en-qdrant)).
 
 La búsqueda híbrida integrada pierde algo de MRR frente a la densa (0,813 frente a 0,875): en alguna consulta, el primer resultado relevante aparece más abajo. Gana en nDCG y en Recall, que miden el top-10 completo.

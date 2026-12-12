@@ -43,7 +43,7 @@ Ninguna de las dos últimas cambia la calidad de los resultados: solo se ven en 
 
 pgvector filtra **después** de recorrer el índice HNSW. Con `hnsw.iterative_scan = off`, que es su valor por defecto, el recorrido entrega como mucho `hnsw.ef_search` candidatos (aquí 128): si pocos cumplen el filtro, la consulta devuelve menos resultados de los pedidos, o ninguno, **sin dar error**.
 
-Se midió con `scripts/medir_filtro_postgres.py`, con dos escenarios y dos tipos de caso:
+Se midió con `scripts/experimentos/medir_filtro_postgres.py`, con dos escenarios y dos tipos de caso:
 
 - **Planificador:** la base tal como la usa la aplicación.
 - **HNSW forzado:** sin el índice de marca y sin recorrido de la tabla, para que el filtro caiga sobre el HNSW. Representa un filtro sin índice propio, o poco selectivo.

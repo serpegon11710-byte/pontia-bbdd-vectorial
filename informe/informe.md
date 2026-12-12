@@ -144,6 +144,7 @@ El detalle de cada una está en los anexos.
 - **Reordenación con cross-encoder** (anexo E). Mejora poco la búsqueda recomendada (+0,010 a +0,026 de nDCG@10) y, en CPU, le añade entre 14 y 145 s por consulta. No se usa.
 - **PostgreSQL con pgvector** (anexo F). Misma calidad densa y menos latencia en local; el filtro de marca exige activar un ajuste. Alternativa viable si pesa usar un servicio gestionado.
 - **OpenSearch** (anexo G). Misma calidad densa, latencia menor que la de Qdrant en local y filtro sin ajustes; es el que más memoria y disco ocupa. Alternativa viable si ya se usa para la búsqueda de texto.
+- **Optimizar el BM25 de la aplicación** (anexo H). Sin cambiar el ranking, el arranque y las actualizaciones mejoran mucho; la consulta baja poco (de 75 a 65 ms) y sigue lejos de la integrada (34 ms).
 
 ## 11. Decisión recomendada para Aurum Market
 
@@ -172,7 +173,7 @@ El `config.toml` de esta configuración, que es el que trae el repositorio, est�
 - **Índice y memoria.** Con 15.000 vectores, HNSW no pierde precisión; con millones, sí. Habría que vigilar la fidelidad frente a búsqueda exacta sobre una muestra fija y ajustar `hnsw_ef` y `m` con esa medida. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector), cuantización escalar a int8 con re-puntuación, vectores en disco o un modelo de menor dimensión.
 - **Ingesta y cambios.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id`. Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias de Qdrant, sin cortar el servicio.
 - **Coste de los embeddings.** Recalcular millones de fichas con una API tiene un coste real: la caché por texto y la codificación por lotes pasan a ser imprescindibles, y un modelo local en GPU puede salir más barato.
-- **Evaluación.** Ocho consultas no bastan para decidir entre configuraciones parecidas. Con más tráfico, ampliar el conjunto de juicios (también para las altas nuevas, que hoy no tienen) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.
+- **Evaluación.** Ocho consultas no bastan para decidir entre configuraciones parecidas. Con más tráfico, ampliar el conjunto de juicios (también para las altas nuevas, que a fecha de este informe no los tienen) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.
 - **Filtros.** Mantener índices de payload sobre los campos filtrables y, si los filtros se vuelven muy selectivos, comprobar que el HNSW filtrado sigue encontrando suficientes candidatos (en pgvector, con `iterative_scan`; anexo F).
 
 ## 13. Limitaciones
@@ -465,3 +466,33 @@ La otra opción gestionada habitual en AWS para vectores es Amazon OpenSearch Se
 - **Coste de operación.** Es el más pesado: unos 3,2 GiB de memoria y la imagen mayor.
 
 **Decisión.** No cambia la recomendación. OpenSearch es una alternativa viable, sobre todo si ya se usa para la búsqueda de texto. Nada se ha probado en AWS: es una propuesta a futuro, sin fecha.
+
+## Anexo H. Optimización del BM25 en la aplicación
+
+La híbrida con el BM25 en la aplicación tarda casi el doble que la integrada y construye su índice en cada proceso (anexo D). Se midió dónde se va ese tiempo y cuánto quita cada optimización, **con una condición: el mismo top-10, en el mismo orden, en las 24 consultas**. Todas las variantes la cumplen. Las variantes viven en un script de medición; la aplicación no cambia.
+
+**Dónde se va el tiempo** (Qdrant, OpenAI · `completo`, mediana): búsqueda densa de 50 candidatos, 38 ms; calcular qué productos pasan el filtro, 3,5 ms; BM25, 23 ms (p95 de 98 ms); fusión, 0,2 ms.
+
+| Latencia p50 / p95 (ms) | Qdrant · `completo` | Qdrant · `titulo` | Chroma · `completo` |
+|---|---|---|---|
+| Densa sola | 35 / 62 | 37 / 67 | 276 / 415 |
+| **Híbrida de la aplicación, sin optimizar** | **75 / 150** | **59 / 123** | **322 / 489** |
+| Índice leído de disco | 69 / 142 | 56 / 106 | 310 / 498 |
+| Filtros precalculados | 67 / 153 | 50 / 109 | 313 / 501 |
+| Densa y BM25 en paralelo | 70 / 150 | 60 / 110 | 317 / 502 |
+| Índice incremental | 66 / 162 | 56 / 111 | 308 / 485 |
+| Incremental, paralelo y filtros | 65 / 139 | 53 / 110 | 309 / 490 |
+| Híbrida integrada en Qdrant | 34 / 62 | 36 / 66 | — |
+
+*480 mediciones por variante. El ruido es de unos 6 ms: el índice leído de disco consulta con el mismo código que la híbrida sin optimizar y sale algo más rápido. La integrada usa otro BM25 (con raíz de palabras) y no devuelve el mismo ranking.*
+
+| Arranque y actualización (Qdrant · `completo`) | Sin optimizar | Optimizado |
+|---|---|---|
+| Primera consulta de un proceso nuevo | 8,7 s (leer y construir) | 1,4 s (cargar el índice guardado) |
+| Después de un alta o un cambio | unos 9 s (reconstruir) | 0,9 ms (actualizar un documento) |
+
+- **Por consulta se gana poco:** lo mejor recupera unos 10 de los 40 ms que se añaden a la densa. En Chroma no cambia nada apreciable, porque manda la búsqueda densa.
+- **En el arranque y en las actualizaciones se gana mucho.** El índice ocupa 223 MB en memoria y 51 MB en disco (43 MB y 11 MB con `titulo`).
+- **No está en la aplicación.** Haría falta saber cuándo caduca el índice guardado (el recuento no basta, porque una actualización no lo cambia) y avisar a los demás procesos de cada escritura.
+
+**Decisión.** No cambia la recomendación: la híbrida integrada no necesita nada de esto. Si hubiera que quedarse con el BM25 en la aplicación, compensa guardar el índice y actualizarlo por documento.

@@ -53,7 +53,7 @@ def tabla() -> list[dict]:
                     "p95_ms": e["latencia"]["p95_ms"],
                 }
             )
-    # Latencia: si existe la medición conjunta (scripts/medir_latencia.py), sustituye a la de cada
+    # Latencia: si existe la medición conjunta (scripts/experimentos/medir_latencia.py), sustituye a la de cada
     # evaluación, porque mide los dos motores en la misma sesión y en igualdad de condiciones.
     conjunta = _leer(EXPERIMENTOS / "latencia_motores.json")
     for f in filas:

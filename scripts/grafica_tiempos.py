@@ -4,7 +4,7 @@
   motor y espera de indexación). Cada punto es una repetición: relleno si la representación fue
   la primera de su ejecución, hueco si fue la segunda. La raya es la media.
 
-Lee resultados/experimentos/tiempos_ingesta.json (lo escribe scripts/medir_tiempos.py).
+Lee resultados/experimentos/tiempos_ingesta.json (lo escribe scripts/experimentos/medir_tiempos.py).
 
 Uso (matplotlib solo se carga para esta ejecución; no es una dependencia del proyecto):
 
@@ -94,7 +94,7 @@ def main() -> int:
     import matplotlib.pyplot as plt
 
     if not ENTRADA.exists():
-        sys.exit(f"Falta {ENTRADA.relative_to(RAIZ)}: ejecuta antes `python scripts/medir_tiempos.py`")
+        sys.exit(f"Falta {ENTRADA.relative_to(RAIZ)}: ejecuta antes `python scripts/experimentos/medir_tiempos.py`")
     datos = json.loads(ENTRADA.read_text(encoding="utf-8"))
     SALIDA.mkdir(parents=True, exist_ok=True)
     print("Escrito", dibujar(datos, plt).relative_to(RAIZ))

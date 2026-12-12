@@ -43,7 +43,7 @@ Se repitieron `eventos`, `duplicados` y `resultados` en PostgreSQL y OpenSearch.
 
 ## El filtro de marca
 
-Los mismos casos que en PostgreSQL (`scripts/medir_filtro_opensearch.py`): cada consulta filtrada con su marca (propia) y con las marcas de las otras tres (ajena), top-10, con OpenAI · `completo`:
+Los mismos casos que en PostgreSQL (`scripts/experimentos/medir_filtro_opensearch.py`): cada consulta filtrada con su marca (propia) y con las marcas de las otras tres (ajena), top-10, con OpenAI · `completo`:
 
 | Marca | Resultados | Como la exacta | Listas cortas | Latencia p50 |
 |---|---|---|---|---|

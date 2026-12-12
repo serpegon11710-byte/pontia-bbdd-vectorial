@@ -100,7 +100,7 @@ Latencia p50, con el vector de la consulta ya calculado:
 
 - **Las dos variantes en la aplicación dan la misma calidad.** Es el mismo código, así que Qdrant y Chroma solo difieren en latencia. Las pequeñas diferencias de calidad vienen de que la búsqueda de vecinos es aproximada en los dos motores.
 - **La integrada iguala o supera a la de la aplicación.** Con OpenAI · `completo` empatan dentro del ruido de 8 consultas (0,650 frente a 0,662), y en las otras tres configuraciones gana la integrada. Su BM25 reduce las palabras a su raíz en español, y por sí solo supera al de la aplicación: entre 0,636 y 0,656, frente a entre 0,530 y 0,552.
-- **La integrada tarda lo mismo que la densa.** Qdrant resuelve el texto, el vector y la fusión en una sola consulta. La de la aplicación hace dos búsquedas, añade el BM25 en Python y la fusión, y además construye su índice BM25 cada vez que arranca un proceso: de 2,2 a 3,5 s con `titulo` y de 9,9 a 13,4 s con `completo`, con 15.000 productos.
+- **La integrada tarda lo mismo que la densa.** Qdrant resuelve el texto, el vector y la fusión en una sola consulta. La de la aplicación hace dos búsquedas, añade el BM25 en Python y la fusión, y además construye su índice BM25 cada vez que arranca un proceso: de 2,2 a 3,5 s con `titulo` y de 9,9 a 13,4 s con `completo`, con 15.000 productos. Cuánto se puede acelerar, en [Optimización del BM25](optimizacion-bm25.md).
 - **Con la integrada, el modelo y la representación apenas importan**: todas las configuraciones quedan entre 0,645 y 0,654. La densa va de 0,526 a 0,625.
 
 **Se elige el BM25 integrado en Qdrant**: mejor o igual calidad, la latencia de la densa y un único índice que Qdrant mantiene al día para todos los procesos.

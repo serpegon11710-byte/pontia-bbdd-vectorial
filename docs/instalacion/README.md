@@ -36,12 +36,12 @@ git describe --tags --abbrev=0                                      # la entrega
 El primer comando muestra todos los labels de la imagen. Funciona igual en bash, cmd y PowerShell. La forma que extrae solo ese label, `--format '{{ index .Config.Labels "org.opencontainers.image.version" }}'`, falla en Windows PowerShell 5.1 (`function "org" not defined`), porque al pasar el argumento a `docker` quita las comillas dobles de dentro. En bash y en cmd funciona.
 
 - **Si coinciden**, la imagen ejecuta el código del repositorio.
-- **Las entregas que solo cambian la documentación no publican imagen nueva.** La imagen vale si es de la última entrega anterior que cambió el código. Esa entrega se ve en la [bitácora](../desarrollo/README.md#entregas).
+- **Las entregas que no cambian la aplicación no publican imagen nueva.** La imagen vale si es de la última entrega anterior que la cambió. Esa entrega se ve en la [bitácora](../desarrollo/README.md#entregas).
 - **Si la imagen es de una entrega anterior que sí cambió el código** (por ejemplo, porque se descargó antes), hay que repetir `docker pull` y `docker tag`. Si la publicada sigue siendo anterior, se construye con la opción 2, que usa el código del repositorio.
 
 ### Imagen de esta entrega
 
-`cpu` y `latest` son siempre la imagen de la última entrega. La de esta se descarga por su etiqueta:
+La entrega 13 no cambia la aplicación, así que no publica imagen: se usa la de la entrega 12. `cpu` y `latest` son siempre la última imagen publicada. Se descarga por su etiqueta:
 
 ```bash
 docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:entrega-12-opensearch

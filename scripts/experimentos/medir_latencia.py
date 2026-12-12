@@ -7,7 +7,7 @@ mismos vectores de consulta (de la caché) y sobre colecciones con el mismo cont
 
 Escribe resultados/experimentos/latencia_motores.json (o el fichero de `--salida`). Uso:
 
-    python scripts/medir_latencia.py [--repeticiones 20] [--motores qdrant chroma postgres opensearch]
+    python scripts/experimentos/medir_latencia.py [--repeticiones 20] [--motores qdrant chroma postgres opensearch]
         [--salida latencia_motores__opensearch.json]
 """
 
@@ -21,7 +21,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from aurum import config, datos, embeddings, metricas, motores  # noqa: E402

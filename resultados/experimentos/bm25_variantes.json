@@ -1,0 +1,552 @@
+{
+  "medidas": [
+    {
+      "motor": "qdrant",
+      "representacion": "titulo",
+      "coleccion": "aurum__openai__titulo",
+      "documentos": 15000,
+      "consultas": 24,
+      "repeticiones": 20,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 532.7728999982355,
+          "min_ms": 493.08729999756906,
+          "max_ms": 772.1063999924809,
+          "mediciones": 5
+        },
+        "construir_indice": {
+          "p50_ms": 1202.5552999984939,
+          "min_ms": 708.2979999977397,
+          "max_ms": 1428.656999996747,
+          "mediciones": 5
+        },
+        "primera_consulta": {
+          "p50_ms": 1774.4098999974085,
+          "min_ms": 1633.2770000008168,
+          "max_ms": 2944.1654999973252,
+          "mediciones": 5
+        },
+        "memoria_indice_mb": 43.139871
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 356.46349999296945,
+          "min_ms": 346.35659999912605,
+          "max_ms": 595.0928999955067,
+          "mediciones": 5
+        },
+        "cargar": {
+          "p50_ms": 299.9357000080636,
+          "min_ms": 271.3629999925615,
+          "max_ms": 379.8557999980403,
+          "mediciones": 5
+        },
+        "tamano_mb": 11.110616,
+        "comprobar_recuento": {
+          "p50_ms": 13.010299997404218,
+          "min_ms": 9.946999998646788,
+          "max_ms": 14.86049999948591,
+          "mediciones": 5
+        }
+      },
+      "incremental": {
+        "construir_ms": 1004.623899993021,
+        "baja_por_documento_ms": 0.01169999988633208,
+        "alta_por_documento_ms": 0.11950100000831299,
+        "consultas_distintas_tras_bajas": 0,
+        "documentos_tocados": 100
+      },
+      "filtros_precalculados": {
+        "precalcular_ms": 18.205899992608465,
+        "marcas": 5
+      },
+      "fases_de_la_actual": {
+        "densa": {
+          "p50_ms": 37.97125000710366,
+          "p95_ms": 68.4689899972,
+          "mediciones": 480
+        },
+        "filtro": {
+          "p50_ms": 3.708700001880061,
+          "p95_ms": 8.674879994214281,
+          "mediciones": 480
+        },
+        "bm25": {
+          "p50_ms": 8.83669999166159,
+          "p95_ms": 51.16205500307844,
+          "mediciones": 480
+        },
+        "fusion": {
+          "p50_ms": 0.15295000048354268,
+          "p95_ms": 0.40735000220593065,
+          "mediciones": 480
+        }
+      },
+      "latencia": {
+        "densa": {
+          "p50_ms": 36.91979999712203,
+          "p95_ms": 67.00334999914048,
+          "mediciones": 480
+        },
+        "actual": {
+          "p50_ms": 58.708450000267476,
+          "p95_ms": 123.25598499737681,
+          "mediciones": 480
+        },
+        "disco": {
+          "p50_ms": 55.559599997650366,
+          "p95_ms": 105.94923500684673,
+          "mediciones": 480
+        },
+        "filtros_precalculados": {
+          "p50_ms": 50.20589999912772,
+          "p95_ms": 108.58680500023183,
+          "mediciones": 480
+        },
+        "paralelo": {
+          "p50_ms": 59.77165000513196,
+          "p95_ms": 110.02590000207421,
+          "mediciones": 480
+        },
+        "incremental": {
+          "p50_ms": 56.17514999903506,
+          "p95_ms": 110.5705699999817,
+          "mediciones": 480
+        },
+        "paralelo_y_filtros": {
+          "p50_ms": 55.56844999227906,
+          "p95_ms": 109.13344000946384,
+          "mediciones": 480
+        },
+        "todo_combinado": {
+          "p50_ms": 52.52189999737311,
+          "p95_ms": 109.67990000353895,
+          "mediciones": 480
+        },
+        "integrada": {
+          "p50_ms": 36.135500005912036,
+          "p95_ms": 65.9742049923807,
+          "mediciones": 480
+        }
+      },
+      "consultas_con_el_mismo_ranking": {
+        "disco": 24,
+        "filtros_precalculados": 24,
+        "paralelo": 24,
+        "incremental": 24,
+        "paralelo_y_filtros": 24,
+        "todo_combinado": 24,
+        "integrada": 0
+      }
+    },
+    {
+      "motor": "qdrant",
+      "representacion": "completo",
+      "coleccion": "aurum__openai__completo",
+      "documentos": 15000,
+      "consultas": 24,
+      "repeticiones": 20,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1527.4111999897286,
+          "min_ms": 1073.4407999989344,
+          "max_ms": 1541.8872000009287,
+          "mediciones": 5
+        },
+        "construir_indice": {
+          "p50_ms": 7057.621799991466,
+          "min_ms": 6780.02559999004,
+          "max_ms": 7248.294899996836,
+          "mediciones": 5
+        },
+        "primera_consulta": {
+          "p50_ms": 8657.286100002239,
+          "min_ms": 8180.872099997941,
+          "max_ms": 9711.647499992978,
+          "mediciones": 5
+        },
+        "memoria_indice_mb": 222.691367
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1868.5605999926338,
+          "min_ms": 1659.0837000112515,
+          "max_ms": 2123.4147000068333,
+          "mediciones": 5
+        },
+        "cargar": {
+          "p50_ms": 1420.5948999879183,
+          "min_ms": 1104.1026999882888,
+          "max_ms": 1605.6688999960897,
+          "mediciones": 5
+        },
+        "tamano_mb": 50.955024,
+        "comprobar_recuento": {
+          "p50_ms": 10.622000001603737,
+          "min_ms": 9.369100007461384,
+          "max_ms": 30.457800006843172,
+          "mediciones": 5
+        }
+      },
+      "incremental": {
+        "construir_ms": 6356.750400009332,
+        "baja_por_documento_ms": 0.10891700003412552,
+        "alta_por_documento_ms": 0.8702259999699891,
+        "consultas_distintas_tras_bajas": 0,
+        "documentos_tocados": 100
+      },
+      "filtros_precalculados": {
+        "precalcular_ms": 16.734100005123764,
+        "marcas": 5
+      },
+      "fases_de_la_actual": {
+        "densa": {
+          "p50_ms": 38.24665000138339,
+          "p95_ms": 72.65592499315974,
+          "mediciones": 480
+        },
+        "filtro": {
+          "p50_ms": 3.5447999980533496,
+          "p95_ms": 8.296860005066264,
+          "mediciones": 480
+        },
+        "bm25": {
+          "p50_ms": 22.861450001073536,
+          "p95_ms": 98.16427499899878,
+          "mediciones": 480
+        },
+        "fusion": {
+          "p50_ms": 0.15410000196425244,
+          "p95_ms": 0.3790100039623212,
+          "mediciones": 480
+        }
+      },
+      "latencia": {
+        "densa": {
+          "p50_ms": 35.427200004050974,
+          "p95_ms": 61.699770003906465,
+          "mediciones": 480
+        },
+        "actual": {
+          "p50_ms": 74.68440000229748,
+          "p95_ms": 149.56875498901357,
+          "mediciones": 480
+        },
+        "disco": {
+          "p50_ms": 68.65519999701064,
+          "p95_ms": 142.0150399928389,
+          "mediciones": 480
+        },
+        "filtros_precalculados": {
+          "p50_ms": 66.61580000218237,
+          "p95_ms": 152.62518000454293,
+          "mediciones": 480
+        },
+        "paralelo": {
+          "p50_ms": 69.96154999797,
+          "p95_ms": 150.38387000604416,
+          "mediciones": 480
+        },
+        "incremental": {
+          "p50_ms": 66.42194999585627,
+          "p95_ms": 162.22915000398643,
+          "mediciones": 480
+        },
+        "paralelo_y_filtros": {
+          "p50_ms": 65.45810000534402,
+          "p95_ms": 149.12242500213327,
+          "mediciones": 480
+        },
+        "todo_combinado": {
+          "p50_ms": 64.60729999525938,
+          "p95_ms": 139.1666349954903,
+          "mediciones": 480
+        },
+        "integrada": {
+          "p50_ms": 34.17579999950249,
+          "p95_ms": 62.07302500042715,
+          "mediciones": 480
+        }
+      },
+      "consultas_con_el_mismo_ranking": {
+        "disco": 24,
+        "filtros_precalculados": 24,
+        "paralelo": 24,
+        "incremental": 24,
+        "paralelo_y_filtros": 24,
+        "todo_combinado": 24,
+        "integrada": 0
+      }
+    },
+    {
+      "motor": "chroma",
+      "representacion": "titulo",
+      "coleccion": "aurum__openai__titulo",
+      "documentos": 15000,
+      "consultas": 24,
+      "repeticiones": 20,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1245.142500003567,
+          "min_ms": 1045.9190999972634,
+          "max_ms": 1534.8042999976315,
+          "mediciones": 5
+        },
+        "construir_indice": {
+          "p50_ms": 929.7401000076206,
+          "min_ms": 855.6585000042105,
+          "max_ms": 1224.3084000074305,
+          "mediciones": 5
+        },
+        "primera_consulta": {
+          "p50_ms": 2781.595099993865,
+          "min_ms": 2656.072199999471,
+          "max_ms": 2951.36459999776,
+          "mediciones": 5
+        },
+        "memoria_indice_mb": 43.139751
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 362.03720000048634,
+          "min_ms": 333.0331000033766,
+          "max_ms": 474.5649999968009,
+          "mediciones": 5
+        },
+        "cargar": {
+          "p50_ms": 249.23119999584742,
+          "min_ms": 233.81859999790322,
+          "max_ms": 348.5489000013331,
+          "mediciones": 5
+        },
+        "tamano_mb": 11.110772,
+        "comprobar_recuento": {
+          "p50_ms": 17.898499994771555,
+          "min_ms": 15.792400008649565,
+          "max_ms": 23.646999994525686,
+          "mediciones": 5
+        }
+      },
+      "incremental": {
+        "construir_ms": 721.2282999971649,
+        "baja_por_documento_ms": 0.012552999978652224,
+        "alta_por_documento_ms": 0.12489399989135563,
+        "consultas_distintas_tras_bajas": 0,
+        "documentos_tocados": 100
+      },
+      "filtros_precalculados": {
+        "precalcular_ms": 27.660000007017516,
+        "marcas": 5
+      },
+      "fases_de_la_actual": {
+        "densa": {
+          "p50_ms": 281.0219499951927,
+          "p95_ms": 478.88946500679594,
+          "mediciones": 480
+        },
+        "filtro": {
+          "p50_ms": 2.7589000019361265,
+          "p95_ms": 7.658675003040116,
+          "mediciones": 480
+        },
+        "bm25": {
+          "p50_ms": 7.39725000312319,
+          "p95_ms": 49.304049996135305,
+          "mediciones": 480
+        },
+        "fusion": {
+          "p50_ms": 0.1412999990861863,
+          "p95_ms": 0.3536699987307657,
+          "mediciones": 480
+        }
+      },
+      "latencia": {
+        "densa": {
+          "p50_ms": 276.47425000031944,
+          "p95_ms": 452.4925949939643,
+          "mediciones": 480
+        },
+        "actual": {
+          "p50_ms": 294.594449995202,
+          "p95_ms": 521.8999249969784,
+          "mediciones": 480
+        },
+        "disco": {
+          "p50_ms": 293.0851499986602,
+          "p95_ms": 517.5815899921873,
+          "mediciones": 480
+        },
+        "filtros_precalculados": {
+          "p50_ms": 295.0857000032556,
+          "p95_ms": 488.374705001479,
+          "mediciones": 480
+        },
+        "paralelo": {
+          "p50_ms": 297.77410000679083,
+          "p95_ms": 525.37522000348,
+          "mediciones": 480
+        },
+        "incremental": {
+          "p50_ms": 297.7171000020462,
+          "p95_ms": 525.6468900035543,
+          "mediciones": 480
+        },
+        "paralelo_y_filtros": {
+          "p50_ms": 295.67285000666743,
+          "p95_ms": 522.7149199963605,
+          "mediciones": 480
+        },
+        "todo_combinado": {
+          "p50_ms": 293.21229999914067,
+          "p95_ms": 477.6876699972491,
+          "mediciones": 480
+        }
+      },
+      "consultas_con_el_mismo_ranking": {
+        "disco": 24,
+        "filtros_precalculados": 24,
+        "paralelo": 24,
+        "incremental": 24,
+        "paralelo_y_filtros": 24,
+        "todo_combinado": 24
+      }
+    },
+    {
+      "motor": "chroma",
+      "representacion": "completo",
+      "coleccion": "aurum__openai__completo",
+      "documentos": 15000,
+      "consultas": 24,
+      "repeticiones": 20,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 2208.678700000746,
+          "min_ms": 1457.9254999989644,
+          "max_ms": 3129.808999990928,
+          "mediciones": 5
+        },
+        "construir_indice": {
+          "p50_ms": 7843.89239999291,
+          "min_ms": 6712.455700006103,
+          "max_ms": 8176.155799999833,
+          "mediciones": 5
+        },
+        "primera_consulta": {
+          "p50_ms": 10062.60740000289,
+          "min_ms": 9331.644299993059,
+          "max_ms": 11198.05279999855,
+          "mediciones": 5
+        },
+        "memoria_indice_mb": 222.691359
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1793.355400004657,
+          "min_ms": 1648.9352000062354,
+          "max_ms": 2280.410999999731,
+          "mediciones": 5
+        },
+        "cargar": {
+          "p50_ms": 1107.865199999651,
+          "min_ms": 1018.5980999958701,
+          "max_ms": 1406.6788999916753,
+          "mediciones": 5
+        },
+        "tamano_mb": 50.954947,
+        "comprobar_recuento": {
+          "p50_ms": 17.83640000212472,
+          "min_ms": 17.059600009815767,
+          "max_ms": 26.365800003986806,
+          "mediciones": 5
+        }
+      },
+      "incremental": {
+        "construir_ms": 6527.1627999900375,
+        "baja_por_documento_ms": 0.06707900000037625,
+        "alta_por_documento_ms": 0.4009080000105314,
+        "consultas_distintas_tras_bajas": 0,
+        "documentos_tocados": 100
+      },
+      "filtros_precalculados": {
+        "precalcular_ms": 17.464500007918105,
+        "marcas": 5
+      },
+      "fases_de_la_actual": {
+        "densa": {
+          "p50_ms": 275.34239999658894,
+          "p95_ms": 423.74053498933796,
+          "mediciones": 480
+        },
+        "filtro": {
+          "p50_ms": 2.674999996088445,
+          "p95_ms": 7.218664998799796,
+          "mediciones": 480
+        },
+        "bm25": {
+          "p50_ms": 18.919750007626135,
+          "p95_ms": 92.71702000332881,
+          "mediciones": 480
+        },
+        "fusion": {
+          "p50_ms": 0.14349999401019886,
+          "p95_ms": 0.35358001259737654,
+          "mediciones": 480
+        }
+      },
+      "latencia": {
+        "densa": {
+          "p50_ms": 275.92770000046585,
+          "p95_ms": 414.5030199899339,
+          "mediciones": 480
+        },
+        "actual": {
+          "p50_ms": 322.1990999954869,
+          "p95_ms": 489.35731000237877,
+          "mediciones": 480
+        },
+        "disco": {
+          "p50_ms": 310.47579999722075,
+          "p95_ms": 497.8304500000377,
+          "mediciones": 480
+        },
+        "filtros_precalculados": {
+          "p50_ms": 312.8018499992322,
+          "p95_ms": 500.9060299940757,
+          "mediciones": 480
+        },
+        "paralelo": {
+          "p50_ms": 316.94559999596095,
+          "p95_ms": 501.96716000937164,
+          "mediciones": 480
+        },
+        "incremental": {
+          "p50_ms": 307.50179999449756,
+          "p95_ms": 485.2344699997048,
+          "mediciones": 480
+        },
+        "paralelo_y_filtros": {
+          "p50_ms": 310.89929999870947,
+          "p95_ms": 479.23356000828795,
+          "mediciones": 480
+        },
+        "todo_combinado": {
+          "p50_ms": 308.79215000459226,
+          "p95_ms": 490.41579999611724,
+          "mediciones": 480
+        }
+      },
+      "consultas_con_el_mismo_ranking": {
+        "disco": 24,
+        "filtros_precalculados": 24,
+        "paralelo": 24,
+        "incremental": 24,
+        "paralelo_y_filtros": 24,
+        "todo_combinado": 24
+      }
+    }
+  ],
+  "fecha": "2026-12-12T21:15:18",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+  "proveedor": "openai"
+}

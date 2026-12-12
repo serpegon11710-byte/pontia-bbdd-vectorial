@@ -8,7 +8,7 @@ Las latencias de búsqueda no entran en esta entrega: ya se miden muchas veces (
 
 ## Qué se mide
 
-`scripts/medir_tiempos.py` repite la ingesta desde cero (`ingestar --recrear`) 5 veces por motor y proveedor, con las dos representaciones en cada ejecución. Los embeddings salen de la caché.
+`scripts/experimentos/medir_tiempos.py` repite la ingesta desde cero (`ingestar --recrear`) 5 veces por motor y proveedor, con las dos representaciones en cada ejecución. Los embeddings salen de la caché.
 
 | Medida | Qué incluye |
 |---|---|
@@ -108,4 +108,4 @@ Esta medición es la **base**. Después no se repite todo cada vez: solo lo que 
 - Si su media cae dentro del rango de la base, las mediciones antiguas siguen valiendo y se comparan con las nuevas.
 - Si no, el equipo ha cambiado: se vuelve a medir todo, o se señala en el análisis que las cifras no son comparables.
 
-Para una medición parcial: `python scripts/medir_tiempos.py --motores <motor> --proveedores <proveedor>`, y otra con `--motores qdrant --proveedores openai` para la referencia.
+Para una medición parcial: `python scripts/experimentos/medir_tiempos.py --motores <motor> --proveedores <proveedor>`, y otra con `--motores qdrant --proveedores openai` para la referencia.

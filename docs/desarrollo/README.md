@@ -1,6 +1,6 @@
 # Desarrollo: bitácora por entrega
 
-Registro cronológico de cómo se construyó el sistema: qué se hizo en cada entrega, en qué orden, qué falló y cómo se resolvió. Es un anexo histórico, **no la documentación vigente**. Cada entrada describe el repositorio tal como estaba en su entrega: puede citar ficheros, órdenes o recomendaciones que después cambiaron, y repite datos que hoy están en otros documentos. Lo vigente está en el [README](../../README.md) y en el resto de `docs/`.
+Registro cronológico de cómo se construyó el sistema: qué se hizo en cada entrega, en qué orden, qué falló y cómo se resolvió. Es un anexo histórico, **no la documentación vigente**. Cada entrada describe el repositorio tal como estaba en su entrega: puede citar ficheros, órdenes o recomendaciones que después cambiaron, y repite datos que la documentación vigente recoge en otros documentos. Lo vigente está en el [README](../../README.md) y en el resto de `docs/`.
 
 ## Entregas
 
@@ -25,5 +25,6 @@ git checkout entrega-1-openai-local   # el repositorio tal como estaba en esa en
 | 10 | Entrega 10: reordenación con cross-encoder | `entrega-10-reordenacion` | Hecha | [Reordenación con cross-encoder](entrega-10-reordenacion.md) |
 | 11 | Entrega 11: PostgreSQL como motor (pgvector y pg_search) | `entrega-11-postgresql` | Hecha | [PostgreSQL como tercer motor](entrega-11-postgresql.md) |
 | 12 | Entrega 12: OpenSearch como cuarto motor | `entrega-12-opensearch` | Hecha | [OpenSearch como cuarto motor](entrega-12-opensearch.md) |
+| 13 | Entrega 13: optimización del BM25 de la aplicación | `entrega-13-optimizacion-bm25` | Hecha | [Optimización del BM25](entrega-13-optimizacion-bm25.md) |
 
 Las entregas siguientes a la primera son ampliaciones sobre el mismo repositorio.

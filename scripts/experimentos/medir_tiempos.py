@@ -21,7 +21,7 @@ Los embeddings salen de la caché: si alguna repetición tuvo que calcular texto
 porque ese tiempo no es comparable con los demás.
 
 Uso:
-    python scripts/medir_tiempos.py [--repeticiones 5] [--motores qdrant chroma] [--proveedores openai local] [--salida tiempos_ingesta.json]
+    python scripts/experimentos/medir_tiempos.py [--repeticiones 5] [--motores qdrant chroma] [--proveedores openai local] [--salida tiempos_ingesta.json]
 
 Salida: resultados/experimentos/tiempos_ingesta.json (entrega 9, Qdrant y Chroma) o la de --salida
 (entrega 11: tiempos_ingesta__postgres.json).
@@ -38,7 +38,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from aurum import config, motores  # noqa: E402

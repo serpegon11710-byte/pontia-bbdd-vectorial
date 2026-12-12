@@ -20,7 +20,7 @@ Para cada caso, escenario y modo anota el plan ejecutado, cuántos resultados de
 coinciden con la búsqueda exacta; la latencia, por tipo de caso. Escribe
 resultados/experimentos/filtro_postgres__<coleccion>.json. Uso:
 
-    python scripts/medir_filtro_postgres.py [--proveedor openai] [--representacion completo] [--repeticiones 20]
+    python scripts/experimentos/medir_filtro_postgres.py [--proveedor openai] [--representacion completo] [--repeticiones 20]
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from aurum import config, datos, embeddings, metricas, motores  # noqa: E402

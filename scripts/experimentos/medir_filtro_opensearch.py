@@ -1,12 +1,12 @@
 """Búsqueda densa filtrada por marca en OpenSearch (filtro dentro de la consulta k-NN, motor faiss).
 
-Los mismos casos que scripts/medir_filtro_postgres.py: `propia`, cada consulta filtrada con su
+Los mismos casos que scripts/experimentos/medir_filtro_postgres.py: `propia`, cada consulta filtrada con su
 marca, y `ajena`, cada consulta con las marcas de las otras (el vector no tiene relación con el
 filtro). Para cada caso anota cuántos resultados devuelve y cuántos coinciden con la búsqueda
 exacta; la latencia, por tipo de caso. Escribe
 resultados/experimentos/filtro_opensearch__<coleccion>.json. Uso:
 
-    python scripts/medir_filtro_opensearch.py [--proveedor openai] [--representacion completo] [--repeticiones 20]
+    python scripts/experimentos/medir_filtro_opensearch.py [--proveedor openai] [--representacion completo] [--repeticiones 20]
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from aurum import config, datos, embeddings, metricas, motores  # noqa: E402
