@@ -39,6 +39,16 @@ hnsw_ef_busqueda = 128
 lote_ingesta = 256
 espera_indexacion_s = 300
 
+[postgres]
+# Servidor local de docker-compose.yml (solo escucha en 127.0.0.1). Con Docker, POSTGRES_URL.
+url = "postgresql://aurum:aurum@localhost:5432/aurum"
+pg_search = true
+hnsw_m = 16
+hnsw_ef_construct = 128
+hnsw_ef_busqueda = 128
+iterative_scan = "strict_order"
+lote_ingesta = 256
+
 [busqueda]
 top_k = 10
 modo = "hibrida"

@@ -10,13 +10,13 @@ Práctica académica de la asignatura **Bases de Datos Vectoriales** (Pontia). S
 - **Control de altas:** decidir si una ficha nueva duplica un producto existente.
 - **Base de datos vectorial:** ingesta idempotente, índice HNSW, filtros dentro de la consulta y cambios del catálogo (altas, actualizaciones y bajas) visibles de inmediato.
 - **Evaluación:** medir la calidad con métricas de ranking, compararla con un baseline léxico (BM25) y atribuir cada error a su capa (representación, índice, datos o consistencia).
-- **Comparación de configuraciones:** dos motores (Qdrant y Chroma), dos modelos de embeddings (OpenAI y uno local) y dos representaciones del texto, además de una búsqueda híbrida.
+- **Comparación de configuraciones:** tres motores (Qdrant, Chroma y PostgreSQL con pgvector), dos modelos de embeddings (OpenAI y uno local) y dos representaciones del texto, además de una búsqueda híbrida.
 
 ## Dónde está lo que pide el enunciado
 
 El README es un índice: cada requisito del enunciado está desarrollado por completo en el documento enlazado, que forma parte de la entrega. Para evaluar un punto, sigue su enlace.
 
-- **Requisitos e instalación limpia:** [Instalación](docs/instalacion/README.md). La forma preferida es [descargar la imagen](docs/instalacion/README.md#1-descargar-la-imagen); cada motor tiene su guía ([Qdrant](docs/instalacion/qdrant.md), [Chroma](docs/instalacion/chroma.md)), igual que el [modelo local](docs/instalacion/modelo-local.md).
+- **Requisitos e instalación limpia:** [Instalación](docs/instalacion/README.md). La forma preferida es [descargar la imagen](docs/instalacion/README.md#1-descargar-la-imagen); cada motor tiene su guía ([Qdrant](docs/instalacion/qdrant.md), [Chroma](docs/instalacion/chroma.md), [PostgreSQL](docs/instalacion/postgres.md)), igual que el [modelo local](docs/instalacion/modelo-local.md).
 - **Recorrido principal** (preparar el entorno, levantar el motor, ingerir, evaluar y limpiar): [Guía para ejecutar la prueba](docs/prueba-docente.md#entorno-recomendado-la-imagen-publicada).
 - **Variables:** [Variables de entorno](docs/instalacion/README.md#variables-de-entorno); la plantilla sin secretos es [`.env_template`](.env_template).
 - **Comandos:** [Cómo se ejecutan las órdenes](docs/instalacion/README.md#cómo-se-ejecutan-las-órdenes).

@@ -1,0 +1,39 @@
+{
+  "coleccion": "aurum__local__completo",
+  "motor": "postgres",
+  "proveedor": "local",
+  "modelo": "intfloat/multilingual-e5-small",
+  "dimension": 384,
+  "representacion": "completo",
+  "productos": 15000,
+  "textos_calculados_en_esta_ejecucion": 0,
+  "llamadas_api": 0,
+  "segundos_embeddings": 9.9,
+  "segundos_crear_coleccion": 0.1,
+  "segundos_ingesta": 20.8,
+  "segundos_indexacion": 15.6,
+  "estado_final": {
+    "coleccion": "aurum__local__completo",
+    "puntos": 15000,
+    "esperados": 15000,
+    "segundos_por_indice": {
+      "hnsw": 11.04,
+      "marca": 0.07,
+      "tsvector": 2.31,
+      "bm25": 1.5
+    },
+    "nota": "CREATE INDEX vuelve con el índice completo; con la tabla ya indexada, cada escritura actualiza los índices al confirmarse"
+  },
+  "entorno": {
+    "fecha": "2026-12-12T12:21:05",
+    "python": "3.13.13",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "motor": "postgres",
+    "psycopg": "3.3.10",
+    "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "0.8.7",
+    "pg_search": "0.28.0",
+    "postgres_url": "postgresql://aurum:***@localhost:5432/aurum"
+  }
+}

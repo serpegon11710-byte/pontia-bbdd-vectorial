@@ -23,5 +23,6 @@ git checkout entrega-1-openai-local   # el repositorio tal como estaba en esa en
 | 8 | Entrega 8: búsqueda híbrida en la aplicación, en tres entornos | `entrega-8-hibrida` | Hecha | [Búsqueda híbrida en la aplicación](entrega-8-hibrida-en-la-aplicacion.md) |
 | 9 | Entrega 9: mediciones de tiempo repetidas | `entrega-9-tiempos` | Hecha | [Mediciones de tiempo repetidas](entrega-9-mediciones-de-tiempo.md) |
 | 10 | Entrega 10: reordenación con cross-encoder | `entrega-10-reordenacion` | Hecha | [Reordenación con cross-encoder](entrega-10-reordenacion.md) |
+| 11 | Entrega 11: PostgreSQL como motor (pgvector y pg_search) | `entrega-11-postgresql` | Hecha | [PostgreSQL como tercer motor](entrega-11-postgresql.md) |
 
 La entrega 1 es la presentada dentro del plazo; las siguientes son ampliaciones sobre el mismo repositorio.

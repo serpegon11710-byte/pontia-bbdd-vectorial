@@ -1,0 +1,803 @@
+{
+  "que_mide": "Ingesta desde cero (ingestar --recrear) repetida; embeddings desde la caché. segundos_embeddings: leer o calcular los vectores; segundos_crear_coleccion: borrar y crear la colección; segundos_ingesta: escribir en el motor; segundos_indexacion: esperar a que el motor termine de indexar; segundos_bm25_aplicacion: leer la colección y construir el índice BM25 de la aplicación; segundos_proceso: el proceso ingestar completo, con las dos representaciones; segundos_resto: el proceso menos las medidas de sus dos colecciones (arranque, importaciones, carga del modelo, lectura del catálogo).",
+  "repeticiones": 5,
+  "orden": "titulo y completo en las repeticiones impares; completo y titulo en las pares",
+  "inicio": "2026-12-12T11:42:45",
+  "fin": "2026-12-12T12:21:25",
+  "cache_completa": true,
+  "entorno": {
+    "postgres": {
+      "python": "3.13.13",
+      "sistema": "Windows-10-10.0.19045-SP0",
+      "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+      "motor": "postgres",
+      "psycopg": "3.3.10",
+      "postgres_servidor": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "pgvector": "0.8.7",
+      "pg_search": "0.28.0",
+      "postgres_url": "postgresql://aurum:***@localhost:5432/aurum"
+    }
+  },
+  "configuraciones": [
+    {
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "segundos_embeddings": {
+        "n": 5,
+        "media": 69.2,
+        "minimo": 55.2,
+        "maximo": 112.2,
+        "desviacion": 24.17,
+        "primera": {
+          "n": 3,
+          "media": 77.93,
+          "minimo": 59.8,
+          "maximo": 112.2,
+          "desviacion": 29.69
+        },
+        "segunda": {
+          "n": 2,
+          "media": 56.1,
+          "minimo": 55.2,
+          "maximo": 57.0,
+          "desviacion": 1.27
+        }
+      },
+      "segundos_crear_coleccion": {
+        "n": 5,
+        "media": 0.1,
+        "minimo": 0.1,
+        "maximo": 0.1,
+        "desviacion": 0.0,
+        "primera": {
+          "n": 3,
+          "media": 0.1,
+          "minimo": 0.1,
+          "maximo": 0.1,
+          "desviacion": 0.0
+        },
+        "segunda": {
+          "n": 2,
+          "media": 0.1,
+          "minimo": 0.1,
+          "maximo": 0.1,
+          "desviacion": 0.0
+        }
+      },
+      "segundos_ingesta": {
+        "n": 5,
+        "media": 35.48,
+        "minimo": 31.1,
+        "maximo": 43.0,
+        "desviacion": 4.78,
+        "primera": {
+          "n": 3,
+          "media": 34.43,
+          "minimo": 32.8,
+          "maximo": 37.3,
+          "desviacion": 2.49
+        },
+        "segunda": {
+          "n": 2,
+          "media": 37.05,
+          "minimo": 31.1,
+          "maximo": 43.0,
+          "desviacion": 8.41
+        }
+      },
+      "segundos_indexacion": {
+        "n": 5,
+        "media": 19.78,
+        "minimo": 17.3,
+        "maximo": 25.5,
+        "desviacion": 3.42,
+        "primera": {
+          "n": 3,
+          "media": 20.2,
+          "minimo": 17.3,
+          "maximo": 25.5,
+          "desviacion": 4.6
+        },
+        "segunda": {
+          "n": 2,
+          "media": 19.15,
+          "minimo": 17.9,
+          "maximo": 20.4,
+          "desviacion": 1.77
+        }
+      },
+      "segundos_bm25_aplicacion": {
+        "n": 5,
+        "media": 2.09,
+        "minimo": 1.58,
+        "maximo": 2.84,
+        "desviacion": 0.68,
+        "primera": {
+          "n": 3,
+          "media": 2.42,
+          "minimo": 1.59,
+          "maximo": 2.84,
+          "desviacion": 0.72
+        },
+        "segunda": {
+          "n": 2,
+          "media": 1.59,
+          "minimo": 1.58,
+          "maximo": 1.6,
+          "desviacion": 0.01
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "completo",
+      "segundos_embeddings": {
+        "n": 5,
+        "media": 67.76,
+        "minimo": 42.1,
+        "maximo": 105.6,
+        "desviacion": 34.23,
+        "primera": {
+          "n": 2,
+          "media": 105.25,
+          "minimo": 104.9,
+          "maximo": 105.6,
+          "desviacion": 0.49
+        },
+        "segunda": {
+          "n": 3,
+          "media": 42.77,
+          "minimo": 42.1,
+          "maximo": 43.4,
+          "desviacion": 0.65
+        }
+      },
+      "segundos_crear_coleccion": {
+        "n": 5,
+        "media": 0.16,
+        "minimo": 0.1,
+        "maximo": 0.3,
+        "desviacion": 0.09,
+        "primera": {
+          "n": 2,
+          "media": 0.2,
+          "minimo": 0.1,
+          "maximo": 0.3,
+          "desviacion": 0.14
+        },
+        "segunda": {
+          "n": 3,
+          "media": 0.13,
+          "minimo": 0.1,
+          "maximo": 0.2,
+          "desviacion": 0.06
+        }
+      },
+      "segundos_ingesta": {
+        "n": 5,
+        "media": 45.7,
+        "minimo": 38.5,
+        "maximo": 54.7,
+        "desviacion": 6.23,
+        "primera": {
+          "n": 2,
+          "media": 48.1,
+          "minimo": 41.5,
+          "maximo": 54.7,
+          "desviacion": 9.33
+        },
+        "segunda": {
+          "n": 3,
+          "media": 44.1,
+          "minimo": 38.5,
+          "maximo": 47.9,
+          "desviacion": 4.95
+        }
+      },
+      "segundos_indexacion": {
+        "n": 5,
+        "media": 20.54,
+        "minimo": 18.0,
+        "maximo": 22.7,
+        "desviacion": 1.9,
+        "primera": {
+          "n": 2,
+          "media": 20.25,
+          "minimo": 19.2,
+          "maximo": 21.3,
+          "desviacion": 1.48
+        },
+        "segunda": {
+          "n": 3,
+          "media": 20.73,
+          "minimo": 18.0,
+          "maximo": 22.7,
+          "desviacion": 2.44
+        }
+      },
+      "segundos_bm25_aplicacion": {
+        "n": 5,
+        "media": 8.79,
+        "minimo": 8.24,
+        "maximo": 9.97,
+        "desviacion": 0.69,
+        "primera": {
+          "n": 2,
+          "media": 8.52,
+          "minimo": 8.24,
+          "maximo": 8.79,
+          "desviacion": 0.39
+        },
+        "segunda": {
+          "n": 3,
+          "media": 8.98,
+          "minimo": 8.41,
+          "maximo": 9.97,
+          "desviacion": 0.86
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "titulo",
+      "segundos_embeddings": {
+        "n": 5,
+        "media": 23.7,
+        "minimo": 5.1,
+        "maximo": 37.1,
+        "desviacion": 16.95,
+        "primera": {
+          "n": 3,
+          "media": 36.07,
+          "minimo": 34.8,
+          "maximo": 37.1,
+          "desviacion": 1.17
+        },
+        "segunda": {
+          "n": 2,
+          "media": 5.15,
+          "minimo": 5.1,
+          "maximo": 5.2,
+          "desviacion": 0.07
+        }
+      },
+      "segundos_crear_coleccion": {
+        "n": 5,
+        "media": 0.06,
+        "minimo": 0.0,
+        "maximo": 0.1,
+        "desviacion": 0.05,
+        "primera": {
+          "n": 3,
+          "media": 0.03,
+          "minimo": 0.0,
+          "maximo": 0.1,
+          "desviacion": 0.06
+        },
+        "segunda": {
+          "n": 2,
+          "media": 0.1,
+          "minimo": 0.1,
+          "maximo": 0.1,
+          "desviacion": 0.0
+        }
+      },
+      "segundos_ingesta": {
+        "n": 5,
+        "media": 13.28,
+        "minimo": 12.8,
+        "maximo": 14.1,
+        "desviacion": 0.5,
+        "primera": {
+          "n": 3,
+          "media": 13.03,
+          "minimo": 12.8,
+          "maximo": 13.3,
+          "desviacion": 0.25
+        },
+        "segunda": {
+          "n": 2,
+          "media": 13.65,
+          "minimo": 13.2,
+          "maximo": 14.1,
+          "desviacion": 0.64
+        }
+      },
+      "segundos_indexacion": {
+        "n": 5,
+        "media": 11.46,
+        "minimo": 10.8,
+        "maximo": 12.3,
+        "desviacion": 0.63,
+        "primera": {
+          "n": 3,
+          "media": 11.57,
+          "minimo": 10.9,
+          "maximo": 12.3,
+          "desviacion": 0.7
+        },
+        "segunda": {
+          "n": 2,
+          "media": 11.3,
+          "minimo": 10.8,
+          "maximo": 11.8,
+          "desviacion": 0.71
+        }
+      },
+      "segundos_bm25_aplicacion": {
+        "n": 5,
+        "media": 1.43,
+        "minimo": 1.17,
+        "maximo": 1.82,
+        "desviacion": 0.26,
+        "primera": {
+          "n": 3,
+          "media": 1.58,
+          "minimo": 1.45,
+          "maximo": 1.82,
+          "desviacion": 0.21
+        },
+        "segunda": {
+          "n": 2,
+          "media": 1.2,
+          "minimo": 1.17,
+          "maximo": 1.23,
+          "desviacion": 0.04
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "completo",
+      "segundos_embeddings": {
+        "n": 5,
+        "media": 25.44,
+        "minimo": 8.6,
+        "maximo": 49.0,
+        "desviacion": 20.91,
+        "primera": {
+          "n": 2,
+          "media": 48.3,
+          "minimo": 47.6,
+          "maximo": 49.0,
+          "desviacion": 0.99
+        },
+        "segunda": {
+          "n": 3,
+          "media": 10.2,
+          "minimo": 8.6,
+          "maximo": 12.1,
+          "desviacion": 1.77
+        }
+      },
+      "segundos_crear_coleccion": {
+        "n": 5,
+        "media": 0.1,
+        "minimo": 0.1,
+        "maximo": 0.1,
+        "desviacion": 0.0,
+        "primera": {
+          "n": 2,
+          "media": 0.1,
+          "minimo": 0.1,
+          "maximo": 0.1,
+          "desviacion": 0.0
+        },
+        "segunda": {
+          "n": 3,
+          "media": 0.1,
+          "minimo": 0.1,
+          "maximo": 0.1,
+          "desviacion": 0.0
+        }
+      },
+      "segundos_ingesta": {
+        "n": 5,
+        "media": 19.96,
+        "minimo": 18.5,
+        "maximo": 21.1,
+        "desviacion": 1.09,
+        "primera": {
+          "n": 2,
+          "media": 19.8,
+          "minimo": 18.5,
+          "maximo": 21.1,
+          "desviacion": 1.84
+        },
+        "segunda": {
+          "n": 3,
+          "media": 20.07,
+          "minimo": 19.2,
+          "maximo": 20.8,
+          "desviacion": 0.81
+        }
+      },
+      "segundos_indexacion": {
+        "n": 5,
+        "media": 14.44,
+        "minimo": 12.9,
+        "maximo": 15.6,
+        "desviacion": 1.03,
+        "primera": {
+          "n": 2,
+          "media": 14.0,
+          "minimo": 12.9,
+          "maximo": 15.1,
+          "desviacion": 1.56
+        },
+        "segunda": {
+          "n": 3,
+          "media": 14.73,
+          "minimo": 14.2,
+          "maximo": 15.6,
+          "desviacion": 0.76
+        }
+      },
+      "segundos_bm25_aplicacion": {
+        "n": 5,
+        "media": 8.92,
+        "minimo": 7.85,
+        "maximo": 10.5,
+        "desviacion": 1.03,
+        "primera": {
+          "n": 2,
+          "media": 8.53,
+          "minimo": 7.85,
+          "maximo": 9.21,
+          "desviacion": 0.96
+        },
+        "segunda": {
+          "n": 3,
+          "media": 9.18,
+          "minimo": 8.21,
+          "maximo": 10.5,
+          "desviacion": 1.18
+        }
+      }
+    }
+  ],
+  "procesos": [
+    {
+      "motor": "postgres",
+      "proveedor": "openai",
+      "segundos_proceso": {
+        "n": 5,
+        "media": 271.32,
+        "minimo": 228.1,
+        "maximo": 300.5,
+        "desviacion": 38.65
+      },
+      "segundos_resto": {
+        "n": 5,
+        "media": 12.6,
+        "minimo": 11.3,
+        "maximo": 13.5,
+        "desviacion": 0.81
+      }
+    },
+    {
+      "motor": "postgres",
+      "proveedor": "local",
+      "segundos_proceso": {
+        "n": 5,
+        "media": 162.2,
+        "minimo": 156.7,
+        "maximo": 173.3,
+        "desviacion": 6.44
+      },
+      "segundos_resto": {
+        "n": 5,
+        "media": 53.76,
+        "minimo": 50.4,
+        "maximo": 57.8,
+        "desviacion": 2.86
+      }
+    }
+  ],
+  "mediciones": [
+    {
+      "repeticion": 1,
+      "hora": "2026-12-12T11:42:45",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 300.5,
+      "segundos_embeddings": 112.2,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 37.3,
+      "segundos_indexacion": 25.5,
+      "segundos_bm25_aplicacion": 2.82,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 1,
+      "hora": "2026-12-12T11:42:45",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 300.5,
+      "segundos_embeddings": 43.4,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 47.9,
+      "segundos_indexacion": 22.7,
+      "segundos_bm25_aplicacion": 8.41,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 1,
+      "hora": "2026-12-12T11:48:01",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 159.9,
+      "segundos_embeddings": 37.1,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 12.8,
+      "segundos_indexacion": 11.5,
+      "segundos_bm25_aplicacion": 1.82,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 1,
+      "hora": "2026-12-12T11:48:01",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 159.9,
+      "segundos_embeddings": 12.1,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 20.2,
+      "segundos_indexacion": 14.2,
+      "segundos_bm25_aplicacion": 8.21,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 2,
+      "hora": "2026-12-12T11:50:56",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 298.1,
+      "segundos_embeddings": 104.9,
+      "segundos_crear_coleccion": 0.3,
+      "segundos_ingesta": 54.7,
+      "segundos_indexacion": 19.2,
+      "segundos_bm25_aplicacion": 8.24,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 2,
+      "hora": "2026-12-12T11:50:56",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 298.1,
+      "segundos_embeddings": 57.0,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 31.1,
+      "segundos_indexacion": 17.9,
+      "segundos_bm25_aplicacion": 1.6,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 2,
+      "hora": "2026-12-12T11:56:09",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 159.7,
+      "segundos_embeddings": 47.6,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 18.5,
+      "segundos_indexacion": 12.9,
+      "segundos_bm25_aplicacion": 7.85,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 2,
+      "hora": "2026-12-12T11:56:09",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 159.7,
+      "segundos_embeddings": 5.1,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 13.2,
+      "segundos_indexacion": 11.8,
+      "segundos_bm25_aplicacion": 1.23,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 3,
+      "hora": "2026-12-12T11:59:02",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 229.9,
+      "segundos_embeddings": 59.8,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 32.8,
+      "segundos_indexacion": 17.8,
+      "segundos_bm25_aplicacion": 2.84,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 3,
+      "hora": "2026-12-12T11:59:02",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 229.9,
+      "segundos_embeddings": 42.8,
+      "segundos_crear_coleccion": 0.2,
+      "segundos_ingesta": 45.9,
+      "segundos_indexacion": 18.0,
+      "segundos_bm25_aplicacion": 8.55,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 3,
+      "hora": "2026-12-12T12:03:08",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 156.7,
+      "segundos_embeddings": 36.3,
+      "segundos_crear_coleccion": 0.0,
+      "segundos_ingesta": 13.3,
+      "segundos_indexacion": 10.9,
+      "segundos_bm25_aplicacion": 1.45,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 3,
+      "hora": "2026-12-12T12:03:08",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 156.7,
+      "segundos_embeddings": 8.6,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 19.2,
+      "segundos_indexacion": 14.4,
+      "segundos_bm25_aplicacion": 8.84,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 4,
+      "hora": "2026-12-12T12:06:00",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 300.0,
+      "segundos_embeddings": 105.6,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 41.5,
+      "segundos_indexacion": 21.3,
+      "segundos_bm25_aplicacion": 8.79,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 4,
+      "hora": "2026-12-12T12:06:00",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 300.0,
+      "segundos_embeddings": 55.2,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 43.0,
+      "segundos_indexacion": 20.4,
+      "segundos_bm25_aplicacion": 1.58,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 4,
+      "hora": "2026-12-12T12:11:15",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 173.3,
+      "segundos_embeddings": 49.0,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 21.1,
+      "segundos_indexacion": 15.1,
+      "segundos_bm25_aplicacion": 9.21,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 4,
+      "hora": "2026-12-12T12:11:15",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 173.3,
+      "segundos_embeddings": 5.2,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 14.1,
+      "segundos_indexacion": 10.8,
+      "segundos_bm25_aplicacion": 1.17,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 5,
+      "hora": "2026-12-12T12:14:23",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 228.1,
+      "segundos_embeddings": 61.8,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 33.2,
+      "segundos_indexacion": 17.3,
+      "segundos_bm25_aplicacion": 1.59,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 5,
+      "hora": "2026-12-12T12:14:23",
+      "motor": "postgres",
+      "proveedor": "openai",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 228.1,
+      "segundos_embeddings": 42.1,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 38.5,
+      "segundos_indexacion": 21.5,
+      "segundos_bm25_aplicacion": 9.97,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 5,
+      "hora": "2026-12-12T12:18:27",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "titulo",
+      "posicion_en_la_ejecucion": 1,
+      "segundos_proceso": 161.4,
+      "segundos_embeddings": 34.8,
+      "segundos_crear_coleccion": 0.0,
+      "segundos_ingesta": 13.0,
+      "segundos_indexacion": 12.3,
+      "segundos_bm25_aplicacion": 1.48,
+      "textos_calculados": 0
+    },
+    {
+      "repeticion": 5,
+      "hora": "2026-12-12T12:18:27",
+      "motor": "postgres",
+      "proveedor": "local",
+      "representacion": "completo",
+      "posicion_en_la_ejecucion": 2,
+      "segundos_proceso": 161.4,
+      "segundos_embeddings": 9.9,
+      "segundos_crear_coleccion": 0.1,
+      "segundos_ingesta": 20.8,
+      "segundos_indexacion": 15.6,
+      "segundos_bm25_aplicacion": 10.5,
+      "textos_calculados": 0
+    }
+  ]
+}

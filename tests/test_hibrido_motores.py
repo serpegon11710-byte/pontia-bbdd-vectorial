@@ -1,8 +1,9 @@
-"""Pruebas de la búsqueda híbrida en los dos motores (entrega 8): el BM25 ve el estado actual de
-la colección (altas, cambios y bajas) y respeta los filtros de marca y de productos activos.
+"""Pruebas de la búsqueda híbrida en todos los motores (entregas 8 y 11): el texto ve el estado
+actual de la colección (altas, cambios y bajas) y respeta los filtros de marca y de productos activos.
 
-- BM25 en la aplicación: Qdrant y Chroma.
-- BM25 en el motor: solo Qdrant; Chroma da un error claro.
+- BM25 en la aplicación: Qdrant, Chroma y PostgreSQL.
+- Integrada en el motor: Qdrant ("motor") y PostgreSQL ("motor" con pg_search y "tsvector");
+  Chroma da un error claro.
 Usan una colección temporal (aurum__test__*) y un embedder falso.
 """
 
@@ -14,7 +15,10 @@ from aurum import almacen, config, datos, motores
 
 from conftest import motor_no_disponible, productos_falsos
 
-CASOS = [("qdrant", "aplicacion"), ("qdrant", "motor"), ("chroma", "aplicacion")]
+CASOS = [
+    ("qdrant", "aplicacion"), ("qdrant", "motor"), ("chroma", "aplicacion"),
+    ("postgres", "aplicacion"), ("postgres", "motor"), ("postgres", "tsvector"),
+]
 
 
 def _motor(nombre):
@@ -36,8 +40,7 @@ def entorno(request, embedder):
     motor.crear_coleccion(coleccion, embedder.dimension)
     motor.ingestar(coleccion, prods, embedder.codificar(textos), textos)
     yield motor, coleccion, bm25, prods
-    if motor.existe(coleccion):
-        motor.cliente.delete_collection(coleccion)
+    motor.borrar_coleccion(coleccion)
 
 
 def _hibrida(motor, coleccion, embedder, consulta, bm25, marca=None, top_k=10):

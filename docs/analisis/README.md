@@ -5,7 +5,7 @@ Qué se comparó, con qué método y qué salió. Los números de calidad están
 | Documento | Contenido |
 |---|---|
 | [Metodología](metodologia.md) | Configuraciones comparadas, pruebas, métricas, calibración de duplicados y orden de ejecución |
-| [Por motor](por-motor.md) | Qdrant frente a Chroma: calidad, fidelidad del índice, latencia, eventos y filtros |
+| [Por motor](por-motor.md) | Qdrant, Chroma y PostgreSQL: calidad, fidelidad del índice, latencia, eventos y filtros |
 | [Por parámetro](por-parametro.md) | Representación textual, regla de duplicados y búsqueda híbrida (dónde calcular el BM25) |
 | [Modelo local frente a cloud](local-vs-cloud.md) | `multilingual-e5-small` en CPU frente a OpenAI `text-embedding-3-small` |
 | [Conclusiones](../conclusiones.md) | La configuración recomendada y su `config.toml` |
@@ -39,7 +39,7 @@ Qué se comparó, con qué método y qué salió. Los números de calidad están
   - **Denso:** el vecino más próximo en la base de datos vectorial.
   - **BM25** (el de la aplicación) y **BM25 de Qdrant:** solo texto. El de Qdrant reduce las palabras a su raíz en español.
   - **Híbrido:** fusiona con RRF el ranking denso y el de BM25 (`k = 60`, 50 candidatos de cada uno). En el **híbrido · aplicación**, el BM25 y la fusión se calculan en Python; en el **híbrido · integrado**, los hace Qdrant en una sola consulta. Comparación completa: [Por parámetro](por-parametro.md#búsqueda-híbrida).
-- **Los dos motores dan la misma calidad.** Denso y BM25 son idénticos en Qdrant y en Chroma, en las 4 combinaciones. El híbrido de la aplicación difiere como mucho en 0,012 ([Por motor](por-motor.md#calidad)). Chroma no tiene híbrido integrado.
+- **Los dos motores dan la misma calidad.** Denso y BM25 son idénticos en Qdrant y en Chroma, en las 4 combinaciones. El híbrido de la aplicación difiere como mucho en 0,012 ([Por motor](por-motor.md#calidad)). Chroma no tiene híbrido integrado. PostgreSQL, añadido después, da la misma calidad densa; sus tablas están en [Por motor](por-motor.md#postgresql).
 - **En negrita, la configuración recomendada** ([Conclusiones](../conclusiones.md)). Con 8 consultas empata con el híbrido de la aplicación y tarda lo mismo que el denso.
 - **«Top-10 con juicio»** es la fracción de los resultados que tiene juicio de relevancia. El resto cuenta como irrelevante, así que las métricas son una cota inferior.
 - **Con 8 consultas, una sola mueve la media unas 0,04:** las diferencias pequeñas no son concluyentes.
@@ -92,22 +92,25 @@ Con la búsqueda exacta como oráculo, el índice queda descartado en todas las 
 Todas las configuraciones, en el orden de la [metodología](metodologia.md#5-orden-de-ejecución). Las órdenes se lanzan como explica [Instalación](../instalacion/README.md#cómo-se-ejecutan-las-órdenes); aquí, en el equipo:
 
 ```bash
-# Para cada motor (qdrant, chroma) y proveedor (openai, local):
+# Para cada motor (qdrant, chroma, postgres) y proveedor (openai, local):
 python -m aurum ingestar --recrear --motor qdrant --proveedor openai   # catálogo inicial (embeddings de la caché)
 python -m aurum evaluar            --motor qdrant --proveedor openai   # calidad, fidelidad y latencia
-python -m aurum hibrido            --motor qdrant --proveedor openai   # BM25, denso e híbridos (aplicación y, en Qdrant, integrado)
+python -m aurum hibrido            --motor qdrant --proveedor openai   # BM25, denso e híbridos (aplicación y los integrados del motor)
 python -m aurum eventos            --motor qdrant --proveedor openai --representacion completo   # y titulo
 python -m aurum duplicados         --motor qdrant --proveedor openai --representacion completo
 python -m aurum resultados         --motor qdrant --proveedor openai --representacion completo
 
 # Después, una vez:
-python scripts/medir_latencia.py                                      # latencia de los dos motores en la misma sesión
+python scripts/medir_latencia.py --motores qdrant chroma              # latencia en la misma sesión (latencia_motores.json)
+python scripts/medir_latencia.py --motores qdrant chroma postgres     # ídem, con PostgreSQL (latencia_motores__postgres.json)
+python scripts/medir_filtro_postgres.py                               # filtro de marca en PostgreSQL (con la ingesta hecha)
 python scripts/analizar_errores.py --proveedor openai --representacion completo   # nDCG por consulta y top-10 con etiquetas
 uv run --with matplotlib python scripts/graficas_comparativa.py       # docs/img/comparativa_ndcg.png y comparativa_latencia.png
 uv run --with matplotlib python scripts/grafica_hibrida.py            # docs/img/comparativa_hibrida.png y latencia_hibrida.png
 
 # Tiempos de ingesta repetidos (unos 75 min: reingesta desde cero 5 veces cada configuración):
 python scripts/medir_tiempos.py --repeticiones 5                      # resultados/experimentos/tiempos_ingesta.json
+python scripts/medir_tiempos.py --repeticiones 5 --motores postgres --salida tiempos_ingesta__postgres.json
 uv run --with matplotlib python scripts/grafica_tiempos.py            # docs/img/tiempos_ingesta.png
 
 # Reordenación con cross-encoder, representación completo (horas en CPU con el modelo fuerte;
@@ -137,6 +140,7 @@ resultados/
 │                                     resultados_busqueda__<busqueda>.csv y consultas_filtradas__<busqueda>.json
 │                                     por búsqueda (densa, hibrida-aplicacion, hibrida-motor)
 ├── chroma__<proveedor>__<repr>/   ← lo mismo en Chroma
+├── postgres__<proveedor>__<repr>/ ← lo mismo en PostgreSQL
 └── experimentos/                  ← detalle de cada ejecución (JSON)
 ```
 
@@ -148,16 +152,18 @@ Formato de los JSON de `experimentos/`. Ojo: `por_consulta` es un **diccionario*
 | `tiempos_ingesta.json` | Mediciones repetidas de la ingesta (`scripts/medir_tiempos.py`): `repeticiones`, `orden`, `cache_completa`, `entorno` por motor; `configuraciones` (lista por motor, proveedor y representación: cada medida con `n`, `media`, `minimo`, `maximo`, `desviacion` y lo mismo separado en `primera` y `segunda` posición de su ejecución); `procesos` (`segundos_proceso` y `segundos_resto` por motor y proveedor); `mediciones` (cada repetición) |
 | `evaluacion__<coleccion>.json` | `media` (`ndcg_at_10`, `recall_at_10`, `mrr_at_10`, `juzgados_en_top10`); `por_consulta`: `{query_id: {consulta, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10, recuperados}}`, con `recuperados` = lista ordenada de `product_id`; `fidelidad_ann`; `latencia`; `configuracion`; `entorno` |
 | `evaluacion__bm25__<representacion>.json` | `media`, `por_consulta` (mismo formato) y `configuracion` |
-| `hibrido__<coleccion>.json` | `configuracion` (con `k_rrf`, `candidatos_por_ranking` y `bm25_evaluados`); `media`: `{bm25, denso, hibrido}`, más `bm25_motor` e `hibrido_motor` en Qdrant; `barrido_k_rrf` y, en Qdrant, `barrido_k_rrf_motor`; `frente_al_denso`; `por_consulta`: `{query_id: {consulta, ndcg_<sistema>, solape_denso_bm25_top10}}`; `latencia_ms`: `{hibrido, hibrido_motor: {p50, p95, mediciones}, construccion_indice_bm25_aplicacion_s}`; `entorno` |
+| `hibrido__<coleccion>.json` | `configuracion` (con `k_rrf`, `candidatos_por_ranking` y `bm25_evaluados`); `media`: `{bm25, denso, hibrido}`, más `bm25_motor` e `hibrido_motor` en Qdrant; `barrido_k_rrf` y, en Qdrant, `barrido_k_rrf_motor`; `frente_al_denso`; `por_consulta`: `{query_id: {consulta, ndcg_<sistema>, solape_denso_bm25_top10}}`; `latencia_ms`: `{hibrido, hibrido_motor: {p50, p95, mediciones}, construccion_indice_bm25_aplicacion_s}`; `entorno`. En PostgreSQL hay además las claves de la variante `tsvector` (`bm25_tsvector`, `hibrido_tsvector`) |
 | `comparativa_hibrida__[<motor>__]<proveedor>.json` | **Lista**: `{motor, proveedor, representacion, sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, con `sistema` = `bm25`, `denso` o `hibrido` |
 | `reordenacion__<coleccion>.json` | `configuracion` (con `modelos_reordenacion`, `candidatos`, `barrido_candidatos` y `max_longitud`); `media`: `{busqueda: {base, <modelo>}}` con `busqueda` = `densa`, `hibrida-aplicacion` y, en Qdrant, `hibrida-motor`; `frente_a_la_base` (consultas que mejoran, empeoran o quedan igual); `barrido_candidatos`: `{busqueda: {modelo: [{candidatos, ndcg_at_10, …}]}}`; `por_consulta`: `{busqueda: {query_id: {consulta, ndcg_base, ndcg_<modelo>}}}`; `latencia_ms`: `{reordenacion: {densa: {modelo: {p50, p95, mediciones}}}, carga_modelo_s, que_mide}`; `entorno` |
 | `comparativa_reordenacion__[<motor>__]<proveedor>.json` | **Lista**: `{motor, proveedor, representacion, busqueda, sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, con `sistema` = el modelo o `base` |
 | `comparativa__[chroma__]<proveedor>.json` | **Lista** de sistemas: `{sistema, ndcg_at_10, recall_at_10, mrr_at_10, juzgados_en_top10}`, más `fidelidad_ann`, `p50_ms` y `p95_ms` en los densos |
 | `comparativa_8_configuraciones.json`, `latencia_motores.json` | Resumen de las 8 configuraciones y latencia de los dos motores en la misma sesión |
+| `latencia_motores__postgres.json`, `tiempos_ingesta__postgres.json` | Mismo formato que los anteriores, con PostgreSQL |
+| `filtro_postgres__<coleccion>.json` | Por escenario (`planificador`, `hnsw_forzado`), modo de `iterative_scan` y tipo de marca (propia o ajena): resultados devueltos, listas vacías, coincidencia con la exacta, latencia y plan de la consulta |
 | `eventos__<coleccion>.json` | Recuentos, `idempotente`, `operaciones` por tipo, `verificacion` (lista: `sequence`, `tipo`, `product_id`, `visible_por_id_ms`, `visible_por_busqueda_ms`, `visible_hibrida_aplicacion_ms`, `visible_hibrida_aplicacion_otro_proceso_ms` y, en Qdrant, `visible_hibrida_motor_ms`) y `fallos_de_visibilidad` |
 | `duplicados__<coleccion>.json` | `regla_elegida`, `delta_lexico`, `reglas_calibradas_en_desarrollo` (por regla: `umbral`, TP/FP/FN/TN, `precision`, `recall`, `f1`, `errores`, `barrido`), `casos_desarrollo` y `casos_evaluacion` |
 
-`<coleccion>` es `aurum__<proveedor>__<representacion>` en Qdrant y `chroma__aurum__<proveedor>__<representacion>` en Chroma.
+`<coleccion>` es `aurum__<proveedor>__<representacion>` en Qdrant `chroma__aurum__<proveedor>__<representacion>` en Chroma y `postgres__aurum__<proveedor>__<representacion>` en PostgreSQL.
 
 ```python
 import json

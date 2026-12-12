@@ -246,7 +246,7 @@ def evaluar(args) -> int:
         elegida = _busqueda_configurada()
         principal = {**res["media"], "latencia": res["latencia"]}
         bm25_final = elegida.split("-", 1)[1] if elegida != "densa" else None
-        if bm25_final and (bm25_final == "aplicacion" or motor.bm25_integrado):
+        if bm25_final and bm25_final in motor.modos_bm25():
             textos_dev = dict(zip(consultas.query_id, consultas.query_text))
             rec_final = {q: [r.product_id for r in motor.buscar_hibrido(nombre, v, textos_dev[q], top_k, bm25=bm25_final)] for q, v in vec_dev.items()}
             t_final = []
@@ -316,8 +316,9 @@ def hibrido(args) -> int:
     """Entregas 6 y 8: BM25, denso e híbrido (RRF) con las mismas consultas, candidatos y métricas.
 
     Desde la entrega 8 el BM25 se calcula sobre el estado actual de la colección, no sobre el CSV:
-    - bm25 / hibrido: BM25 y fusión en la aplicación (Qdrant y Chroma).
-    - bm25_motor / hibrido_motor: BM25 y fusión dentro de Qdrant (solo Qdrant).
+    - bm25 / hibrido: BM25 y fusión en la aplicación (todos los motores).
+    - bm25_motor / hibrido_motor: BM25 y fusión dentro del motor (Qdrant; PostgreSQL con pg_search).
+    - bm25_tsvector / hibrido_tsvector: búsqueda de texto de PostgreSQL y fusión en SQL (solo PostgreSQL).
     Se evalúa sobre el catálogo inicial (antes de los eventos), que es el que tiene juicios.
     """
     motor = motores.crear(args.motor)
@@ -326,8 +327,8 @@ def hibrido(args) -> int:
     cfg = config.cargar()
     top_k, h = cfg["busqueda"]["top_k"], cfg["hibrido"]
     emb = embeddings.crear(args.proveedor)
-    modos_bm25 = ["aplicacion"] + (["motor"] if motor.bm25_integrado else [])
-    sufijo_modo = {"aplicacion": "", "motor": "_motor"}
+    modos_bm25 = motor.modos_bm25()
+    sufijo_modo = {m: "" if m == "aplicacion" else f"_{m}" for m in modos_bm25}
     filas = []
 
     for rep in args.representaciones:
@@ -381,7 +382,10 @@ def hibrido(args) -> int:
         latencia["documentos_indice_bm25_aplicacion"] = len(indice)
         latencia["que_mide"] = {
             "hibrido": "BM25 de la aplicación (índice ya construido) + búsqueda del vector en el motor + fusión RRF en Python",
-            "hibrido_motor": "una sola consulta a Qdrant: BM25 del índice de texto + vector, fusionados por Qdrant",
+            **{
+                f"hibrido{sufijo_modo[m]}": f"una sola consulta a {motor.nombre}: {motor.descripcion_bm25[m]} + vector, fusionados por el motor"
+                for m in motor.bm25_motor
+            },
         }
 
         salida = {
@@ -395,12 +399,12 @@ def hibrido(args) -> int:
                 "candidatos_por_ranking": h["candidatos"],
                 "bm25_evaluados": modos_bm25,
                 "bm25_aplicacion": "Okapi BM25 (k1=1,5, b=0,75) sin raíz de palabras, sobre la payload de la colección",
-                "bm25_motor": f"índice de texto de Qdrant con puntuación BM25 (k=1,2, b=0,75 por defecto), raíz en {h['idioma_motor']}" if motor.bm25_integrado else None,
-                "orden_en_empate": "aplicación: denso, después BM25; motor: el de Qdrant",
+                "bm25_motor": motor.descripcion_bm25.get("motor"),
+                **({"texto_tsvector": motor.descripcion_bm25["tsvector"]} if "tsvector" in motor.bm25_motor else {}),
+                "orden_en_empate": "aplicación y PostgreSQL: mejor posición y, a igualdad, el denso; Qdrant: el suyo",
             },
             "media": {s: r["media"] for s, r in res.items()},
-            "barrido_k_rrf": barridos["aplicacion"],
-            **({"barrido_k_rrf_motor": barridos["motor"]} if "motor" in barridos else {}),
+            **{f"barrido_k_rrf{sufijo_modo[m]}": barridos[m] for m in modos_bm25},
             "frente_al_denso": {s: _frente_al_denso(res, s) for s in res if s != "denso"},
             "por_consulta": por_consulta,
             "latencia_ms": latencia,
@@ -475,7 +479,7 @@ def eventos(args) -> int:
     # Los DELETE no traen texto: se busca con el texto que tenía en el catálogo original.
     # La híbrida con el BM25 en la aplicación se comprueba de dos formas: con el índice que la
     # aplicación reconstruye tras sus escrituras y con uno nuevo leído de la colección (otro proceso).
-    modos_bm25 = ["aplicacion"] + (["motor"] if motor.bm25_integrado else [])
+    modos_bm25 = motor.modos_bm25()
     otro_proceso = motores.crear(motor.nombre)
     verificacion = []
     for f in ev.to_dict("records"):
@@ -665,7 +669,7 @@ def duplicados(args) -> int:
 
 
 def _busqueda_configurada() -> str:
-    """Etiqueta de la búsqueda elegida en config.toml: densa, hibrida-aplicacion o hibrida-motor."""
+    """Etiqueta de la búsqueda elegida en config.toml: densa, hibrida-aplicacion, hibrida-motor o hibrida-tsvector."""
     cfg = config.cargar()
     return "densa" if cfg["busqueda"]["modo"] == "densa" else f"hibrida-{cfg['hibrido']['bm25']}"
 

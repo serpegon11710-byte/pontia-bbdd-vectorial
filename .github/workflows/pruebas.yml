@@ -1,10 +1,10 @@
-# Pruebas automáticas (entregas 4 y 5): las de tests/ en cada push a main, en cada pull request
-# y a mano desde la pestaña Actions. Qdrant y Chroma se levantan como contenedores de servicio,
-# con las mismas versiones que docker-compose.yml. Las pruebas usan un embedder falso: no
+# Pruebas automáticas (entregas 4, 5 y 11): las de tests/ en cada push a main, en cada pull request
+# y a mano desde la pestaña Actions. Qdrant, Chroma y PostgreSQL se levantan como contenedores de
+# servicio, con las mismas versiones que docker-compose.yml. Las pruebas usan un embedder falso: no
 # necesitan clave de OpenAI, ni el modelo local, ni la carpeta datos/ (las que la leen se saltan).
 #
 # Se ejecutan una vez por motor seleccionado (AURUM_MOTOR): el seleccionado tiene que responder
-# (si no, sus pruebas terminan en error); el otro también está levantado y se prueba igualmente.
+# (si no, sus pruebas terminan en error); los otros también están levantados y se prueban igualmente.
 name: Pruebas
 
 on:
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        motor: [qdrant, chroma]
+        motor: [qdrant, chroma, postgres]
     env:
       AURUM_MOTOR: ${{ matrix.motor }}
 
@@ -34,6 +34,21 @@ jobs:
         image: chromadb/chroma:1.5.9
         ports:
           - 8000:8000
+      postgres:
+        image: paradedb/paradedb:0.28.0-pg17
+        env:
+          POSTGRES_USER: aurum
+          POSTGRES_PASSWORD: aurum
+          POSTGRES_DB: aurum
+        ports:
+          - 5432:5432
+        # El trabajo no empieza hasta que PostgreSQL acepta conexiones.
+        options: >-
+          --shm-size 1g
+          --health-cmd "pg_isready -U aurum -d aurum"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
 
     steps:
       - uses: actions/checkout@v5

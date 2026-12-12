@@ -1,4 +1,8 @@
-# Análisis por motor: Qdrant y Chroma
+# Análisis por motor: Qdrant, Chroma y PostgreSQL
+
+Primero se comparan las dos bases de datos vectoriales, Qdrant y Chroma. [PostgreSQL con pgvector](#postgresql) se añadió después (entrega 11), con los mismos datos y vectores.
+
+## Qdrant y Chroma
 
 Se compararon dos bases de datos vectoriales con **los mismos vectores** (de la caché de embeddings) y **los mismos parámetros de HNSW** (`m = 16`, `ef_construct = 128`, `ef` de búsqueda 128, métrica coseno). Así, las diferencias de calidad solo pueden venir del índice o de cómo cada motor aplica los filtros, y las de tiempo, del motor y de su cliente.
 
@@ -100,3 +104,79 @@ Con los mismos vectores y el mismo índice, los dos motores dan la misma calidad
 - Es el único que integra la búsqueda híbrida, con la latencia de la densa.
 
 Es el motor de la configuración recomendada.
+
+## PostgreSQL
+
+PostgreSQL 17.12 con pgvector 0.8.7 y pg_search 0.28.0, en Docker ([Instalar PostgreSQL](../instalacion/postgres.md)). Mismos vectores, mismos parámetros de HNSW y mismo protocolo. Se prueba porque existe como servicio gestionado; qué funciona en cada caso está en la [bitácora de la entrega 11](../desarrollo/entrega-11-postgresql.md#qué-se-compara). Nada se ha probado fuera del equipo local.
+
+La configuración recomendada no cambia: es la de la actividad, con bases de datos vectoriales.
+
+### Calidad
+
+La búsqueda densa es idéntica a la de Qdrant y Chroma: nDCG@10 0,580 y 0,625 con OpenAI (`titulo` y `completo`), 0,540 y 0,526 con el modelo local. Fidelidad del HNSW: 1,000 salvo en local · `completo` (0,996).
+
+| Configuración (nDCG@10) | Híbrida · aplicación | Integrada · pg_search | Integrada · `tsvector` | Integrada en Qdrant | Solo pg_search | Solo `tsvector` |
+|---|---|---|---|---|---|---|
+| OpenAI · `titulo` | 0,619 | 0,649 | 0,647 | 0,648 | 0,653 | 0,631 |
+| OpenAI · `completo` | 0,662 | 0,645 | 0,645 | 0,650 | 0,639 | 0,563 |
+| local · `titulo` | 0,645 | 0,660 | 0,654 | 0,654 | 0,653 | 0,631 |
+| local · `completo` | 0,589 | 0,626 | 0,613 | 0,645 | 0,639 | 0,563 |
+
+- Las dos integradas quedan cerca de la de Qdrant. Las diferencias son del orden de lo que mueve una sola consulta.
+- **Sola, la búsqueda de texto de PostgreSQL es peor que BM25 con textos largos** (0,563 frente a 0,639 en `completo`): `ts_rank` no pondera como BM25. Al fusionarla con los vectores, la diferencia casi desaparece.
+- La híbrida de la aplicación usa el mismo BM25 en Python que en los otros motores, y da los mismos valores que con Chroma.
+
+### Latencia
+
+Los tres motores, medidos en la misma sesión y alternando el orden (`scripts/medir_latencia.py`, `resultados/experimentos/latencia_motores__postgres.json`). Búsqueda densa top-10, p50 / p95:
+
+| Proveedor · representación | Qdrant | Chroma | PostgreSQL |
+|---|---|---|---|
+| OpenAI · `titulo` | 33 / 59 ms | 305 / 470 ms | 19 / 35 ms |
+| OpenAI · `completo` | 33 / 62 ms | 293 / 426 ms | 18 / 33 ms |
+| local · `titulo` | 32 / 55 ms | 314 / 479 ms | 18 / 33 ms |
+| local · `completo` | 34 / 52 ms | 336 / 537 ms | 19 / 40 ms |
+
+PostgreSQL responde en algo más de la mitad del tiempo que Qdrant. La medida incluye el cliente: Qdrant y Chroma se consultan por HTTP y PostgreSQL por su protocolo binario. Las cifras de esta sesión no se mezclan con las de [la medición anterior](#latencia), hecha solo con los dos primeros.
+
+La híbrida tarda en PostgreSQL, por consulta (p50): 23–34 ms con el BM25 en la aplicación, 44–54 ms con pg_search y 24–44 ms con `tsvector`.
+
+### El filtro de marca en PostgreSQL
+
+pgvector aplica el filtro **después** de recorrer el índice HNSW. Con `hnsw.iterative_scan = off`, su valor por defecto, una consulta filtrada que pase por el índice puede devolver **menos resultados de los pedidos, o ninguno, sin dar error**. Con los vectores de OpenAI, top-10, forzando el uso del HNSW:
+
+| `iterative_scan` | Consultas con su marca (4) | Consultas con otra marca (12) |
+|---|---|---|
+| `off` | 29 de 40 resultados | 3 de 120; 11 listas vacías |
+| `strict_order` (el usado) | 40 de 40 | 120 de 120 |
+| `relaxed_order` | 40 de 40 | 120 de 120 |
+
+Con el índice B-tree de la marca, el planificador no usa el HNSW para estas consultas: lee los productos de la marca y hace una búsqueda exacta, y los tres modos aciertan todo. Detalle y método en la [bitácora](../desarrollo/entrega-11-postgresql.md#el-filtro-de-marca-y-el-recorrido-iterativo).
+
+### Ingesta, tamaño y operación
+
+Ingesta desde cero con la caché llena, media de 5 repeticiones, en segundos, para `titulo` / `completo`:
+
+| Motor · modelo | Escritura | Indexación |
+|---|---|---|
+| Qdrant · OpenAI | 57 / 65 | 9 / 13 |
+| Chroma · OpenAI | 69 / 87 | 0,1 / 0,2 (no la expone) |
+| PostgreSQL · OpenAI | 35 / 46 | 20 / 21 |
+| Qdrant · local | 14 / 34 | 9 / 14 |
+| Chroma · local | 54 / 72 | 0,1 / 0,2 (no la expone) |
+| PostgreSQL · local | 13 / 20 | 11 / 14 |
+
+Qdrant y Chroma se midieron en la [entrega 9](../desarrollo/entrega-9-mediciones-de-tiempo.md) y PostgreSQL en otra sesión, en la que además leer los vectores de la caché (que no depende del motor) fue mucho más lento. Las diferencias pequeñas entre sesiones no son concluyentes.
+
+| Aspecto | PostgreSQL |
+|---|---|
+| Imagen del servidor | 1,59 GB (Qdrant 286 MB, Chroma 826 MB); incluye PostgreSQL, pgvector, pg_search y otras extensiones |
+| Índice HNSW de 15.000 productos | 117 MB con 1.536 dimensiones; 29 MB con 384 |
+| Tabla con sus índices | 255–293 MB con OpenAI; 72–112 MB en local |
+| Índice de pg_search / GIN de `tsvector` (`completo`) | 11 MB / 10 MB |
+| Estado de indexación | `CREATE INDEX` vuelve cuando el índice está completo |
+| Búsqueda exacta integrada | Sí, desactivando el recorrido de índices en la consulta |
+
+Dos ajustes imprescindibles, que no se notan en la calidad:
+- **Los vectores, dentro de la fila** (`SET STORAGE PLAIN`). Si no, con 1.536 dimensiones el planificador no usa el HNSW y la búsqueda densa pasa de 18 a 208 ms.
+- **Memoria compartida para construir el HNSW** (`shm_size: 1g` en Docker).

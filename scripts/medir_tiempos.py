@@ -21,9 +21,10 @@ Los embeddings salen de la caché: si alguna repetición tuvo que calcular texto
 porque ese tiempo no es comparable con los demás.
 
 Uso:
-    python scripts/medir_tiempos.py [--repeticiones 5] [--motores qdrant chroma] [--proveedores openai local]
+    python scripts/medir_tiempos.py [--repeticiones 5] [--motores qdrant chroma] [--proveedores openai local] [--salida tiempos_ingesta.json]
 
-Salida: resultados/experimentos/tiempos_ingesta.json
+Salida: resultados/experimentos/tiempos_ingesta.json (entrega 9, Qdrant y Chroma) o la de --salida
+(entrega 11: tiempos_ingesta__postgres.json).
 """
 
 from __future__ import annotations
@@ -88,9 +89,11 @@ def una_ingesta(motor: str, proveedor: str, orden: list[str]) -> tuple[float, in
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repeticiones", type=int, default=5)
-    ap.add_argument("--motores", nargs="+", default=["qdrant", "chroma"])
+    ap.add_argument("--motores", nargs="+", default=["qdrant", "chroma"], choices=motores.MOTORES)
     ap.add_argument("--proveedores", nargs="+", default=["openai", "local"])
+    ap.add_argument("--salida", default=SALIDA.name, help=f"fichero en resultados/experimentos/ (por defecto, {SALIDA.name})")
     args = ap.parse_args()
+    salida = EXPERIMENTOS / args.salida
 
     filas: list[dict] = []
     inicio = datetime.now().isoformat(timespec="seconds")
@@ -151,7 +154,8 @@ def main() -> int:
             procesos.append({"motor": motor, "proveedor": proveedor, "segundos_proceso": resumen(proceso), "segundos_resto": resumen(resto)})
 
     cache_completa = all(x["textos_calculados"] == 0 for x in filas)
-    salida = {
+    destino = salida
+    resumen_json = {
         "que_mide": (
             "Ingesta desde cero (ingestar --recrear) repetida; embeddings desde la caché. "
             "segundos_embeddings: leer o calcular los vectores; segundos_crear_coleccion: borrar y crear la "
@@ -172,8 +176,8 @@ def main() -> int:
         "mediciones": filas,
     }
     EXPERIMENTOS.mkdir(parents=True, exist_ok=True)
-    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Escrito {SALIDA.relative_to(RAIZ)} · caché completa: {cache_completa}")
+    destino.write_text(json.dumps(resumen_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Escrito {destino.relative_to(RAIZ)} · caché completa: {cache_completa}")
     return 0
 
 
