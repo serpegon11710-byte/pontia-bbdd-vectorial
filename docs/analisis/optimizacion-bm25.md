@@ -109,4 +109,4 @@ Nada de esto está en la aplicación. Si hubiera que quedarse con el BM25 en Pyt
 - La primera consulta se mide con un cliente nuevo dentro del mismo proceso, con el servidor ya en marcha: no incluye arrancar Python ni importar librerías.
 - El arranque con índice guardado no se midió entero: es la carga del fichero más la comprobación.
 - El índice en disco se guarda con `pickle`, que solo debe leerse de ficheros propios.
-- Con 15.000 productos. Cómo crece con el catálogo queda sin medir.
+- Con 15.000 productos. Cómo crece con el catálogo, en [Cómo crecen los tiempos](escala.md).

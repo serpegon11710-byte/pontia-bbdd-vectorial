@@ -157,7 +157,8 @@ Una prueba automática comprueba, en GitHub Actions, que esta transcripción coi
 
 ## Qué cambiaría al crecer el catálogo
 
-- **Índice y memoria.** Con millones de vectores, HNSW sí pierde precisión: habría que vigilar la fidelidad frente a la búsqueda exacta sobre una muestra fija y ajustar `ef` y `m`. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector): cuantización, vectores en disco o un modelo de menor dimensión.
+- **Latencia y arranque.** Medido hasta 150.000 productos ([Cómo crecen los tiempos](analisis/escala.md)): la híbrida integrada de Qdrant pasa de 35 a 60 ms y la de la aplicación, de 68 a 338 ms, con más de un minuto de arranque por proceso. El BM25 tiene que estar en el motor.
+- **Índice y memoria.** Con millones de vectores, HNSW sí puede perder precisión: habría que vigilar la fidelidad frente a la búsqueda exacta sobre una muestra fija y ajustar `ef` y `m`. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector): cuantización, vectores en disco o un modelo de menor dimensión.
 - **Ingesta.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id`. Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias, sin cortar el servicio.
 - **Coste de los embeddings.** Con millones de fichas, la caché por texto y los lotes pasan a ser imprescindibles, y un modelo local en GPU puede salir más barato que la API.
 - **Evaluación.** Ampliar los juicios de relevancia (también para las altas nuevas) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.

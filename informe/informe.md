@@ -145,6 +145,7 @@ El detalle de cada una está en los anexos.
 - **PostgreSQL con pgvector** (anexo F). Misma calidad densa y menos latencia en local; el filtro de marca exige activar un ajuste. Alternativa viable si pesa usar un servicio gestionado.
 - **OpenSearch** (anexo G). Misma calidad densa, latencia menor que la de Qdrant en local y filtro sin ajustes; es el que más memoria y disco ocupa. Alternativa viable si ya se usa para la búsqueda de texto.
 - **Optimizar el BM25 de la aplicación** (anexo H). Sin cambiar el ranking, el arranque y las actualizaciones mejoran mucho; la consulta baja poco (de 75 a 65 ms) y sigue lejos de la integrada (34 ms).
+- **Crecimiento del catálogo** (anexo I). Con diez veces más productos, la híbrida integrada de Qdrant pasa de 35 a 60 ms y la de la aplicación, de 68 a 338 ms.
 
 ## 11. Decisión recomendada para Aurum Market
 
@@ -170,8 +171,9 @@ El `config.toml` de esta configuración, que es el que trae el repositorio, est�
 
 ## 12. Qué cambiaría al crecer el catálogo
 
-- **Índice y memoria.** Con 15.000 vectores, HNSW no pierde precisión; con millones, sí. Habría que vigilar la fidelidad frente a búsqueda exacta sobre una muestra fija y ajustar `hnsw_ef` y `m` con esa medida. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector), cuantización escalar a int8 con re-puntuación, vectores en disco o un modelo de menor dimensión.
-- **Ingesta y cambios.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id`. Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias de Qdrant, sin cortar el servicio.
+- **Latencia y arranque** (anexo I, medido hasta 150.000). La búsqueda híbrida tiene que ir integrada en el motor: con el BM25 en la aplicación, la latencia se multiplica por cinco y cada proceso tarda más de un minuto en estar listo.
+- **Índice y memoria.** HNSW no pierde precisión con 15.000 vectores ni con 150.000 copias artificiales; con millones de productos, sí puede. Habría que vigilar la fidelidad frente a búsqueda exacta sobre una muestra fija y ajustar `hnsw_ef` y `m` con esa medida. Para contener la memoria (1.536 dimensiones × 4 bytes ≈ 6 KB por vector), cuantización escalar a int8 con re-puntuación, vectores en disco o un modelo de menor dimensión.
+- **Ingesta y cambios.** Pasar de recargas completas a un flujo incremental de eventos, que ya es idempotente por `record_id` (cargar 150.000 productos cuesta de 9 a 21 minutos según el motor). Para cambiar de modelo, construir una colección nueva en paralelo y conmutar con un alias de Qdrant, sin cortar el servicio.
 - **Coste de los embeddings.** Recalcular millones de fichas con una API tiene un coste real: la caché por texto y la codificación por lotes pasan a ser imprescindibles, y un modelo local en GPU puede salir más barato.
 - **Evaluación.** Ocho consultas no bastan para decidir entre configuraciones parecidas. Con más tráfico, ampliar el conjunto de juicios (también para las altas nuevas, que a fecha de este informe no los tienen) y recalibrar periódicamente el umbral de duplicados, porque la distribución de scores cambia con el catálogo.
 - **Filtros.** Mantener índices de payload sobre los campos filtrables y, si los filtros se vuelven muy selectivos, comprobar que el HNSW filtrado sigue encontrando suficientes candidatos (en pgvector, con `iterative_scan`; anexo F).
@@ -496,3 +498,25 @@ La híbrida con el BM25 en la aplicación tarda casi el doble que la integrada y
 - **No está en la aplicación.** Haría falta saber cuándo caduca el índice guardado (el recuento no basta, porque una actualización no lo cambia) y avisar a los demás procesos de cada escritura.
 
 **Decisión.** No cambia la recomendación: la híbrida integrada no necesita nada de esto. Si hubiera que quedarse con el BM25 en la aplicación, compensa guardar el índice y actualizarlo por documento.
+
+## Anexo I. Cómo crecen los tiempos con el catálogo
+
+Se midió la búsqueda con 1.500, 15.000 y 150.000 productos en los cuatro motores, con OpenAI · `completo`. Los 150.000 son el catálogo y 9 copias con el vector perturbado: **datos artificiales, para medir tiempos, no calidad**. La aplicación no cambia.
+
+![Latencia por motor y tamaño del catálogo](../docs/img/escala_latencia.png)
+
+| Latencia p50 (ms), de 15.000 a 150.000 | Qdrant | Chroma | OpenSearch | PostgreSQL |
+|---|---|---|---|---|
+| Densa sola | 33 → 61 | 300 → 1.526 | 22 → 27 | 17 → 95 |
+| Híbrida en la aplicación, sin optimizar | 68 → 338 | 339 → 1.834 | 57 → 274 | 44 → 363 |
+| Híbrida en la aplicación, optimizada | 66 → 336 | 344 → 1.714 | 68 → 233 | 35 → 299 |
+| **Híbrida integrada** | **35 → 60** | — | **35 → 48** | **49 → 156** |
+
+- **La integrada crece mucho menos.** La híbrida de la aplicación multiplica su latencia por cinco en Qdrant, y optimizarla (índice incremental, paralelo y filtros) no lo arregla.
+- **La aplicación además tarda en arrancar.** Con 150.000 productos, cada proceso necesita de 64 a 81 s para construir su índice BM25, que ocupa 2,1 GB (de 12 a 14 s si se carga guardado de disco).
+- **Con vocabulario creciente** (316.680 palabras en lugar de 86.534, según la ley de Heaps) las conclusiones son las mismas.
+- **Con filtro de marca** la búsqueda no se encarece en ningún motor, y el índice vectorial conserva una fidelidad de 1,000 frente a la búsqueda exacta (0,999 en un solo caso, OpenSearch con 15.000).
+
+**Decisión.** No cambia la recomendación. Si el catálogo creciera y la latencia pesara más que la memoria, habría que volver a comparar con OpenSearch: algo más rápido a 150.000, con 4,6 GiB de memoria frente a 1,4 de Qdrant.
+
+*Los 150.000 se midieron una sola vez, en un equipo de 16 GB con la memoria justa. Entre dos pasadas de los tamaños pequeños, las medianas varían hasta un 21 %.*

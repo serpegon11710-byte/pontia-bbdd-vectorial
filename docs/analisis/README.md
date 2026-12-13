@@ -9,6 +9,7 @@ Qué se comparó, con qué método y qué salió. Los números de calidad están
 | [Por parámetro](por-parametro.md) | Representación textual, regla de duplicados y búsqueda híbrida (dónde calcular el BM25) |
 | [Modelo local frente a cloud](local-vs-cloud.md) | `multilingual-e5-small` en CPU frente a OpenAI `text-embedding-3-small` |
 | [Optimización del BM25](optimizacion-bm25.md) | Cuánto se puede acelerar la búsqueda híbrida con el BM25 en la aplicación, sin cambiar el ranking |
+| [Cómo crecen los tiempos](escala.md) | La latencia, el arranque y la memoria con 1.500, 15.000 y 150.000 productos |
 | [Experimentos](experimentos.md) | Los scripts de medición: qué pregunta responde cada uno, cómo se ejecuta y qué escribe |
 | [Conclusiones](../conclusiones.md) | La configuración recomendada y su `config.toml` |
 
@@ -109,6 +110,8 @@ python scripts/experimentos/medir_filtro_postgres.py                            
 python scripts/experimentos/medir_latencia.py --motores qdrant chroma postgres opensearch --salida latencia_motores__opensearch.json
 python scripts/experimentos/medir_filtro_opensearch.py                             # filtro de marca en OpenSearch (con la ingesta hecha)
 python scripts/experimentos/medir_bm25.py                                          # optimización del BM25 de la aplicación (bm25_variantes.json)
+python scripts/experimentos/lanzar_escala.py                                      # escala.json: 1.500 a 150.000 productos (horas)
+uv run --with matplotlib python scripts/grafica_escala.py             # docs/img/escala_latencia.png
 python scripts/analizar_errores.py --proveedor openai --representacion completo   # nDCG por consulta y top-10 con etiquetas
 uv run --with matplotlib python scripts/graficas_comparativa.py       # docs/img/comparativa_ndcg.png y comparativa_latencia.png
 uv run --with matplotlib python scripts/grafica_hibrida.py            # docs/img/comparativa_hibrida.png y latencia_hibrida.png
@@ -126,6 +129,13 @@ uv run --with matplotlib python scripts/grafica_reordenacion.py       # docs/img
 ```
 
 Con la caché de embeddings llena, nada de esto llama a la API ni recalcula vectores.
+
+### Repetirlos en otro equipo
+
+- **El código.** Cada entrega tiene su [etiqueta](../desarrollo/README.md#entregas); las imágenes de los motores y las librerías tienen la versión fijada.
+- **Los datos.** `datos/` y `cache/` no están en el repositorio: hay que copiarlos. Sin `cache/`, los embeddings de OpenAI se vuelven a pedir, y se pagan.
+- **Los resultados.** Las órdenes escriben sobre los ficheros existentes. Para comparar dos equipos, conviene guardar antes `resultados/`, o dar otro nombre con `--salida` en los scripts que lo admiten.
+- **El equipo.** La medición de escala anota en `escala.json` los núcleos, la memoria y la memoria de Docker.
 
 El informe en PDF se genera a partir de `informe/informe.md` (necesita Microsoft Edge o Google Chrome, y conexión para dibujar el diagrama):
 
@@ -167,6 +177,7 @@ Formato de los JSON de `experimentos/`. Ojo: `por_consulta` es un **diccionario*
 | `comparativa_8_configuraciones.json`, `latencia_motores.json` | Resumen de las 8 configuraciones y latencia de los dos motores en la misma sesión |
 | `latencia_motores__postgres.json`, `tiempos_ingesta__postgres.json` | Mismo formato que los anteriores, con PostgreSQL |
 | `latencia_motores__opensearch.json`, `tiempos_ingesta__opensearch.json` | Mismo formato, con OpenSearch |
+| `escala.json` | `medidas`: una por motor, tamaño, texto y pasada, con `carga`, `arranque`, `disco`, `incremental`, `latencia` (`todas`, `sin_filtro`, `con_filtro`), `fidelidad` y memoria; `equipo` y `heaps` |
 | `filtro_opensearch__<coleccion>.json` | Por tipo de marca (propia o ajena): resultados devueltos, listas cortas, coincidencia con la exacta y latencia |
 | `filtro_postgres__<coleccion>.json` | Por escenario (`planificador`, `hnsw_forzado`), modo de `iterative_scan` y tipo de marca (propia o ajena): resultados devueltos, listas vacías, coincidencia con la exacta, latencia y plan de la consulta |
 | `eventos__<coleccion>.json` | Recuentos, `idempotente`, `operaciones` por tipo, `verificacion` (lista: `sequence`, `tipo`, `product_id`, `visible_por_id_ms`, `visible_por_busqueda_ms`, `visible_hibrida_aplicacion_ms`, `visible_hibrida_aplicacion_otro_proceso_ms` y, en Qdrant, `visible_hibrida_motor_ms`) y `fallos_de_visibilidad` |

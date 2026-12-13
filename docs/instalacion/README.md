@@ -41,7 +41,7 @@ El primer comando muestra todos los labels de la imagen. Funciona igual en bash,
 
 ### Imagen de esta entrega
 
-La entrega 13 no cambia la aplicación, así que no publica imagen: se usa la de la entrega 12. `cpu` y `latest` son siempre la última imagen publicada. Se descarga por su etiqueta:
+La entrega 14 no cambia la aplicación, así que no publica imagen: se usa la de la entrega 12. `cpu` y `latest` son siempre la última imagen publicada. Se descarga por su etiqueta:
 
 ```bash
 docker pull ghcr.io/serpegon11710-byte/pontia-bbdd-vectorial:entrega-12-opensearch

@@ -101,7 +101,7 @@ flowchart LR
 | [`aurum/metricas.py`](../aurum/metricas.py) | nDCG@10, Recall@10, MRR@10, fracción del top-10 con juicio y percentiles de latencia |
 | [`aurum/ordenes.py`](../aurum/ordenes.py) | Las órdenes de `python -m aurum`; escriben `resultados/` |
 | [`aurum/__main__.py`](../aurum/__main__.py) | Punto de entrada; traduce los errores previstos a un mensaje y al código de salida 2 |
-| [`scripts/`](../scripts/) | `explorar_datos.py` (exploración inicial), `analizar_errores.py` (nDCG por consulta y top-10 con etiquetas), `experimentos/` (mediciones: latencia de los motores, ingesta repetida, filtro de marca y optimización del BM25; ver [Experimentos](analisis/experimentos.md)), `graficas_comparativa.py`, `grafica_hibrida.py` y `grafica_reordenacion.py` (gráficas), `generar_informe.py` (PDF del informe) |
+| [`scripts/`](../scripts/) | `explorar_datos.py` (exploración inicial), `analizar_errores.py` (nDCG por consulta y top-10 con etiquetas), `experimentos/` (mediciones: latencia de los motores, ingesta repetida, filtro de marca, optimización del BM25 y crecimiento con el catálogo; ver [Experimentos](analisis/experimentos.md)), `graficas_comparativa.py`, `grafica_hibrida.py`, `grafica_reordenacion.py` y `grafica_escala.py` (gráficas), `generar_informe.py` (PDF del informe) |
 | [`tests/`](../tests/) | Pruebas automáticas (`pytest`), también en GitHub Actions con cada motor; las de cada motor usan una colección temporal propia |
 
 ## Desarrollo

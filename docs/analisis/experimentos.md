@@ -13,6 +13,10 @@ Se ejecutan en el equipo, desde la raíz del repositorio y con las colecciones y
 | `medir_filtro_postgres.py` | ¿Devuelve PostgreSQL resultados completos con filtro de marca, según `iterative_scan`? | `filtro_postgres__<coleccion>.json` | [Por motor](por-motor.md#el-filtro-de-marca-en-postgresql) |
 | `medir_filtro_opensearch.py` | ¿Lo mismo en OpenSearch, con el filtro dentro de la consulta k-NN? | `filtro_opensearch__<coleccion>.json` | [Por motor](por-motor.md#opensearch) |
 | `medir_bm25.py` | ¿Cuánto se puede acelerar la híbrida con el BM25 en la aplicación, sin cambiar el ranking? | `bm25_variantes.json` | [Optimización del BM25](optimizacion-bm25.md) |
+| `medir_escala.py` | ¿Cómo crecen los tiempos con 1.500, 15.000 y 150.000 productos? Mide una combinación en una colección temporal | `escala.json` | [Cómo crecen los tiempos](escala.md) |
+| `lanzar_escala.py` | Lanza la medición de escala completa, con un solo motor en marcha cada vez | (lo de `medir_escala.py`) | [Cómo crecen los tiempos](escala.md) |
+
+`equipo.py` no se ejecuta solo: anota el equipo en los resultados de escala.
 
 ## Cómo se ejecutan
 
@@ -22,10 +26,12 @@ python scripts/experimentos/medir_tiempos.py --repeticiones 5
 python scripts/experimentos/medir_filtro_postgres.py
 python scripts/experimentos/medir_filtro_opensearch.py
 python scripts/experimentos/medir_bm25.py --motores qdrant chroma --repeticiones 20
+python scripts/experimentos/lanzar_escala.py                # horas; --sin-150000 para los tamaños pequeños
+python scripts/experimentos/lanzar_escala.py --solo-mostrar # solo escribe las órdenes
 ```
 
 - **Opciones.** Cada script las describe con `--help` y en su cabecera.
-- **Coste.** Con la caché de embeddings llena, ninguno llama a la API. `medir_tiempos.py` borra y vuelve a crear las colecciones; los demás no las modifican.
+- **Coste.** Con la caché de embeddings llena, ninguno llama a la API. `medir_tiempos.py` borra y vuelve a crear las colecciones; los demás no las modifican (`medir_escala.py` crea las suyas, `aurum__escala__<tamaño>`, y las borra). `lanzar_escala.py` para y arranca los contenedores de los motores.
 - **Ejecuciones parciales.** `medir_bm25.py` guarda cada pareja de motor y representación al terminarla y, al repetirlo con otras, conserva las ya medidas.
 
 ## `bm25_variantes.json`

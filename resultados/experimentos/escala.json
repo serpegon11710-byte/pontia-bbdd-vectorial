@@ -1,0 +1,3779 @@
+{
+  "medidas": [
+    {
+      "motor": "qdrant",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 2.6791998999979114,
+        "indexacion_s": 2.1284912999981316
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "277.1MiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 151.43869999155868,
+          "min_ms": 104.75559999758843,
+          "max_ms": 167.37270000157878,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 639.7313000052236,
+          "min_ms": 626.2194000009913,
+          "max_ms": 716.9349999894621,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 848.8495999918086,
+          "min_ms": 835.2441000024555,
+          "max_ms": 1168.803000007756,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 109.51229999773204,
+          "min_ms": 100.88069998892024,
+          "max_ms": 114.53920000349171,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 103.01940000499599,
+          "min_ms": 101.19370000029448,
+          "max_ms": 103.04069999256171,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.312161
+      },
+      "incremental": {
+        "construir_ms": 429.0640999970492,
+        "baja_por_documento_ms": 0.043815000099129975,
+        "alta_por_documento_ms": 0.3148059999512043
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 28.862250001111533,
+            "p95_ms": 60.36677999945823,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 28.99844999774359,
+            "p95_ms": 60.49295999182506,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 27.620800006843638,
+            "p95_ms": 59.49547999916831,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 39.8021000000881,
+            "p95_ms": 80.80273499581384,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 41.36139999900479,
+            "p95_ms": 84.54808500973748,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 35.078300003078766,
+            "p95_ms": 68.39688501204363,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 32.05529999831924,
+            "p95_ms": 68.56261000430096,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 33.33450000354787,
+            "p95_ms": 68.56261000430096,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 28.580699996382464,
+            "p95_ms": 60.89413999434325,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 31.583699994371273,
+            "p95_ms": 63.45781000636636,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 31.13255000062054,
+            "p95_ms": 61.86400999868057,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 37.278199997672345,
+            "p95_ms": 64.78892500163056,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 39.6393499977421,
+            "p95_ms": 83.80158000945814,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 39.37289999157656,
+            "p95_ms": 83.96213500964228,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 40.63555000902852,
+            "p95_ms": 68.77409999287916,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 487.825408,
+      "memoria_libre_antes_mb": 2357.899264,
+      "memoria_libre_despues_mb": 2157.461504
+    },
+    {
+      "motor": "qdrant",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 31.465104800008703,
+        "indexacion_s": 10.240818599995691
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "385.1MiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1249.8899000056554,
+          "min_ms": 1127.7998000005027,
+          "max_ms": 1478.2806999864988,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 6508.258000001661,
+          "min_ms": 6000.73159999738,
+          "max_ms": 6932.653199997731,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 7665.090299997246,
+          "min_ms": 7592.007900006138,
+          "max_ms": 7808.357800007798,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1903.6158999952022,
+          "min_ms": 1833.306700005778,
+          "max_ms": 2276.8796000018483,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1330.6335999950534,
+          "min_ms": 1105.4595000023255,
+          "max_ms": 1383.69600000442,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.955024
+      },
+      "incremental": {
+        "construir_ms": 6730.505699990317,
+        "baja_por_documento_ms": 0.07547899993369356,
+        "alta_por_documento_ms": 0.3224600000248756
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 32.11725000437582,
+            "p95_ms": 65.76077999561677,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 32.48859999439446,
+            "p95_ms": 65.91896499594445,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 30.171349993906915,
+            "p95_ms": 54.94778499778473,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 67.10914999712259,
+            "p95_ms": 143.1877500006522,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 76.20624999981374,
+            "p95_ms": 150.77787499976696,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 56.75535000045784,
+            "p95_ms": 78.82652500993572,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 34.23995000048308,
+            "p95_ms": 69.47357499739158,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 34.38139999343548,
+            "p95_ms": 72.2522349919018,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 33.192499991855584,
+            "p95_ms": 55.72798999783113,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 34.081800004059914,
+            "p95_ms": 72.15487499925075,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 33.99130000616424,
+            "p95_ms": 72.36317499118742,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 35.260199998447206,
+            "p95_ms": 70.97882999587455,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 64.72079999366542,
+            "p95_ms": 200.162744991394,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 67.11070000164909,
+            "p95_ms": 200.6203450015164,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 59.48970000463305,
+            "p95_ms": 106.66151000550595,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 977.739776,
+      "memoria_libre_antes_mb": 2193.424384,
+      "memoria_libre_despues_mb": 1878.147072
+    },
+    {
+      "motor": "chroma",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 3.5499755999917397,
+        "indexacion_s": 0.06406790000619367
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "78.66MiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 167.24160000740085,
+          "min_ms": 128.80230000882875,
+          "max_ms": 184.30229999648873,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 804.3602999969153,
+          "min_ms": 721.2828000047011,
+          "max_ms": 858.2162999955472,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 1351.073500001803,
+          "min_ms": 1320.1681999926222,
+          "max_ms": 1357.9087000107393,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 203.17310000245925,
+          "min_ms": 129.6850000071572,
+          "max_ms": 288.43429998960346,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 110.78919999999925,
+          "min_ms": 108.02350001176819,
+          "max_ms": 118.4691000089515,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.31213
+      },
+      "incremental": {
+        "construir_ms": 623.9823000069009,
+        "baja_por_documento_ms": 0.05194099998334423,
+        "alta_por_documento_ms": 0.3556029999163002
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 201.70284999767318,
+            "p95_ms": 286.8673750024757,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 202.85320000402862,
+            "p95_ms": 307.9556300013794,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 191.08055000106106,
+            "p95_ms": 242.6123449899023,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 208.64389999769628,
+            "p95_ms": 280.4364849951526,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 211.64430000499124,
+            "p95_ms": 284.974954995414,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 197.87155000085477,
+            "p95_ms": 252.6899499986029,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 200.85785000264877,
+            "p95_ms": 272.3783250017732,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 202.1138999989489,
+            "p95_ms": 273.3530999947107,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 196.28824999381322,
+            "p95_ms": 251.72095000234546,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 207.32824999140576,
+            "p95_ms": 265.18089499732025,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 207.65285000379663,
+            "p95_ms": 272.95917500159703,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 198.50855000549927,
+            "p95_ms": 262.4000550007622,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 488.853504,
+      "memoria_libre_antes_mb": 1920.065536,
+      "memoria_libre_despues_mb": 1776.914432
+    },
+    {
+      "motor": "chroma",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 39.87660020000476,
+        "indexacion_s": 0.05672300000151154
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "224.8MiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1826.8161000014516,
+          "min_ms": 1567.929799988633,
+          "max_ms": 2051.4617000008,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 6107.302899996284,
+          "min_ms": 5989.846099997521,
+          "max_ms": 6408.068499993533,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 8120.530500003952,
+          "min_ms": 7985.624100008863,
+          "max_ms": 9234.06070000783,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1760.9638999856543,
+          "min_ms": 1674.204599999939,
+          "max_ms": 1990.6538000068394,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1161.512999999104,
+          "min_ms": 1127.0280000026105,
+          "max_ms": 1405.6989999953657,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.954947
+      },
+      "incremental": {
+        "construir_ms": 6108.753699998488,
+        "baja_por_documento_ms": 0.06431199988583103,
+        "alta_por_documento_ms": 0.35862699995050207
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 303.3068500008085,
+            "p95_ms": 390.29920000466524,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 309.001450004871,
+            "p95_ms": 395.77869000277144,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 256.94565000594594,
+            "p95_ms": 360.8790899990708,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 348.64879999804543,
+            "p95_ms": 465.67952999757836,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 359.39535000215983,
+            "p95_ms": 467.3467099972187,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 301.52519999683136,
+            "p95_ms": 408.92730000996374,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 294.8386499992921,
+            "p95_ms": 390.5932750007196,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 304.1490499963402,
+            "p95_ms": 392.9654400075379,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 250.19664999854285,
+            "p95_ms": 293.2423450009082,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 327.7890999961528,
+            "p95_ms": 446.52524499470053,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 336.4121000049636,
+            "p95_ms": 485.89577000821015,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 276.40244999929564,
+            "p95_ms": 369.7336750075918,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 993.19808,
+      "memoria_libre_antes_mb": 1841.979392,
+      "memoria_libre_despues_mb": 1749.618688
+    },
+    {
+      "motor": "opensearch",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 18.319309899990913,
+        "indexacion_s": 7.778330400004052
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "2.83GiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 243.7932000029832,
+          "min_ms": 229.99970000819303,
+          "max_ms": 643.9908999891486,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 712.0393000077456,
+          "min_ms": 611.3135000050534,
+          "max_ms": 962.3458999994909,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 3217.7988000039477,
+          "min_ms": 3020.142699999269,
+          "max_ms": 3598.2260999880964,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 168.70119998930022,
+          "min_ms": 123.14939999487251,
+          "max_ms": 190.61530000180937,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 147.4199999938719,
+          "min_ms": 131.59019999147858,
+          "max_ms": 227.5320000044303,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.314441
+      },
+      "incremental": {
+        "construir_ms": 475.32509999291506,
+        "baja_por_documento_ms": 0.04112599999643862,
+        "alta_por_documento_ms": 0.33564099998329766
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 24.41184999770485,
+            "p95_ms": 41.07256999850507,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 24.112399994919542,
+            "p95_ms": 38.44294999944398,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 26.28825000283541,
+            "p95_ms": 41.87593500100775,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 32.183550007175654,
+            "p95_ms": 62.08511999211624,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 32.586249988526106,
+            "p95_ms": 63.18137999478496,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 30.899650002538692,
+            "p95_ms": 45.64073000365169,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 36.80719999829307,
+            "p95_ms": 61.34994000822193,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 37.44344998995075,
+            "p95_ms": 66.03842000185979,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 33.419750005123205,
+            "p95_ms": 51.99461999727645,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 21.15205000154674,
+            "p95_ms": 35.81498999628821,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 21.408449989394285,
+            "p95_ms": 35.81498999628821,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 20.85724999778904,
+            "p95_ms": 35.94517000165068,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 27.956450001511257,
+            "p95_ms": 52.49974499747623,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 28.7188000002061,
+            "p95_ms": 54.47556499493658,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 23.56260000669863,
+            "p95_ms": 35.23919000435852,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 488.771584,
+      "memoria_libre_antes_mb": 958.656512,
+      "memoria_libre_despues_mb": 1032.531968
+    },
+    {
+      "motor": "opensearch",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 93.64030179999827,
+        "indexacion_s": 19.55249339999864
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 0.9990000000000001,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "3.117GiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 2160.161000007065,
+          "min_ms": 1919.2000000039116,
+          "max_ms": 2510.31040000089,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 8089.397399991867,
+          "min_ms": 7572.562900008052,
+          "max_ms": 8523.363500004052,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 11719.00560001086,
+          "min_ms": 11333.082400000421,
+          "max_ms": 12426.440700000967,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 2100.6546999997227,
+          "min_ms": 1842.3021999915363,
+          "max_ms": 2726.2795000133337,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1225.8560999907786,
+          "min_ms": 1087.165000004461,
+          "max_ms": 1265.4607000004034,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.949285
+      },
+      "incremental": {
+        "construir_ms": 6509.578400000464,
+        "baja_por_documento_ms": 0.07291900008567609,
+        "alta_por_documento_ms": 0.48981100000673905
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 21.344050001061987,
+            "p95_ms": 29.85305500696996,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 21.513699997740332,
+            "p95_ms": 30.42836999811698,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 20.13029999943683,
+            "p95_ms": 27.135959990118856,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 53.87989999871934,
+            "p95_ms": 122.4948549999681,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 58.6788499931572,
+            "p95_ms": 126.26378000059053,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 40.91329999937443,
+            "p95_ms": 62.96382500004256,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 33.37910000118427,
+            "p95_ms": 49.793084998236736,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 33.87805000238586,
+            "p95_ms": 51.59884500026239,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 26.782100001582876,
+            "p95_ms": 34.888919993682066,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 24.415100007900037,
+            "p95_ms": 54.990854997595356,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 25.876800005789846,
+            "p95_ms": 59.24375500471797,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 23.1569000025047,
+            "p95_ms": 36.24168499591177,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 64.47664999723202,
+            "p95_ms": 177.54323999761257,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 69.46109999989858,
+            "p95_ms": 179.75176999752875,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 53.60954999923706,
+            "p95_ms": 92.07656999715246,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 905.433088,
+      "memoria_libre_antes_mb": 797.63456,
+      "memoria_libre_despues_mb": 1201.758208
+    },
+    {
+      "motor": "postgres",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 3.5962043999898015,
+        "indexacion_s": 3.9523304000031203
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "214.6MiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 74.3571999919368,
+          "min_ms": 69.09530000120867,
+          "max_ms": 137.47950000106357,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 697.5069999898551,
+          "min_ms": 476.84379998827353,
+          "max_ms": 870.395699996152,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 2857.751300005475,
+          "min_ms": 2853.6097000032896,
+          "max_ms": 2862.9783000069438,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 133.00439999147784,
+          "min_ms": 129.02170000597835,
+          "max_ms": 140.52210000227205,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 153.31639999931213,
+          "min_ms": 121.26749999879394,
+          "max_ms": 191.16510001185816,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.312142
+      },
+      "incremental": {
+        "construir_ms": 623.3839000051375,
+        "baja_por_documento_ms": 0.09334500005934387,
+        "alta_por_documento_ms": 0.48716400007833727
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 12.582700001075864,
+            "p95_ms": 20.763310004986128,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 12.984300003154203,
+            "p95_ms": 21.34736498846906,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 8.217199996579438,
+            "p95_ms": 13.179219998710316,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 15.083799997228198,
+            "p95_ms": 25.85164001284285,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 15.816150000318885,
+            "p95_ms": 29.18004499952077,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 10.882699993089773,
+            "p95_ms": 19.769480000104515,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 20.200050006678794,
+            "p95_ms": 37.54911999058096,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 20.933549996698275,
+            "p95_ms": 39.23509998858208,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 10.781650002172682,
+            "p95_ms": 18.740520002756963,
+            "mediciones": 40
+          }
+        },
+        "integrada_tsvector": {
+          "todas": {
+            "p50_ms": 23.042549997626338,
+            "p95_ms": 46.84094000258487,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 24.323450001247693,
+            "p95_ms": 50.930289998359555,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 10.542949996306561,
+            "p95_ms": 18.069944997114355,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 12.004000003798865,
+            "p95_ms": 20.13732499763137,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 12.336849998973776,
+            "p95_ms": 20.366729997476803,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 8.103400003165007,
+            "p95_ms": 12.922429989703225,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 14.81009999406524,
+            "p95_ms": 24.134700003924088,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 15.793949998624157,
+            "p95_ms": 28.571000002557412,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 9.666149999247864,
+            "p95_ms": 13.982160004525205,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 488.378368,
+      "memoria_libre_antes_mb": 2304.958464,
+      "memoria_libre_despues_mb": 1966.198784
+    },
+    {
+      "motor": "postgres",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 42.12451740000688,
+        "indexacion_s": 18.88784179999493
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "501.2MiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1078.2385999918915,
+          "min_ms": 1014.1363000002457,
+          "max_ms": 1176.5959000040311,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 6797.148199999356,
+          "min_ms": 6177.745399996638,
+          "max_ms": 6847.80370000226,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 9241.17579999438,
+          "min_ms": 9038.275900005829,
+          "max_ms": 9970.165200007614,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1858.630799993989,
+          "min_ms": 1749.5551000029081,
+          "max_ms": 1943.5241000028327,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1226.0419999947771,
+          "min_ms": 1192.4109000101453,
+          "max_ms": 1454.0544999908889,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.955063
+      },
+      "incremental": {
+        "construir_ms": 6254.3144000082975,
+        "baja_por_documento_ms": 0.07366999998339452,
+        "alta_por_documento_ms": 0.4478630000085104
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 16.968150004686322,
+            "p95_ms": 28.885180000361302,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 17.310850002104416,
+            "p95_ms": 29.999149996729102,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 14.271350009948947,
+            "p95_ms": 22.919694999291096,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 40.93690000445349,
+            "p95_ms": 115.39963500981685,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 45.74770000181161,
+            "p95_ms": 116.2688550029998,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 33.666850002191495,
+            "p95_ms": 61.05052500570309,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 44.830250000813976,
+            "p95_ms": 78.6158150105621,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 45.56244999548653,
+            "p95_ms": 81.27022999833571,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 39.47880000487203,
+            "p95_ms": 67.74268998851764,
+            "mediciones": 40
+          }
+        },
+        "integrada_tsvector": {
+          "todas": {
+            "p50_ms": 42.91314999863971,
+            "p95_ms": 102.38538000485278,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 47.21330000029411,
+            "p95_ms": 103.4693349945883,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 20.513300005404744,
+            "p95_ms": 46.061605001887074,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 15.749599995615426,
+            "p95_ms": 27.125349999550966,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 16.117450009915046,
+            "p95_ms": 27.443680003489135,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 13.31489999574842,
+            "p95_ms": 16.717129994503914,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 31.908249999105465,
+            "p95_ms": 98.23027000238656,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 34.58419999515172,
+            "p95_ms": 102.3816649976653,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 29.573250001703855,
+            "p95_ms": 37.89784000764483,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 982.028288,
+      "memoria_libre_antes_mb": 2012.737536,
+      "memoria_libre_despues_mb": 2194.47296
+    },
+    {
+      "motor": "qdrant",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 3.11509279999882,
+        "indexacion_s": 6.4637290999962715
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "336.5MiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 112.5257999956375,
+          "min_ms": 91.66630000981968,
+          "max_ms": 146.93780000379775,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 615.9831999975722,
+          "min_ms": 589.790300000459,
+          "max_ms": 1018.9358000061475,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 864.8090999922715,
+          "min_ms": 828.7074999971082,
+          "max_ms": 1044.1677999915555,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 150.55900000152178,
+          "min_ms": 128.74440000450704,
+          "max_ms": 167.00819999095984,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 117.728299999726,
+          "min_ms": 110.88030000973959,
+          "max_ms": 118.53549999068491,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.312161
+      },
+      "incremental": {
+        "construir_ms": 433.0402000050526,
+        "baja_por_documento_ms": 0.04405499988934025,
+        "alta_por_documento_ms": 0.2939440000045579
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 31.746350003231782,
+            "p95_ms": 64.76033499857294,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 32.92795000015758,
+            "p95_ms": 65.09218500505087,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 28.40315000503324,
+            "p95_ms": 56.87264500375021,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 42.101649996766355,
+            "p95_ms": 70.15578999416904,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 42.74479999730829,
+            "p95_ms": 69.31624499193276,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 33.05790000013076,
+            "p95_ms": 73.32595500120073,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 33.30860000278335,
+            "p95_ms": 69.90201500302646,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 35.66884999600006,
+            "p95_ms": 71.26549500462716,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 25.54805000545457,
+            "p95_ms": 51.28609500388846,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 29.569049998826813,
+            "p95_ms": 70.05334500427125,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 29.98105000006035,
+            "p95_ms": 69.860150009481,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 26.404349999211263,
+            "p95_ms": 74.61450000409964,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 35.70900000340771,
+            "p95_ms": 63.50269999675221,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 36.030799994478,
+            "p95_ms": 60.817230000247974,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 30.399499999475665,
+            "p95_ms": 70.20193500065943,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 488.93952,
+      "memoria_libre_antes_mb": 2423.201792,
+      "memoria_libre_despues_mb": 2330.779648
+    },
+    {
+      "motor": "qdrant",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 25.993013500003144,
+        "indexacion_s": 10.227177499997197
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "460.2MiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1239.8947999899974,
+          "min_ms": 1134.1595999983838,
+          "max_ms": 1246.3810999906855,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 6388.59320001211,
+          "min_ms": 6086.519699994824,
+          "max_ms": 6420.802199994796,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 7540.738299998338,
+          "min_ms": 7361.9632000045385,
+          "max_ms": 7830.048300005728,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1988.4170000004815,
+          "min_ms": 1828.4659999917494,
+          "max_ms": 2090.257899995777,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1150.9107000019867,
+          "min_ms": 1019.659400000819,
+          "max_ms": 1199.4268000125885,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.955024
+      },
+      "incremental": {
+        "construir_ms": 5565.750900001149,
+        "baja_por_documento_ms": 0.0702350000210572,
+        "alta_por_documento_ms": 0.32678999996278435
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 34.06584999174811,
+            "p95_ms": 70.98938000563068,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 34.837550003430806,
+            "p95_ms": 68.42507499532078,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 30.167500000970904,
+            "p95_ms": 71.83114500148803,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 69.15180000214605,
+            "p95_ms": 140.60193499681196,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 73.2882999946014,
+            "p95_ms": 150.97616999701134,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 57.85874999855878,
+            "p95_ms": 92.85367000557017,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 34.87465000216616,
+            "p95_ms": 78.48077000016933,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 35.57030000229133,
+            "p95_ms": 81.6276400044444,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 31.11324999917997,
+            "p95_ms": 64.71647499784008,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 33.46920000331011,
+            "p95_ms": 66.94600499249648,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 32.267399998090696,
+            "p95_ms": 58.50684500255739,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 42.680149992520455,
+            "p95_ms": 74.04694500364711,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 67.25039999582805,
+            "p95_ms": 128.74634500112737,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 69.355750005343,
+            "p95_ms": 143.5751000019082,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 60.62694999855012,
+            "p95_ms": 105.52861499309074,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 977.149952,
+      "memoria_libre_antes_mb": 2398.220288,
+      "memoria_libre_despues_mb": 2320.175104
+    },
+    {
+      "motor": "chroma",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 5.625524899995071,
+        "indexacion_s": 0.061842700000852346
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "85MiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 260.21490000130143,
+          "min_ms": 174.1492000001017,
+          "max_ms": 429.4621000008192,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 542.6064999919618,
+          "min_ms": 517.5729999900796,
+          "max_ms": 618.5476999962702,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 1099.2858999961754,
+          "min_ms": 1017.8511999984039,
+          "max_ms": 1420.2229999937117,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 103.38660000707023,
+          "min_ms": 98.92340000078548,
+          "max_ms": 110.16550000931602,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 118.83360000501852,
+          "min_ms": 117.69829998956993,
+          "max_ms": 134.0115000057267,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.31213
+      },
+      "incremental": {
+        "construir_ms": 586.3992999948096,
+        "baja_por_documento_ms": 0.090970000019297,
+        "alta_por_documento_ms": 0.7017269999778364
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 197.6657999912277,
+            "p95_ms": 264.5378700042784,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 198.67764999798965,
+            "p95_ms": 264.5378700042784,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 193.36015000590123,
+            "p95_ms": 263.4637700008169,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 203.55444999586325,
+            "p95_ms": 288.24455499561736,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 206.50865000061458,
+            "p95_ms": 289.32099999146885,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 192.19190000148956,
+            "p95_ms": 252.15357500273964,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 196.79839999298565,
+            "p95_ms": 270.96868499866105,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 197.865100002673,
+            "p95_ms": 277.7860700080055,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 192.20605000737123,
+            "p95_ms": 227.99462500188375,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 203.95334999921033,
+            "p95_ms": 271.3895950066217,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 207.93024999875342,
+            "p95_ms": 281.2943200027803,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 196.40965000144206,
+            "p95_ms": 245.35628999874461,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 488.992768,
+      "memoria_libre_antes_mb": 2444.746752,
+      "memoria_libre_despues_mb": 2916.9664
+    },
+    {
+      "motor": "chroma",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 42.120562700001756,
+        "indexacion_s": 0.14857439999468625
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "239.8MiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 1950.5998999957228,
+          "min_ms": 1605.3522000001976,
+          "max_ms": 2898.045000009006,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 7096.76970000146,
+          "min_ms": 6626.957300002687,
+          "max_ms": 8188.394800003152,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 8497.503399994457,
+          "min_ms": 8409.198399996967,
+          "max_ms": 10409.278499995708,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 2384.4358999922406,
+          "min_ms": 2112.5269000040134,
+          "max_ms": 2425.273800006835,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1165.1920000003884,
+          "min_ms": 1080.6425000046147,
+          "max_ms": 1239.66730000393,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.954947
+      },
+      "incremental": {
+        "construir_ms": 7026.57069999259,
+        "baja_por_documento_ms": 0.07233099997392856,
+        "alta_por_documento_ms": 0.4989989999739919
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 296.8899000043166,
+            "p95_ms": 393.50657000322826,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 304.97749999631196,
+            "p95_ms": 394.0002850002202,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 252.1582000044873,
+            "p95_ms": 362.14908999318135,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 329.49350000853883,
+            "p95_ms": 440.7554350080318,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 343.04989999509417,
+            "p95_ms": 441.8863150036487,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 265.8616000044276,
+            "p95_ms": 353.25908999147924,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 321.0594999982277,
+            "p95_ms": 852.6066199956406,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 334.29125000111526,
+            "p95_ms": 914.3619750029762,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 253.21539999276865,
+            "p95_ms": 414.3638199922861,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 359.9822999967728,
+            "p95_ms": 856.2950150044355,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 373.07775000226684,
+            "p95_ms": 1005.6825699903131,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 279.8693499935325,
+            "p95_ms": 449.78994999328245,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 992.538624,
+      "memoria_libre_antes_mb": 2976.935936,
+      "memoria_libre_despues_mb": 2991.65696
+    },
+    {
+      "motor": "postgres",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 3.6523696999938693,
+        "indexacion_s": 2.4994302000122843
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "223.9MiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 116.21519998880103,
+          "min_ms": 69.77860000915825,
+          "max_ms": 119.26259999745525,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 539.9241999984952,
+          "min_ms": 515.1195999933407,
+          "max_ms": 786.0311999975238,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 3219.510099996114,
+          "min_ms": 3078.0855999910273,
+          "max_ms": 3299.345900013577,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 117.45580000570044,
+          "min_ms": 113.83020000357646,
+          "max_ms": 118.37219999870285,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 109.4297999952687,
+          "min_ms": 106.67569999350235,
+          "max_ms": 143.48579999932554,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.312142
+      },
+      "incremental": {
+        "construir_ms": 580.7098999939626,
+        "baja_por_documento_ms": 0.053152000036789104,
+        "alta_por_documento_ms": 0.3276860000914894
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 13.031650007178541,
+            "p95_ms": 19.397859987657288,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 13.748999997915234,
+            "p95_ms": 19.644104992767097,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 7.815249999111984,
+            "p95_ms": 11.789145000511779,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 15.872049996687565,
+            "p95_ms": 30.035794986179102,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 16.59210000798339,
+            "p95_ms": 30.79652999513201,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 9.77085000340594,
+            "p95_ms": 16.211305003525915,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 21.74504999857163,
+            "p95_ms": 35.78977499928442,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 22.81434999895282,
+            "p95_ms": 37.77220000993111,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 11.479350003355648,
+            "p95_ms": 14.768734991230298,
+            "mediciones": 40
+          }
+        },
+        "integrada_tsvector": {
+          "todas": {
+            "p50_ms": 25.850149999314453,
+            "p95_ms": 50.54454000855913,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 28.36139999271836,
+            "p95_ms": 51.07507499415083,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 9.755500010214746,
+            "p95_ms": 13.714359988807695,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 11.851349998323712,
+            "p95_ms": 20.423305002623238,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 12.343199996394105,
+            "p95_ms": 20.522565007559027,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 8.528700003807899,
+            "p95_ms": 11.185070006467868,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 15.178150002611801,
+            "p95_ms": 27.76195499900496,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 15.896349999820814,
+            "p95_ms": 28.48905000792003,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 10.076649996335618,
+            "p95_ms": 16.22070500307018,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 489.140224,
+      "memoria_libre_antes_mb": 2994.438144,
+      "memoria_libre_despues_mb": 2788.569088
+    },
+    {
+      "motor": "postgres",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 35.592512400005944,
+        "indexacion_s": 21.286298100007116
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "519.6MiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 681.8327999935718,
+          "min_ms": 671.352500008652,
+          "max_ms": 870.7488999934867,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 6369.651100001647,
+          "min_ms": 5728.968199997325,
+          "max_ms": 7798.4854000096675,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 9650.328800009447,
+          "min_ms": 9340.515799995046,
+          "max_ms": 10392.854000005173,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 1875.1386000076309,
+          "min_ms": 1743.3097000030102,
+          "max_ms": 2179.9433000123827,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1497.2661999927368,
+          "min_ms": 1203.7019999988843,
+          "max_ms": 1525.968699992518,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.955063
+      },
+      "incremental": {
+        "construir_ms": 6051.029299997026,
+        "baja_por_documento_ms": 0.11816800004453398,
+        "alta_por_documento_ms": 0.5449879998923279
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 17.503299997770227,
+            "p95_ms": 37.969054992572644,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 17.8442999967956,
+            "p95_ms": 39.085494993923966,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 14.43295000353828,
+            "p95_ms": 34.54305500417831,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 46.803100005490705,
+            "p95_ms": 154.61862999436565,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 48.083200003020465,
+            "p95_ms": 169.71087499041468,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 35.21089999412652,
+            "p95_ms": 99.12421999688377,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 52.47359999339096,
+            "p95_ms": 132.70319999646756,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 52.538399992045015,
+            "p95_ms": 131.362750005792,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 50.513850001152605,
+            "p95_ms": 134.5225149969336,
+            "mediciones": 40
+          }
+        },
+        "integrada_tsvector": {
+          "todas": {
+            "p50_ms": 45.92014999798266,
+            "p95_ms": 133.0168949891231,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 49.766050004109275,
+            "p95_ms": 133.40004999772646,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 26.13299999939045,
+            "p95_ms": 66.62853998786873,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 16.612600004009437,
+            "p95_ms": 33.03275500584279,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 16.612600004009437,
+            "p95_ms": 31.6430800005037,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 16.68049999716459,
+            "p95_ms": 34.394359992438694,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 38.47630000382196,
+            "p95_ms": 96.98666999902345,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 39.27354999905219,
+            "p95_ms": 98.2560200020089,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 33.684400012134574,
+            "p95_ms": 75.0323000043863,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 981.405696,
+      "memoria_libre_antes_mb": 2874.34752,
+      "memoria_libre_despues_mb": 2737.803264
+    },
+    {
+      "motor": "opensearch",
+      "documentos": 1500,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 14.402517000009539,
+        "indexacion_s": 3.6996480000088923
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 27
+        }
+      },
+      "memoria_del_motor": "2.501GiB / 7.699GiB",
+      "vocabulario": 23711,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 323.3198999951128,
+          "min_ms": 279.5438000030117,
+          "max_ms": 431.0345999983838,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 762.218900010339,
+          "min_ms": 755.6704000016907,
+          "max_ms": 1068.9390000043204,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 3176.8444000044838,
+          "min_ms": 3059.9603000009665,
+          "max_ms": 3414.2375999945216,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 24.920656
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 125.05490001058206,
+          "min_ms": 116.20760000369046,
+          "max_ms": 145.00170000246726,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 161.47419999470003,
+          "min_ms": 147.39679999183863,
+          "max_ms": 386.8377999897348,
+          "mediciones": 3
+        },
+        "tamano_mb": 5.316095
+      },
+      "incremental": {
+        "construir_ms": 569.4445999979507,
+        "baja_por_documento_ms": 0.05092100007459521,
+        "alta_por_documento_ms": 0.3565370000433177
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 26.095199995324947,
+            "p95_ms": 46.88192999383318,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 26.777799997944385,
+            "p95_ms": 47.08946000318975,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 23.772200001985766,
+            "p95_ms": 35.10292000501066,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 35.036449997278396,
+            "p95_ms": 66.4331299965852,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 36.68604999984382,
+            "p95_ms": 68.26035000049163,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 25.836399996478576,
+            "p95_ms": 45.875534994411275,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 38.71335000440013,
+            "p95_ms": 75.65790001026473,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 39.95629999553785,
+            "p95_ms": 81.34573500356055,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 27.497649993165396,
+            "p95_ms": 51.660275000904214,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 22.571149995201267,
+            "p95_ms": 39.188729989837164,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 22.726700000930578,
+            "p95_ms": 41.19786999726785,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 21.398050004791003,
+            "p95_ms": 28.85399500664789,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 30.08599999884609,
+            "p95_ms": 52.47286500889461,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 31.654949998483062,
+            "p95_ms": 62.34258500626313,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 25.12284999829717,
+            "p95_ms": 31.893055008549698,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 488.628224,
+      "memoria_libre_antes_mb": 2241.2288,
+      "memoria_libre_despues_mb": 833.368064
+    },
+    {
+      "motor": "opensearch",
+      "documentos": 15000,
+      "texto": "repetido",
+      "pasada": 2,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 117.74729080000543,
+        "indexacion_s": 21.86735050000425
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 0.9990000000000001,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "2.702GiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 2435.6570999952964,
+          "min_ms": 2288.863900001161,
+          "max_ms": 3056.8513000034727,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 7097.038399995654,
+          "min_ms": 6782.8087000089,
+          "max_ms": 7432.073000003584,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 11105.289099999936,
+          "min_ms": 11009.321700010332,
+          "max_ms": 11427.338499997859,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 222.820151
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 2050.998199993046,
+          "min_ms": 1941.8606999970507,
+          "max_ms": 2075.2865000104066,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 1239.4263000023784,
+          "min_ms": 1230.8538999932352,
+          "max_ms": 1303.4770999947796,
+          "mediciones": 3
+        },
+        "tamano_mb": 50.958734
+      },
+      "incremental": {
+        "construir_ms": 8930.614299999434,
+        "baja_por_documento_ms": 0.079968999925768,
+        "alta_por_documento_ms": 0.7423510000808164
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 23.09660000173608,
+            "p95_ms": 41.182350001327016,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 23.668800000450574,
+            "p95_ms": 41.182350001327016,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 21.364500003983267,
+            "p95_ms": 37.48755500346301,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 60.846750006021466,
+            "p95_ms": 216.294799996831,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 68.71880000107922,
+            "p95_ms": 227.61781500958034,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 50.262849996215664,
+            "p95_ms": 110.14247999773939,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 36.869200004730374,
+            "p95_ms": 76.96529999448107,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 37.36765000212472,
+            "p95_ms": 76.96529999448107,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 28.834400000050664,
+            "p95_ms": 60.040025008492904,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 26.77910000056727,
+            "p95_ms": 74.29097999920488,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 27.071049997175578,
+            "p95_ms": 75.79370500243387,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 25.378300000738818,
+            "p95_ms": 42.65230500313918,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 71.97240000823513,
+            "p95_ms": 237.46848500450145,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 74.00729999790201,
+            "p95_ms": 242.79204000340548,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 63.75429999752669,
+            "p95_ms": 100.36782000024684,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 955.449344,
+      "memoria_libre_antes_mb": 626.614272,
+      "memoria_libre_despues_mb": 656.36352
+    },
+    {
+      "motor": "qdrant",
+      "documentos": 150000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 503.6005930999818,
+        "indexacion_s": 260.8841361999948
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "1.402GiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 13529.610000012326,
+          "min_ms": 13292.523399999482,
+          "max_ms": 14326.135099996463,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 65950.35450000432,
+          "min_ms": 63100.50939999928,
+          "max_ms": 84292.45320000337,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 78884.11679999263,
+          "min_ms": 78213.59650000522,
+          "max_ms": 86600.87009999552,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2117.349946
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 21154.95510000619,
+          "min_ms": 20060.310800006846,
+          "max_ms": 29703.08589999331,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 12930.036799996742,
+          "min_ms": 12804.250300003332,
+          "max_ms": 13460.666800005129,
+          "mediciones": 3
+        },
+        "tamano_mb": 510.333174
+      },
+      "incremental": {
+        "construir_ms": 74831.4221999899,
+        "baja_por_documento_ms": 0.0693170000158716,
+        "alta_por_documento_ms": 0.40077099998597987
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 61.01620000117691,
+            "p95_ms": 88.6062800003856,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 61.87990000762511,
+            "p95_ms": 86.87714999978199,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 57.69699999655131,
+            "p95_ms": 98.94454999812297,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 338.4429500074475,
+            "p95_ms": 1059.7834049993253,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 441.52430000394816,
+            "p95_ms": 1095.0272599933674,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 271.25085000443505,
+            "p95_ms": 397.73818499888864,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 60.05350000486942,
+            "p95_ms": 91.68276998825606,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 59.85895000048913,
+            "p95_ms": 92.89403500442859,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 60.81275000178721,
+            "p95_ms": 81.17866000757202,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 61.26804999803426,
+            "p95_ms": 108.48969000289799,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 61.999549994652625,
+            "p95_ms": 108.48969000289799,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 58.99100000533508,
+            "p95_ms": 108.98871000972572,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 335.9876000031363,
+            "p95_ms": 1346.2073500013503,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 349.8410999964108,
+            "p95_ms": 1363.8543550005143,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 285.5288500068127,
+            "p95_ms": 468.0107150088587,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5618.46272,
+      "memoria_libre_antes_mb": 772.358144,
+      "memoria_libre_despues_mb": 5271.71584
+    },
+    {
+      "motor": "qdrant",
+      "documentos": 150000,
+      "texto": "creciente",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 462.02304520001053,
+        "indexacion_s": 214.86441809999815
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "1.449GiB / 7.699GiB",
+      "vocabulario": 316680,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 13202.084499993362,
+          "min_ms": 13165.72809999343,
+          "max_ms": 15516.235400005826,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 78093.12689999933,
+          "min_ms": 77184.6949000028,
+          "max_ms": 107209.79920000536,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 103346.34570000344,
+          "min_ms": 92020.87179999216,
+          "max_ms": 105285.27689998737,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2151.172182
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 27832.87690000725,
+          "min_ms": 26576.546799988137,
+          "max_ms": 61265.10590000544,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 13200.279199998477,
+          "min_ms": 13110.61270000937,
+          "max_ms": 13777.330000011716,
+          "mediciones": 3
+        },
+        "tamano_mb": 516.943289
+      },
+      "incremental": {
+        "construir_ms": 75680.9390999988,
+        "baja_por_documento_ms": 0.15579500002786517,
+        "alta_por_documento_ms": 0.6730830000014976
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 64.66824999370147,
+            "p95_ms": 95.28201498978888,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 65.71114999678684,
+            "p95_ms": 95.28201498978888,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 62.139150002622046,
+            "p95_ms": 91.64488999886088,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 334.92444999865256,
+            "p95_ms": 1071.5587650025557,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 457.7068000071449,
+            "p95_ms": 1104.656529987551,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 261.4194000052521,
+            "p95_ms": 468.57312999127305,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 63.22674999682931,
+            "p95_ms": 113.16811499345935,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 63.53044999559643,
+            "p95_ms": 116.6180950065609,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 60.68434999906458,
+            "p95_ms": 107.87385999501565,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 61.68985000113025,
+            "p95_ms": 95.27164000392078,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 62.19095000415109,
+            "p95_ms": 96.38227500836375,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 60.6437000024016,
+            "p95_ms": 89.28728499377029,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 282.8351499993005,
+            "p95_ms": 1020.5668849957877,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 311.7627000028733,
+            "p95_ms": 1055.3049999900397,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 275.65825000056066,
+            "p95_ms": 412.44627000996843,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 6057.013248,
+      "memoria_libre_antes_mb": 5357.44512,
+      "memoria_libre_despues_mb": 5199.757312
+    },
+    {
+      "motor": "chroma",
+      "documentos": 150000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 551.8065653000085,
+        "indexacion_s": 0.13045309999142773
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "1.83GiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 54011.113200002,
+          "min_ms": 51900.193800000125,
+          "max_ms": 55051.73219999415,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 64484.1502999916,
+          "min_ms": 63142.28299999377,
+          "max_ms": 71413.83320000023,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 117483.77189999155,
+          "min_ms": 116512.93430000078,
+          "max_ms": 117570.78799999726,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2117.349946
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 23769.92489999975,
+          "min_ms": 22538.98220001429,
+          "max_ms": 37303.89529999229,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 12404.58960000251,
+          "min_ms": 12311.560999994981,
+          "max_ms": 13553.258300002199,
+          "mediciones": 3
+        },
+        "tamano_mb": 510.323478
+      },
+      "incremental": {
+        "construir_ms": 68217.08750000107,
+        "baja_por_documento_ms": 0.0749020000512246,
+        "alta_por_documento_ms": 0.35195000004023314
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 1525.476399998297,
+            "p95_ms": 1896.5042799980438,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1555.6637000045157,
+            "p95_ms": 1914.2583799948625,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 675.5108000070322,
+            "p95_ms": 850.1461999920137,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 1833.8931500038598,
+            "p95_ms": 2626.744399998279,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1990.2443000028143,
+            "p95_ms": 2675.276324999869,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 896.9872500019846,
+            "p95_ms": 1164.7138149972304,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 1534.9117000005208,
+            "p95_ms": 1913.423260001582,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1556.0014500006218,
+            "p95_ms": 1921.414459990774,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 659.8400500006392,
+            "p95_ms": 818.1381099995633,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 1713.990799995372,
+            "p95_ms": 2168.7262499995995,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1751.6895000007935,
+            "p95_ms": 2191.7460650016437,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 842.7744500004337,
+            "p95_ms": 1123.6847299878714,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5578.3424,
+      "memoria_libre_antes_mb": 4432.584704,
+      "memoria_libre_despues_mb": 4425.54368
+    },
+    {
+      "motor": "chroma",
+      "documentos": 150000,
+      "texto": "creciente",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 577.780070199995,
+        "indexacion_s": 0.37828250000893604
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "2.89GiB / 7.699GiB",
+      "vocabulario": 316680,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 49926.01789999753,
+          "min_ms": 49772.49370000209,
+          "max_ms": 50860.123399994336,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 66998.99229999573,
+          "min_ms": 64696.666399991955,
+          "max_ms": 80528.23180000996,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 121942.04200000968,
+          "min_ms": 121522.42979999573,
+          "max_ms": 128206.23910000722,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2151.172182
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 30036.670099987532,
+          "min_ms": 24222.375600002124,
+          "max_ms": 35173.378599996795,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 14222.882599991863,
+          "min_ms": 13367.740300003788,
+          "max_ms": 15078.231300009065,
+          "mediciones": 3
+        },
+        "tamano_mb": 516.93364
+      },
+      "incremental": {
+        "construir_ms": 69424.12560000957,
+        "baja_por_documento_ms": 0.06523799995193258,
+        "alta_por_documento_ms": 0.3108490000886377
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 1564.3024999953923,
+            "p95_ms": 1943.4185749996689,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1596.3468500049203,
+            "p95_ms": 1986.2214900014808,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 678.138150004088,
+            "p95_ms": 819.3924700091878,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 1910.1637999920058,
+            "p95_ms": 2707.7797850033676,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 2029.0326499962248,
+            "p95_ms": 2727.2216849960387,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 906.7456500051776,
+            "p95_ms": 1208.9885299967134,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 1526.214899997285,
+            "p95_ms": 1902.8573200012036,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1562.0559000017238,
+            "p95_ms": 1917.8474049942454,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 708.8864000106696,
+            "p95_ms": 834.7031949990195,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 1720.6247499998426,
+            "p95_ms": 2216.728650010919,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 1772.2781499978737,
+            "p95_ms": 2269.736649996048,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 829.0715500115766,
+            "p95_ms": 1041.1162599993984,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5859.299328,
+      "memoria_libre_antes_mb": 3103.956992,
+      "memoria_libre_despues_mb": 4525.21984
+    },
+    {
+      "motor": "opensearch",
+      "documentos": 150000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 884.9883883000002,
+        "indexacion_s": 335.59114060000866
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "4.578GiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 22792.602700006682,
+          "min_ms": 21303.670699999202,
+          "max_ms": 23751.058199995896,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 78267.73019999382,
+          "min_ms": 68417.71300000255,
+          "max_ms": 101421.96150000382,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 86158.4703999979,
+          "min_ms": 85120.6216999999,
+          "max_ms": 92498.65229999705,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2117.349946
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 22350.638700008858,
+          "min_ms": 22297.847099995124,
+          "max_ms": 26205.451900008484,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 12767.291600001045,
+          "min_ms": 12552.668899996206,
+          "max_ms": 13212.304699991364,
+          "mediciones": 3
+        },
+        "tamano_mb": 510.404888
+      },
+      "incremental": {
+        "construir_ms": 71425.0924999942,
+        "baja_por_documento_ms": 0.1126010000007227,
+        "alta_por_documento_ms": 0.7891329999256413
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 26.4928000033251,
+            "p95_ms": 34.77237499973853,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 27.20864999719197,
+            "p95_ms": 35.085175001586336,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 23.18274999561254,
+            "p95_ms": 31.512735006981526,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 274.1428500012262,
+            "p95_ms": 943.4963049912772,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 341.0067500008154,
+            "p95_ms": 997.071950001555,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 213.24744999583345,
+            "p95_ms": 298.2623549905838,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 48.049600001832005,
+            "p95_ms": 91.73164000239922,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 54.33624999568565,
+            "p95_ms": 95.11594000359766,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 36.012049997225404,
+            "p95_ms": 48.72112999801175,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 24.082099997031037,
+            "p95_ms": 30.504949995520295,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 24.43640000274172,
+            "p95_ms": 31.557255004008773,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 21.788799997011665,
+            "p95_ms": 27.004455001588212,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 232.83925000578165,
+            "p95_ms": 991.4351050021651,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 231.7196500080172,
+            "p95_ms": 1006.9728799928271,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 233.73020000144606,
+            "p95_ms": 308.5886199914966,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5773.877248,
+      "memoria_libre_antes_mb": 2420.1216,
+      "memoria_libre_despues_mb": 5268.037632
+    },
+    {
+      "motor": "opensearch",
+      "documentos": 150000,
+      "texto": "creciente",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 788.3436721000035,
+        "indexacion_s": 457.74059440000565
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "4.651GiB / 7.699GiB",
+      "vocabulario": 316680,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 20720.697500000824,
+          "min_ms": 19846.87639999902,
+          "max_ms": 25796.381400010432,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 81237.25769999146,
+          "min_ms": 64631.592100005946,
+          "max_ms": 119467.13289999752,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 91163.62049999589,
+          "min_ms": 87216.87050000764,
+          "max_ms": 91957.13939999405,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2151.172182
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 25782.814199992572,
+          "min_ms": 21673.064300004626,
+          "max_ms": 42200.62920000055,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 13773.65849999478,
+          "min_ms": 13276.818699989235,
+          "max_ms": 13899.859700002708,
+          "mediciones": 3
+        },
+        "tamano_mb": 517.135499
+      },
+      "incremental": {
+        "construir_ms": 69351.67550000187,
+        "baja_por_documento_ms": 0.08101400002487935,
+        "alta_por_documento_ms": 0.4374690000258852
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 26.330400003644172,
+            "p95_ms": 35.921009998128284,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 26.681199997256044,
+            "p95_ms": 36.03800500131911,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 23.884750007709954,
+            "p95_ms": 29.404944999259893,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 299.24409999512136,
+            "p95_ms": 1000.101209996501,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 393.6013999991701,
+            "p95_ms": 1008.4969350013127,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 229.75400000723312,
+            "p95_ms": 381.0220399987884,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 54.950499994447455,
+            "p95_ms": 97.46309500114877,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 58.82630000269273,
+            "p95_ms": 98.84193999969285,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 41.97169999679318,
+            "p95_ms": 52.22734999842942,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 22.963249997701496,
+            "p95_ms": 31.299634999595582,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 23.394499999994878,
+            "p95_ms": 32.31707000086317,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 20.8257499980391,
+            "p95_ms": 26.4691300006234,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 225.99484999955166,
+            "p95_ms": 1035.1069549979004,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 240.10160000034375,
+            "p95_ms": 1086.3818349913347,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 219.10734999983106,
+            "p95_ms": 341.6950100028771,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5847.912448,
+      "memoria_libre_antes_mb": 3906.727936,
+      "memoria_libre_despues_mb": 4652.695552
+    },
+    {
+      "motor": "postgres",
+      "documentos": 150000,
+      "texto": "repetido",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 439.8465388999757,
+        "indexacion_s": 349.5425009000028
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "3.087GiB / 7.699GiB",
+      "vocabulario": 86534,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 12262.413000004017,
+          "min_ms": 9726.664300003904,
+          "max_ms": 17196.24859999749,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 65543.60330000054,
+          "min_ms": 61619.31919999188,
+          "max_ms": 88135.26640000055,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 76011.83589998982,
+          "min_ms": 75852.97310000169,
+          "max_ms": 81282.96260000207,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2117.349946
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 20557.261400012067,
+          "min_ms": 19929.764000000432,
+          "max_ms": 24438.154300005408,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 12903.026400003,
+          "min_ms": 12486.222399995313,
+          "max_ms": 12915.093000003253,
+          "mediciones": 3
+        },
+        "tamano_mb": 510.324818
+      },
+      "incremental": {
+        "construir_ms": 67547.06889999215,
+        "baja_por_documento_ms": 0.059136000054422766,
+        "alta_por_documento_ms": 0.48526099999435246
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 95.19499999441905,
+            "p95_ms": 152.65287999718572,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 94.45899999263929,
+            "p95_ms": 159.64876000216464,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 95.73150000505848,
+            "p95_ms": 135.47935500537278,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 363.40964999544667,
+            "p95_ms": 1018.6938850049047,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 432.546750002075,
+            "p95_ms": 1080.814390006708,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 293.9528999995673,
+            "p95_ms": 417.33628500005574,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 155.64370000356575,
+            "p95_ms": 229.83237500448013,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 157.27604999847244,
+            "p95_ms": 226.69229500170334,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 148.19715000339784,
+            "p95_ms": 238.43532000246336,
+            "mediciones": 40
+          }
+        },
+        "integrada_tsvector": {
+          "todas": {
+            "p50_ms": 311.65355000121053,
+            "p95_ms": 693.7218950028182,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 350.9942000018782,
+            "p95_ms": 700.5855249888556,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 128.1721999985166,
+            "p95_ms": 169.3674199996165,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 91.28289999353001,
+            "p95_ms": 137.88675499963574,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 92.01359999133274,
+            "p95_ms": 137.4460650033143,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 90.32945000217296,
+            "p95_ms": 165.49336499956542,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 298.55070000485284,
+            "p95_ms": 1138.8032250019025,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 315.872950006451,
+            "p95_ms": 1200.3436749917457,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 288.48959999595536,
+            "p95_ms": 458.3079200012433,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5873.700864,
+      "memoria_libre_antes_mb": 2531.86048,
+      "memoria_libre_despues_mb": 4387.045376
+    },
+    {
+      "motor": "postgres",
+      "documentos": 150000,
+      "texto": "creciente",
+      "pasada": 1,
+      "consultas": 24,
+      "repeticiones": 10,
+      "carga": {
+        "ingesta_s": 379.4212638000172,
+        "indexacion_s": 329.5017063999985
+      },
+      "fidelidad": {
+        "sin_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        },
+        "con_filtro": {
+          "recall_10": 1.0,
+          "consultas": 100
+        }
+      },
+      "memoria_del_motor": "3.181GiB / 7.699GiB",
+      "vocabulario": 316680,
+      "arranque": {
+        "leer_documentos": {
+          "p50_ms": 11426.902300008805,
+          "min_ms": 10380.711099991458,
+          "max_ms": 15508.930500000133,
+          "mediciones": 3
+        },
+        "construir_indice": {
+          "p50_ms": 67464.62320000865,
+          "min_ms": 66952.70270000037,
+          "max_ms": 92110.56339999777,
+          "mediciones": 3
+        },
+        "primera_consulta": {
+          "p50_ms": 85020.73089999612,
+          "min_ms": 85008.41239999863,
+          "max_ms": 88731.00220000197,
+          "mediciones": 3
+        },
+        "memoria_indice_mb": 2151.172182
+      },
+      "disco": {
+        "guardar": {
+          "p50_ms": 22891.188800000236,
+          "min_ms": 20336.936199993943,
+          "max_ms": 33347.569899997325,
+          "mediciones": 3
+        },
+        "cargar": {
+          "p50_ms": 13019.100400008028,
+          "min_ms": 12523.067799993441,
+          "max_ms": 14501.969100005226,
+          "mediciones": 3
+        },
+        "tamano_mb": 516.93498
+      },
+      "incremental": {
+        "construir_ms": 72760.50420000684,
+        "baja_por_documento_ms": 0.08434400006080978,
+        "alta_por_documento_ms": 0.5536100000608712
+      },
+      "latencia": {
+        "densa": {
+          "todas": {
+            "p50_ms": 134.52245000371477,
+            "p95_ms": 183.07641999199407,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 133.98610000149347,
+            "p95_ms": 183.07641999199407,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 137.5696999966749,
+            "p95_ms": 175.07852500202708,
+            "mediciones": 40
+          }
+        },
+        "actual": {
+          "todas": {
+            "p50_ms": 427.23814999772003,
+            "p95_ms": 1255.2522999983921,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 467.90490000421414,
+            "p95_ms": 1270.3235299995868,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 348.69035000156146,
+            "p95_ms": 529.1227949965104,
+            "mediciones": 40
+          }
+        },
+        "integrada": {
+          "todas": {
+            "p50_ms": 199.22054999915417,
+            "p95_ms": 311.6120400089131,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 199.29699999920558,
+            "p95_ms": 314.2135349989985,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 197.043100000883,
+            "p95_ms": 274.3021899972518,
+            "mediciones": 40
+          }
+        },
+        "integrada_tsvector": {
+          "todas": {
+            "p50_ms": 370.3998499986483,
+            "p95_ms": 768.839329997718,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 400.8946499961894,
+            "p95_ms": 784.4853350004997,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 170.41570000583306,
+            "p95_ms": 233.83398000660227,
+            "mediciones": 40
+          }
+        },
+        "densa_segunda_fase": {
+          "todas": {
+            "p50_ms": 121.74334999872372,
+            "p95_ms": 180.0860650037066,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 121.74334999872372,
+            "p95_ms": 180.0860650037066,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 120.7172500071465,
+            "p95_ms": 166.13824000523886,
+            "mediciones": 40
+          }
+        },
+        "todo_combinado": {
+          "todas": {
+            "p50_ms": 293.1121500005247,
+            "p95_ms": 1073.5513999934485,
+            "mediciones": 240
+          },
+          "sin_filtro": {
+            "p50_ms": 289.2095999995945,
+            "p95_ms": 1088.8372449975577,
+            "mediciones": 200
+          },
+          "con_filtro": {
+            "p50_ms": 296.0607000059099,
+            "p95_ms": 457.0404699996287,
+            "mediciones": 40
+          }
+        }
+      },
+      "consultas_con_el_mismo_ranking": 24,
+      "memoria_maxima_del_proceso_mb": 5812.494336,
+      "memoria_libre_antes_mb": 3641.483264,
+      "memoria_libre_despues_mb": 4826.996736
+    }
+  ],
+  "fecha": "2026-12-13T08:04:51",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+  "proveedor": "openai",
+  "representacion": "completo",
+  "ruido_de_las_copias": 0.01,
+  "heaps": {
+    "beta": 0.5636800749740414,
+    "k": 385.2488459701451,
+    "tamanos": [
+      1500,
+      3000,
+      7500,
+      15000
+    ],
+    "vocabulario": [
+      23615,
+      35385,
+      59201,
+      86534
+    ]
+  },
+  "equipo": {
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "nucleos_logicos": 8,
+    "memoria_gib": 15.9,
+    "docker_memoria_gib": 7.7,
+    "docker_nucleos": 8,
+    "python": "3.13.13"
+  }
+}

@@ -26,5 +26,6 @@ git checkout entrega-1-openai-local   # el repositorio tal como estaba en esa en
 | 11 | Entrega 11: PostgreSQL como motor (pgvector y pg_search) | `entrega-11-postgresql` | Hecha | [PostgreSQL como tercer motor](entrega-11-postgresql.md) |
 | 12 | Entrega 12: OpenSearch como cuarto motor | `entrega-12-opensearch` | Hecha | [OpenSearch como cuarto motor](entrega-12-opensearch.md) |
 | 13 | Entrega 13: optimización del BM25 de la aplicación | `entrega-13-optimizacion-bm25` | Hecha | [Optimización del BM25](entrega-13-optimizacion-bm25.md) |
+| 14 | Entrega 14: cómo crecen los tiempos con el catálogo | `entrega-14-escala` | Hecha | [Crecimiento con el catálogo](entrega-14-escala.md) |
 
 Las entregas siguientes a la primera son ampliaciones sobre el mismo repositorio.
